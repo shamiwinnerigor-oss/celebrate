@@ -27,6 +27,7 @@ export default function CelebrationExperience({ title, recipient, message, occas
     return { transform: `translate(${item.x}%, ${item.y}%) scale(${item.scale}) rotate(${item.rotate}deg)`, transformOrigin: "center" };
   };
   const background = customization._background || {};
+  const decorations = Array.isArray(customization._decorations) ? customization._decorations : [];
   const patternLayers = background.pattern === "dots"
     ? "radial-gradient(rgba(255,255,255,.24) 1.2px, transparent 1.4px)"
     : background.pattern === "grid"

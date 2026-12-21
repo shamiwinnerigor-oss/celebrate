@@ -15,23 +15,53 @@ const themes: Theme[] = [
   { name: "Evergreen", bg: "#e8f4ec", ink: "#294538", accent: "#548b69" },
   { name: "Midnight", bg: "#292638", ink: "#fffaf5", accent: "#ff91a2" },
 ];
-const christmasTemplates = [
-  { id: "christmas-tree-orbit", name: "Around the Christmas tree", detail: "Your photos orbit a decorated tree as the page unfolds.", icon: "🎄" },
-  { id: "christmas-snow-globe", name: "A snow globe of memories", detail: "Your photos float inside a glowing winter snow globe.", icon: "❄️" },
-  { id: "christmas-postcards", name: "Holiday postcards", detail: "A sequence of beautiful photo postcards and little notes.", icon: "💌" },
-];
-const standardTemplates = [
-  { id: "classic-story", name: "The story", detail: "An elegant letter followed by a photo story.", icon: "✉️" },
-  { id: "memory-film", name: "Memory gallery", detail: "A playful editorial arrangement of your favourite moments.", icon: "📷" },
-];
-const templateOptions = (occasion: string) => occasion === "christmas" ? christmasTemplates : standardTemplates;
-
+const occasionTemplates: Record<string, { id: string; name: string; detail: string; icon: string }[]> = {
+  christmas: [
+    { id: "christmas-tree-orbit", name: "Around the Christmas tree", detail: "Photos orbit a decorated tree as the story unfolds.", icon: "🎄" },
+    { id: "christmas-snow-globe", name: "A snow globe of memories", detail: "A glowing winter world with floating photo memories.", icon: "❄️" },
+    { id: "christmas-memory-lights", name: "A trail of Christmas lights", detail: "A long visual story with photos, notes and festive details.", icon: "✨" },
+  ],
+  birthday: [
+    { id: "birthday-confetti", name: "The birthday spotlight", detail: "A bold opening, scattered photos and a surprise reveal.", icon: "🎂" },
+    { id: "birthday-memory-trail", name: "A year in moments", detail: "An editorial journey through favourite memories.", icon: "🎈" },
+    { id: "birthday-surprise", name: "Open your surprise", detail: "A playful experience with reveal buttons and photo moments.", icon: "🎁" },
+  ],
+  friendship: [
+    { id: "friendship-scrapbook", name: "The story of us", detail: "A scattered photo story with personal notes and a reveal.", icon: "🫶" },
+    { id: "friendship-photo-walk", name: "A walk down memory lane", detail: "A flowing journey through shared moments.", icon: "📸" },
+  ],
+  graduation: [
+    { id: "graduation-chapters", name: "The next chapter", detail: "A milestone story from the memories to the big future.", icon: "🎓" },
+    { id: "graduation-spotlight", name: "The graduate spotlight", detail: "A bold hero, photo gallery and an encouraging reveal.", icon: "✨" },
+  ],
+  "new-year": [
+    { id: "newyear-midnight", name: "A midnight moment", detail: "A dramatic night-sky inspired story with a fresh-start reveal.", icon: "🎆" },
+    { id: "newyear-yearbook", name: "The year in review", detail: "A visual recap of favourite moments and new hopes.", icon: "🥂" },
+  ],
+  anniversary: [
+    { id: "anniversary-timeline", name: "Our story so far", detail: "A chapter-like journey through meaningful moments.", icon: "💫" },
+    { id: "anniversary-gallery", name: "A gallery of us", detail: "An editorial photo experience with a personal message.", icon: "♡" },
+  ],
+  "thank-you": [
+    { id: "thanks-bloom", name: "A little gratitude garden", detail: "A gentle reveal experience with photos and thoughtful words.", icon: "🌷" },
+    { id: "thanks-story", name: "The story behind my thanks", detail: "A visual story that celebrates what they did.", icon: "💌" },
+  ],
+  congratulations: [
+    { id: "congrats-spotlight", name: "Your moment in the spotlight", detail: "A celebratory opening, photo moments and a surprise.", icon: "🏆" },
+    { id: "congrats-journey", name: "Look how far you have come", detail: "A scrollable journey through achievements and memories.", icon: "🚀" },
+  ],
+  "just-because": [
+    { id: "justbecause-moments", name: "A collection of moments", detail: "An unexpected little website made just because.", icon: "🌼" },
+    { id: "justbecause-surprise", name: "A small surprise for you", detail: "A personal note, scattered photos and interactive reveal.", icon: "🎁" },
+  ],
+};
+const templateOptions = (occasion: string) => occasionTemplates[occasion] || occasionTemplates["just-because"];
 export default function CreatePage() {
   const [title, setTitle] = useState("A little celebration for you");
   const [recipient, setRecipient] = useState("Someone special");
   const [message, setMessage] = useState("Some people make the world brighter just by being in it. Today is all about celebrating you and all the wonderful memories still to come.");
   const [occasion, setOccasion] = useState("birthday");
-  const [templateId, setTemplateId] = useState("classic-story");
+  const [templateId, setTemplateId] = useState("birthday-confetti");
   const [theme, setTheme] = useState(themes[0]);
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [busy, setBusy] = useState(false);
@@ -46,13 +76,13 @@ export default function CreatePage() {
     const o = params.get("occasion");
     if (o) {
       setOccasion(o);
-      setTemplateId(o === "christmas" ? "christmas-tree-orbit" : "classic-story");
+      setTemplateId(occasionTemplates[o]?.[0]?.id || "birthday-confetti");
     }
   }, []);
 
   function changeOccasion(value: string) {
     setOccasion(value);
-    setTemplateId(value === "christmas" ? "christmas-tree-orbit" : "classic-story");
+    setTemplateId(occasionTemplates[value]?.[0]?.id || "birthday-confetti");
     if (value === "christmas") setTheme(themes[3]);
   }
 

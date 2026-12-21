@@ -475,7 +475,7 @@ export default function CreatePage() {
   </div>}
   <p className="text-[10px] leading-4 text-[#898493]">Tracks are played through the provider's supported player or stream. Availability and playback depend on provider permissions and regional restrictions.</p>
 </section>
-id="section-position" className="soft-card space-y-4 p-5">
+<section id="section-position" className="soft-card space-y-4 p-5">
           <div><p className="eyebrow">08 · Arrange</p><h2 className="font-extrabold">Move things around</h2>
             <p className="mt-1 text-xs leading-5 text-[#898493]">Optional: select a title, photo or symbol, then use the sliders to move it, make it bigger or smaller, or turn it. Watch the preview as you adjust. You can leave everything as it is.</p></div>
           <label className="block text-sm font-bold">What do you want to edit?

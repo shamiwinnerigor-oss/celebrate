@@ -448,3 +448,20 @@
 
 
 @media(min-width:1280px){.create-preview-window{max-height:calc(100vh - 280px);min-height:360px}}
+
+/* Persistent dark mode for the main Celebrate interface */
+html.dark{color-scheme:dark}
+html.dark body{background:#101018;color:#f2eff6}
+html.dark .site-header{background:rgba(22,21,31,.94);border-color:#302c3b}
+html.dark .site-header nav,html.dark .site-header a:not(.btn-primary){color:#d0c9d8}
+html.dark .theme-toggle{background:#252332;color:#f6d98a;border-color:#40394d}
+html.dark .dashboard-page,html.dark .auth-page{background:#11111a;color:#f2eff6}
+html.dark .auth-shell,html.dark .auth-form{background:#1c1b27;color:#f2eff6}
+html.dark .soft-card,html.dark .dashboard-page article{background:#201f2c;border-color:#373344;color:#f2eff6}
+html.dark .dashboard-page .text-\\[\\#817c8b\\],html.dark .dashboard-page .text-\\[\\#898493\\],html.dark .auth-form .text-\\[\\#817c8b\\]{color:#aaa3b5}
+html.dark .dashboard-page .bg-\\[\\#fff0e9\\]{background:#392b37;color:#f5a7b5}
+html.dark .dashboard-page .border-dashed{border-color:#494255}
+html.dark .auth-input,html.dark input,html.dark textarea,html.dark select{background:#171621;color:#f4f0f7;border-color:#40394b}
+html.dark .btn-light{background:#292736;color:#f2eff6;border-color:#464052}
+html.dark .dashboard-page .bg-\\[\\#eeeaff\\]{background:#302a46}
+html.dark .site-header .btn-primary,html.dark .dashboard-page .btn-primary{background:#e9a0ad;color:#211923}

@@ -64,7 +64,7 @@ export default function CelebrationExperience({ title, recipient, message, occas
         </button>
         <p className="gift-hint">TAP THE GIFT TO OPEN</p>
       </div> : <>
-        {isGiftExplosion && <div className="gift-photo-burst" aria-hidden="true">{safePhotos.map((photo, i) => <img key={photo + i} src={photo} alt="" style={{ "--burst-index": i, "--burst-total": safePhotos.length, "--burst-x": `${burstOffsets[i % burstOffsets.length][0] / 12}vw`, "--burst-y": `${burstOffsets[i % burstOffsets.length][1] / 8}vh` } as React.CSSProperties} />)}</div>}
+        {isGiftExplosion && <div className="gift-photo-burst" aria-hidden="true">{safePhotos.map((photo, i) => <img key={photo + i} src={photo} alt="" style={{ "--burst-index": i, "--burst-total": safePhotos.length, "--burst-x": `${burstOffsets[i % burstOffsets.length][0] / 12}vw`, "--burst-y": `${burstOffsets[i % burstOffsets.length][1] / 8}vh`, "--burst-rotation": `${(i - 5) * 5}deg` } as React.CSSProperties} />)}</div>}
         <span className="cover-kicker">{isGiftExplosion ? "Your surprise is here" : coverKicker}</span><div className="cover-emblem">{isGiftExplosion ? "✦" : isChristmas ? "✧" : isBirthday ? "✺" : isGraduation ? "✦" : isNewYear ? "✷" : "♡"}</div>
         <p className="cover-overline">MADE ESPECIALLY FOR</p><h1>{title}</h1><p className="cover-recipient">{recipient}</p>
         <div className="cover-rule"><span />{isChristmas ? "MERRY CHRISTMAS" : isBirthday ? "HAPPY BIRTHDAY" : isGraduation ? "THE NEXT CHAPTER" : isNewYear ? "HAPPY NEW YEAR" : label.toUpperCase()}<span /></div>

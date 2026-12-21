@@ -1,133 +1,91 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 type Props = {
-  title: string;
-  recipient: string;
-  message: string;
-  occasion: string;
-  photos: string[];
-  templateId: string;
-  themeBg?: string;
-  themeInk?: string;
-  themeAccent?: string;
+  title: string; recipient: string; message: string; occasion: string;
+  photos: string[]; templateId: string; themeBg?: string; themeInk?: string; themeAccent?: string;
 };
 
+const captions = ["The day we laughed", "One for the memory book", "A moment worth keeping", "The good old days", "Little things, big memories", "A story worth telling"];
 const ornaments = ["✦", "❄", "✧", "❅", "✦", "❄", "✧", "❅"];
 
 function Tree() {
   return <div className="christmas-tree" aria-label="Decorated Christmas tree">
-    <span className="tree-star">★</span>
-    <span className="tree-layer tree-layer-one" />
-    <span className="tree-layer tree-layer-two" />
-    <span className="tree-layer tree-layer-three" />
-    <span className="tree-trunk" />
-    <span className="tree-garland garland-one" />
-    <span className="tree-garland garland-two" />
-    <span className="tree-garland garland-three" />
-    {["#f7d77b", "#d96b65", "#e9eee2", "#d7b5d9", "#f7d77b", "#d96b65"].map((c, i) =>
-      <i key={i} className={`tree-bauble bauble-${i + 1}`} style={{ background: c }} />
-    )}
+    <span className="tree-star">★</span><span className="tree-layer tree-layer-one" /><span className="tree-layer tree-layer-two" /><span className="tree-layer tree-layer-three" /><span className="tree-trunk" />
+    <span className="tree-garland garland-one" /><span className="tree-garland garland-two" /><span className="tree-garland garland-three" />
+    {["#f7d77b", "#d96b65", "#e9eee2", "#d7b5d9", "#f7d77b", "#d96b65"].map((c, i) => <i key={i} className={`tree-bauble bauble-${i + 1}`} style={{ background: c }} />)}
     <span className="tree-present present-one" /><span className="tree-present present-two" />
   </div>;
 }
 
-export default function CelebrationExperience({
-  title, recipient, message, occasion, photos, templateId,
-  themeBg = "#fff0ed", themeInk = "#49333b", themeAccent = "#e87989",
-}: Props) {
-  useEffect(() => {
-    const nodes = document.querySelectorAll<HTMLElement>(".celebrate-reveal");
-    if (!("IntersectionObserver" in window)) {
-      nodes.forEach(node => node.classList.add("is-visible"));
-      return;
-    }
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    nodes.forEach(node => observer.observe(node));
-    return () => observer.disconnect();
-  }, [templateId, photos.length]);
-
+export default function CelebrationExperience({ title, recipient, message, occasion, photos, templateId, themeBg = "#fff0ed", themeInk = "#49333b", themeAccent = "#e87989" }: Props) {
+  const [letterOpen, setLetterOpen] = useState(false);
+  const [activePhoto, setActivePhoto] = useState(0);
+  const [surpriseOpen, setSurpriseOpen] = useState(false);
+  const safePhotos = photos.slice(0, 12);
   const isChristmas = occasion === "christmas" || templateId.startsWith("christmas-");
   const isOrbit = templateId === "christmas-tree-orbit";
   const isGlobe = templateId === "christmas-snow-globe";
   const isPostcards = templateId === "christmas-postcards";
-  const safePhotos = photos.slice(0, 12);
-
-  return <main className={`celebration-experience ${isChristmas ? "christmas-experience" : "general-experience"}`}
-    style={{ "--celebrate-bg": themeBg, "--celebrate-ink": themeInk, "--celebrate-accent": themeAccent } as React.CSSProperties}>
-    {isChristmas && <div className="snowfall" aria-hidden="true">{Array.from({ length: 28 }, (_, i) =>
-      <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i % 9) * -1.7}s`, animationDuration: `${9 + (i % 7)}s`, opacity: .35 + (i % 5) * .12 }} />
-    )}</div>}
+  const isBirthday = occasion === "birthday";
+  const isFriendship = occasion === "friendship";
+  const isGraduation = occasion === "graduation";
+  const isNewYear = occasion === "new-year";
+  const label = occasion.replaceAll("-", " ");
+  const activeImage = safePhotos.length ? safePhotos[activePhoto % safePhotos.length] : "";
+  const orderedPhotos = useMemo(() => safePhotos.map((photo, i) => ({ photo, i })).sort((a, b) => ((a.i * 7) % 11) - ((b.i * 7) % 11)), [safePhotos]);
+  useEffect(() => {
+    const nodes = document.querySelectorAll<HTMLElement>(".celebrate-reveal");
+    if (!("IntersectionObserver" in window)) { nodes.forEach(n => n.classList.add("is-visible")); return; }
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); }
+    }), { threshold: 0.1 });
+    nodes.forEach(node => observer.observe(node));
+    return () => observer.disconnect();
+  }, [templateId, photos.length]);
+  function goToMemories() { document.getElementById("celebrate-memories")?.scrollIntoView({ behavior: "smooth" }); }
+  const coverKicker = isChristmas ? "A little Christmas magic" : isBirthday ? "Today is all about you" : isFriendship ? "A celebration of us" : isGraduation ? "A new chapter begins" : isNewYear ? "A fresh page, a bright beginning" : `A little ${label} magic`;
+  const ending = isChristmas ? "May your days be merry & bright." : isBirthday ? "Here's to another beautiful trip around the sun." : isFriendship ? "Some people turn ordinary days into favourite memories." : isGraduation ? "This is not the end. It is your beginning." : isNewYear ? "May the next chapter surprise you beautifully." : "The best moments are the ones we share.";
+  return <div className={`celebration-experience ${isChristmas ? "christmas-experience" : ""} occasion-${occasion} template-${templateId}`} style={{ "--celebrate-bg": themeBg, "--celebrate-ink": themeInk, "--celebrate-accent": themeAccent } as React.CSSProperties}>
+    {isChristmas && <div className="snowfall" aria-hidden="true">{Array.from({ length: 28 }, (_, i) => <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i % 9) * -1.7}s`, animationDuration: `${9 + (i % 7)}s`, opacity: .35 + (i % 5) * .12 }} />)}</div>}
     <section className="celebrate-cover">
       <div className="cover-glow" />
-      <span className="cover-kicker">{isChristmas ? "A little Christmas magic" : `A ${occasion.replaceAll("-", " ")} moment`}</span>
-      <div className="cover-emblem">{isChristmas ? "✧" : "✦"}</div>
-      <p className="cover-overline">MADE ESPECIALLY FOR</p>
-      <h1>{title}</h1>
-      <p className="cover-recipient">{recipient}</p>
-      <div className="cover-rule"><span />{isChristmas ? "MERRY CHRISTMAS" : "A MOMENT TO REMEMBER"}<span /></div>
-      <div className="cover-scroll"><span className="scroll-line" />SCROLL TO UNWRAP</div>
+      {safePhotos[0] && <div className="cover-photo-fragment"><img src={safePhotos[0]} alt="" /></div>}
+      {safePhotos[1] && <div className="cover-photo-fragment cover-photo-fragment-two"><img src={safePhotos[1]} alt="" /></div>}
+      <span className="cover-kicker">{coverKicker}</span><div className="cover-emblem">{isChristmas ? "✧" : isBirthday ? "✺" : isGraduation ? "✦" : isNewYear ? "✷" : "♡"}</div>
+      <p className="cover-overline">MADE ESPECIALLY FOR</p><h1>{title}</h1><p className="cover-recipient">{recipient}</p>
+      <div className="cover-rule"><span />{isChristmas ? "MERRY CHRISTMAS" : isBirthday ? "HAPPY BIRTHDAY" : isGraduation ? "THE NEXT CHAPTER" : isNewYear ? "HAPPY NEW YEAR" : label.toUpperCase()}<span /></div>
+      <button className="experience-button cover-action" onClick={goToMemories}>Explore your surprise <span>↓</span></button>
+      <div className="cover-scroll"><span className="scroll-line" />SCROLL TO EXPLORE</div>
     </section>
 
-    <section className="celebrate-letter celebrate-reveal">
-      <span className="section-ornament">{isChristmas ? "❄" : "✧"}</span>
-      <p className="section-label">{isChristmas ? "A note beneath the tree" : "A note from the heart"}</p>
-      <p className="letter-copy">{message}</p>
-      <span className="letter-signoff">{isChristmas ? "Wishing you warmth, wonder & joy." : "With love, always."}</span>
+    <section className="celebrate-letter celebrate-reveal" id="celebrate-note">
+      <span className="section-ornament">{isChristmas ? "❄" : isBirthday ? "✺" : isFriendship ? "♡" : "✧"}</span>
+      <p className="section-label">{isChristmas ? "A note beneath the tree" : isBirthday ? "A birthday note" : isFriendship ? "A note to my favourite human" : isGraduation ? "A note for the graduate" : "A note from the heart"}</p>
+      <div className={letterOpen ? "letter-content letter-content-open" : "letter-content"}><p className="letter-copy">{message}</p><span className="letter-signoff">{isChristmas ? "Wishing you warmth, wonder & joy." : "Made just for you."}</span></div>
+      <button className="experience-button experience-button-outline" onClick={() => setLetterOpen(v => !v)}>{letterOpen ? "Fold this note" : "Open your personal note"} <span>{letterOpen ? "−" : "+"}</span></button>
     </section>
 
-    {safePhotos.length > 0 && isOrbit && <section className="tree-gallery-section">
-      <div className="tree-gallery-heading celebrate-reveal">
-        <p className="section-label">Memories dressed for the season</p>
-        <h2>Our little world of Christmas.</h2>
-        <p>Every picture, a tiny light in the season.</p>
+    {safePhotos.length > 0 && <section id="celebrate-memories" className={`experience-memory-section ${isChristmas ? "tree-gallery-section" : ""}`}>
+      <div className="tree-gallery-heading celebrate-reveal"><p className="section-label">{isChristmas ? "Memories dressed for the season" : isBirthday ? "A little gallery of you" : isFriendship ? "The story of us" : isGraduation ? "The moments that brought you here" : isNewYear ? "A look back before we look ahead" : "A collection of little moments"}</p><h2>{isChristmas ? "Our little world of Christmas." : isBirthday ? "A life full of little celebrations." : isFriendship ? "Look how far our memories go." : isGraduation ? "Every step led to this moment." : isNewYear ? "The year, in little snapshots." : "Memories we made."}</h2><p>Scroll around. Every picture holds a little piece of the story.</p></div>
+      {isOrbit ? <div className="tree-orbit-stage"><Tree /><div className="orbit-ring" /><div className="orbit-track">{safePhotos.map((photo, i) => <figure className="orbit-photo" key={photo + i} style={{ "--photo-index": i, "--photo-count": safePhotos.length } as React.CSSProperties}><img src={photo} alt={`Christmas memory ${i + 1}`} /><figcaption>{captions[i % captions.length]}</figcaption></figure>)}</div></div>
+      : isGlobe ? <div className="snowglobe"><div className="globe-snow">{ornaments.map((o, i) => <span key={i} style={{ left: `${(i * 29) % 90 + 5}%`, top: `${(i * 43) % 85 + 5}%` }}>{o}</span>)}</div>{safePhotos.slice(0, 5).map((photo, i) => <img key={photo + i} src={photo} alt={`Memory ${i + 1}`} className={`globe-photo globe-photo-${i + 1}`} />)}</div>
+      : <div className={`scattered-gallery ${isFriendship ? "friendship-gallery" : ""} ${isBirthday ? "birthday-gallery" : ""} ${isGraduation ? "graduation-gallery" : ""} ${isNewYear ? "newyear-gallery" : ""}`}>
+        {orderedPhotos.map(({ photo, i }) => <figure key={photo + i} className={`scattered-photo scattered-photo-${i % 6}`}><img src={photo} alt={`Celebration memory ${i + 1}`} /><figcaption><span>0{i + 1}</span>{captions[i % captions.length]}</figcaption></figure>)}
+      </div>}
+      <div className="memory-interaction celebrate-reveal">
+        <p className="section-label">One more memory</p><div className="memory-feature">{activeImage && <img src={activeImage} alt="Selected memory" />}<div><span>MEMORY {String((activePhoto % safePhotos.length) + 1).padStart(2, "0")} / {String(safePhotos.length).padStart(2, "0")}</span><h3>{captions[activePhoto % captions.length]}</h3><p>Every photo is a little time capsule. Take a moment to revisit them.</p><button className="experience-button" onClick={() => setActivePhoto(i => (i + 1) % safePhotos.length)}>Show me another <span>→</span></button></div></div>
       </div>
-      <div className="tree-orbit-stage">
-        <Tree />
-        <div className="orbit-ring" />
-        <div className="orbit-track">
-          {safePhotos.map((photo, i) => <figure className="orbit-photo" key={photo + i} style={{ "--photo-index": i, "--photo-count": safePhotos.length } as React.CSSProperties}>
-            <img src={photo} alt={`Christmas memory ${i + 1}`} />
-            <figcaption>{["A moment to keep", "Little lights", "The joy we share", "Wrapped in memories"][i % 4]}</figcaption>
-          </figure>)}
-        </div>
-      </div>
-      <p className="gallery-footnote">A few moments worth keeping close <span>✧</span></p>
     </section>}
 
-    {safePhotos.length > 0 && isGlobe && <section className="snowglobe-section celebrate-reveal">
-      <p className="section-label">A snow globe of memories</p><h2>Wish you were here.</h2>
-      <div className="snowglobe">
-        <div className="globe-snow">{ornaments.map((o, i) => <span key={i} style={{ left: `${(i * 29) % 90 + 5}%`, top: `${(i * 43) % 85 + 5}%` }}>{o}</span>)}</div>
-        {safePhotos.slice(0, 5).map((photo, i) => <img key={photo + i} src={photo} alt={`Memory ${i + 1}`} className={`globe-photo globe-photo-${i + 1}`} />)}
-      </div>
-      <p className="gallery-footnote">Shake up the memories. Keep the magic.</p>
-    </section>}
+    {isChristmas && isGlobe && <section className="snowglobe-section"><p className="section-label">A snow globe of memories</p><h2>Wish you were here.</h2><p className="gallery-footnote">A little world of warmth, wonder and memories.</p></section>}
+    {isChristmas && isPostcards && <section className="postcard-section"><div className="tree-gallery-heading"><p className="section-label">Postcards from our favourite moments</p><h2>Wish you could step inside these memories.</h2></div><div className="postcard-stack">{safePhotos.map((photo, i) => <article key={photo + i} className={`holiday-postcard celebrate-reveal postcard-${i % 2 ? "right" : "left"}`}><img src={photo} alt={`Holiday memory ${i + 1}`} /><div><span>DECEMBER MEMORIES · 0{i + 1}</span><p>{captions[i % captions.length]}</p></div></article>)}</div></section>}
 
-    {safePhotos.length > 0 && isPostcards && <section className="postcard-section">
-      <div className="tree-gallery-heading celebrate-reveal"><p className="section-label">Postcards from our favourite moments</p><h2>Wish you could step inside these memories.</h2></div>
-      <div className="postcard-stack">{safePhotos.map((photo, i) => <article key={photo + i} className={`holiday-postcard celebrate-reveal postcard-${i % 2 ? "right" : "left"}`}>
-        <img src={photo} alt={`Holiday memory ${i + 1}`} /><div><span>DECEMBER MEMORIES · 0{i + 1}</span><p>{["The little things become the big things.", "A day wrapped in warmth.", "A memory that feels like home."][i % 3]}</p></div>
-      </article>)}</div>
-    </section>}
+    <section className="surprise-section celebrate-reveal"><span className="surprise-star">{isBirthday ? "✺" : isFriendship ? "♡" : isGraduation ? "✦" : "✧"}</span><p className="section-label">A little something extra</p><h2>{isBirthday ? "Ready for your birthday surprise?" : isFriendship ? "There's something I want you to know." : isGraduation ? "The world is waiting for you." : "One last little surprise."}</h2>
+      <button className="experience-button surprise-button" onClick={() => setSurpriseOpen(v => !v)}>{surpriseOpen ? "Close surprise" : "Tap to reveal"} <span>{surpriseOpen ? "−" : "✦"}</span></button>
+      {surpriseOpen && <div className="surprise-reveal"><p>{isBirthday ? "May this year bring new adventures, kind people and countless reasons to smile." : isFriendship ? "Thank you for every laugh, every conversation and every ordinary day you made unforgettable." : isGraduation ? "Be proud of how far you have come, and stay curious about how far you can go." : isNewYear ? "Here is to fresh beginnings, brave ideas and moments worth remembering." : "You matter more than this little website can ever say."}</p></div>}
+    </section>
 
-    {safePhotos.length > 0 && !isChristmas && <section className="general-gallery celebrate-reveal">
-      <p className="section-label">A collection of little moments</p><h2>Memories we made.</h2>
-      <div className="memory-editorial">{safePhotos.map((photo, i) => <figure key={photo + i} className={`memory-frame memory-frame-${i % 4}`}><img src={photo} alt={`Celebration memory ${i + 1}`} /><figcaption>{["The day we laughed", "One for the memory book", "A moment worth keeping", "The good old days"][i % 4]}</figcaption></figure>)}</div>
-    </section>}
-
-    <footer className="celebrate-ending celebrate-reveal">
-      <span>{isChristmas ? "✧ ❄ ✧" : "✧ ♡ ✧"}</span>
-      <h2>{isChristmas ? "May your days be merry & bright." : "The best moments are the ones we share."}</h2>
-      <p>Keep this little corner of the internet close. Come back whenever you want to relive this moment.</p>
-      <small>MADE WITH LOVE ON CELEBRATE</small>
-    </footer>
-  </main>;
+    <footer className="celebrate-ending celebrate-reveal"><span>{isChristmas ? "✧ ❄ ✧" : isBirthday ? "✺ ♡ ✺" : "✧ ♡ ✧"}</span><h2>{ending}</h2><p>Keep this little corner of the internet close. Come back whenever you want to relive this moment.</p><small>MADE WITH LOVE ON CELEBRATE</small></footer>
+  </div>;
 }

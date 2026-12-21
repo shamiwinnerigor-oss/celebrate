@@ -57,6 +57,18 @@ const occasionTemplates: Record<string, { id: string; name: string; detail: stri
 };
 const giftTemplate = { id: "gift-explosion", name: "Open the gift", detail: "Tap a gift box, watch your photos burst out, then explore the full celebration website.", icon: "🎁" };
 const templateOptions = (occasion: string) => [...(occasionTemplates[occasion] || occasionTemplates["just-because"]), giftTemplate];
+const messageIdeas: Record<string, string[]> = {
+  birthday: ["Today deserves to be as wonderful as you are. Thank you for bringing so much joy into the lives around you.", "Here are a few moments that remind me how special you are. I hope this next chapter is your best one yet.", "More laughter, new adventures, big dreams and little moments worth remembering. Happy birthday!"],
+  friendship: ["Some friendships make ordinary days unforgettable. Thank you for all the laughs, conversations and memories.", "No matter how busy life gets, these moments will always mean a lot to me. Here is to many more.", "You have been part of so many of my favourite memories. I am grateful for every one of them."],
+  christmas: ["Wishing you a season filled with warmth, peaceful moments and the people who make life special.", "May these memories remind you that the best gifts are the moments we share.", "Sending you a little Christmas magic and lots of reasons to smile."],
+  "new-year": ["A new chapter is here. May it bring fresh opportunities, brave ideas and beautiful memories.", "Before we look ahead, here are a few moments worth carrying with us.", "Here is to learning, growing and making the next year meaningful."],
+  graduation: ["Every late night, lesson and small step brought you here. Be proud of this achievement.", "This is one chapter completed and a whole world of possibilities ahead. Keep going.", "Your hard work has brought you to this moment. I cannot wait to see what you do next."],
+  anniversary: ["Every moment has added something meaningful to this story. Here is to all that we have shared and all that is still ahead.", "Some memories never lose their meaning. These are a few of my favourites.", "Today is a chance to celebrate the journey, the lessons and the moments that matter."],
+  "thank-you": ["I wanted to take a moment to say that what you did truly mattered. Thank you for being there.", "A small collection of memories to remind you how much your kindness is appreciated.", "Words are not always enough, but I hope this little surprise shows how grateful I am."],
+  congratulations: ["You worked for this moment, and you deserve to celebrate it. Congratulations!", "A big achievement deserves more than a quick message. Here are a few moments to celebrate you.", "Keep believing in what you can do. This is only the beginning."],
+  "just-because": ["No special date is needed to remind someone that they matter. This little surprise is just for you.", "I saw these memories and wanted to make something that would bring them all together.", "A few photos, a few words and one simple reminder: you are appreciated."]
+};
+
 export default function CreatePage() {
   const [title, setTitle] = useState("A little celebration for you");
   const [recipient, setRecipient] = useState("Someone special");
@@ -98,6 +110,15 @@ export default function CreatePage() {
     setPhotos(current => {
       URL.revokeObjectURL(current[index].url);
       return current.filter((_, i) => i !== index);
+    });
+  }
+  function movePhoto(index: number, direction: -1 | 1) {
+    setPhotos(current => {
+      const next = [...current];
+      const target = index + direction;
+      if (target < 0 || target >= next.length) return current;
+      [next[index], next[target]] = [next[target], next[index]];
+      return next;
     });
   }
 
@@ -156,7 +177,7 @@ export default function CreatePage() {
     <div className="container grid gap-8 py-8 lg:grid-cols-[390px_1fr]">
       <aside className="space-y-5">
         <div><p className="eyebrow">Make it yours</p><h1 className="mt-2 text-3xl font-black tracking-tight">Create a moment.</h1>
-          <p className="mt-2 text-sm leading-6 text-[#817c8b]">Build a little website they can open, scroll through and keep coming back to.</p></div>
+          <p className="mt-2 text-sm leading-6 text-[#817c8b]">Shape every part of the experience: choose the story, write the words, arrange the photos and set the mood.</p></div>
 
         <section className="soft-card space-y-4 p-5">
           <h2 className="font-extrabold">The occasion</h2>
@@ -166,6 +187,11 @@ export default function CreatePage() {
           <label className="block text-sm font-bold">Page title<input value={title} onChange={e => setTitle(e.target.value)} maxLength={70} className="mt-2 w-full rounded-xl border border-[#e9e5e9] px-3 py-3 font-normal outline-none focus:border-[#ff7185]"/></label>
           <label className="block text-sm font-bold">Who is it for?<input value={recipient} onChange={e => setRecipient(e.target.value)} maxLength={60} className="mt-2 w-full rounded-xl border border-[#e9e5e9] px-3 py-3 font-normal outline-none focus:border-[#ff7185]"/></label>
           <label className="block text-sm font-bold">Your message<textarea value={message} onChange={e => setMessage(e.target.value)} rows={5} maxLength={1200} className="mt-2 w-full resize-y rounded-xl border border-[#e9e5e9] px-3 py-3 font-normal leading-6 outline-none focus:border-[#ff7185]"/></label>
+          <div className="rounded-2xl bg-[#fff8f6] p-3">
+            <div className="flex items-center justify-between gap-2"><p className="text-xs font-extrabold uppercase tracking-wide text-[#8c6570]">Need inspiration?</p><span className="text-[11px] text-[#9b8790]">{message.length}/1200</span></div>
+            <p className="mt-1 text-xs text-[#887b83]">Choose an idea to add it to your message, then edit it in your own words.</p>
+            <div className="mt-3 space-y-2">{(messageIdeas[occasion] || messageIdeas["just-because"]).map((idea, index) => <button key={index} type="button" onClick={() => setMessage(current => current.trim() ? current.trim() + "\n\n" + idea : idea)} className="w-full rounded-xl border border-[#f0e4e6] bg-white px-3 py-2 text-left text-xs leading-5 text-[#66545c] transition hover:border-[#e6a6b1]">+ {idea}</button>)}</div>
+          </div>
         </section>
 
         <section className="soft-card p-5">
@@ -180,10 +206,10 @@ export default function CreatePage() {
 
         <section className="soft-card p-5">
           <div className="flex items-center justify-between"><h2 className="font-extrabold">Your photographs</h2><span className="text-xs text-[#96909e]">{photos.length}/12</span></div>
-          <p className="mt-1 text-xs leading-5 text-[#898493]">Add up to 12 photos. The selected design will arrange them as part of the story.</p>
+          <p className="mt-1 text-xs leading-5 text-[#898493]">Add up to 12 photos, then use the arrows to decide their order. Your first photo leads the story.</p>
           <input ref={fileInput} type="file" accept="image/*" multiple className="hidden" onChange={e => addFiles(e.target.files)}/>
           <button onClick={() => fileInput.current?.click()} className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-[#d9d1dd] bg-[#fcfaff] p-5 text-sm font-bold text-[#7665bd]"><ImagePlus size={19}/> Upload photos</button>
-          {photos.length > 0 && <div className="mt-4 grid grid-cols-4 gap-2">{photos.map((p, i) => <div key={p.url} className="group relative aspect-square overflow-hidden rounded-lg"><img src={p.url} alt="" className="h-full w-full object-cover"/><button aria-label="Remove photo" onClick={() => removePhoto(i)} className="absolute right-1 top-1 rounded-full bg-black/65 p-1 text-white"><Trash2 size={12}/></button></div>)}</div>}
+          {photos.length > 0 && <div className="mt-4 grid grid-cols-4 gap-2">{photos.map((p, i) => <div key={p.url} className="group relative aspect-square overflow-hidden rounded-lg"><img src={p.url} alt="" className="h-full w-full object-cover"/><div className="absolute inset-x-1 bottom-1 flex justify-between gap-1"><button type="button" aria-label="Move photo earlier" disabled={i === 0} onClick={() => movePhoto(i, -1)} className="rounded-md bg-black/70 px-1.5 py-1 text-[10px] font-bold text-white disabled:opacity-30">←</button><span className="rounded-md bg-black/60 px-1.5 py-1 text-[10px] text-white">{i + 1}</span><button type="button" aria-label="Move photo later" disabled={i === photos.length - 1} onClick={() => movePhoto(i, 1)} className="rounded-md bg-black/70 px-1.5 py-1 text-[10px] font-bold text-white disabled:opacity-30">→</button></div><button aria-label="Remove photo" onClick={() => removePhoto(i)} className="absolute right-1 top-1 rounded-full bg-black/65 p-1 text-white"><Trash2 size={12}/></button></div>)}</div>}
         </section>
 
         <section className="soft-card p-5"><h2 className="font-extrabold">Choose a colour mood</h2><div className="mt-4 grid grid-cols-5 gap-2">{themes.map(t => <button key={t.name} onClick={() => setTheme(t)} title={t.name} className={`rounded-xl border-2 p-1 ${theme.name === t.name ? "border-[#ff7185]" : "border-transparent"}`}><span className="block h-9 rounded-lg" style={{ background: t.bg }}/><span className="mt-1 block text-[10px] font-bold">{t.name}</span></button>)}</div></section>

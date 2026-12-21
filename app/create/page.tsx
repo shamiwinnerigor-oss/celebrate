@@ -1,30 +1,179 @@
 "use client";
 import Link from "next/link";
-import { useRef,useState,useEffect } from "react";
+import { useRef, useState, useEffect } from "react";
 import { toPng } from "html-to-image";
 import { createClient } from "@/lib/supabase/client";
-import { ArrowLeft, Download, ImagePlus, Plus, Trash2, Sparkles, Upload, Link2 } from "lucide-react";
-type Photo={url:string;file:File};
-const themes=[{name:"Blush",bg:"#fff0ed",ink:"#49333b",accent:"#e87989"},{name:"Lavender",bg:"#f0edff",ink:"#38334e",accent:"#8c79d6"},{name:"Golden",bg:"#fff5d9",ink:"#51432b",accent:"#c18c39"},{name:"Evergreen",bg:"#e8f4ec",ink:"#294538",accent:"#548b69"},{name:"Midnight",bg:"#292638",ink:"#fffaf5",accent:"#ff91a2"}];
-export default function CreatePage(){
- const [title,setTitle]=useState("A little celebration for you");const [recipient,setRecipient]=useState("Someone special");const [message,setMessage]=useState("Some people make the world brighter just by being in it. Today is all about celebrating you and all the wonderful memories still to come.");const [occasion,setOccasion]=useState("birthday");const [theme,setTheme]=useState(themes[0]);const [photos,setPhotos]=useState<Photo[]>([]);const [busy,setBusy]=useState(false);const [notice,setNotice]=useState("");const [published,setPublished]=useState("");
- const preview=useRef<HTMLDivElement>(null);const fileInput=useRef<HTMLInputElement>(null);
- useEffect(()=>{const params=new URLSearchParams(window.location.search);const o=params.get("occasion");if(o)setOccasion(o);},[]);
- function addFiles(files:FileList|null){if(!files)return;const added=Array.from(files).filter(f=>f.type.startsWith("image/")).slice(0,12-photos.length).map(file=>({file,url:URL.createObjectURL(file)}));setPhotos(p=>[...p,...added].slice(0,12));}
- function removePhoto(index:number){setPhotos(p=>{URL.revokeObjectURL(p[index].url);return p.filter((_,i)=>i!==index)});}
- async function download(){if(!preview.current)return;setBusy(true);try{const data=await toPng(preview.current,{pixelRatio:2,cacheBust:true});const a=document.createElement("a");a.download="celebrate-preview.png";a.href=data;a.click();}catch{setNotice("We couldn't export this preview. Please try again.");}finally{setBusy(false);}}
- async function publish(){setBusy(true);setNotice("");setPublished("");try{const supabase=createClient();const {data:{user},error:authError}=await supabase.auth.getUser();if(authError||!user){window.location.href="/sign-in";return;}const id=crypto.randomUUID();const uploaded:string[]=[];for(let i=0;i<photos.length;i++){const p=photos[i];const ext=p.file.name.split(".").pop()||"jpg";const path=`${user.id}/${id}/${i}.${ext}`;const {error}=await supabase.storage.from("celebration-photos").upload(path,p.file,{upsert:true,contentType:p.file.type});if(error)throw error;const {data}=supabase.storage.from("celebration-photos").getPublicUrl(path);uploaded.push(data.publicUrl);}
- const slug=`${title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,35)||"celebration"}-${id.slice(0,6)}`;
- const {error}=await supabase.from("celebrations").insert({id,user_id:user.id,slug,title,recipient,message,occasion,theme:theme.name,theme_bg:theme.bg,theme_ink:theme.ink,theme_accent:theme.accent,photos:uploaded,published:true});
- if(error)throw error;const url=`${window.location.origin}/c/${slug}`;setPublished(url);setNotice("Your celebration website is live!");}catch(e){setNotice(e instanceof Error?e.message:"We couldn't publish your celebration. Check your Supabase setup.");}finally{setBusy(false);}}
- return <main className="min-h-screen bg-[#f8f6f7] pb-16"><div className="border-b bg-white"><div className="container flex h-[66px] items-center justify-between"><Link href="/" className="flex items-center gap-2 text-sm font-bold text-[#777386]"><ArrowLeft size={16}/> Back to Celebrate</Link><span className="text-sm font-black">Celebration studio <span className="text-[#ff7185]">✦</span></span><Link href="/dashboard" className="text-sm font-bold text-[#777386]">My celebrations</Link></div></div>
- <div className="container grid gap-8 py-8 lg:grid-cols-[390px_1fr]"><aside className="space-y-5"><div><p className="eyebrow">Make it yours</p><h1 className="mt-2 text-3xl font-black tracking-tight">Create a moment.</h1><p className="mt-2 text-sm leading-6 text-[#817c8b]">Build a page they can open, scroll through and keep coming back to.</p></div>
- <section className="soft-card space-y-4 p-5"><h2 className="font-extrabold">The occasion</h2><select value={occasion} onChange={e=>setOccasion(e.target.value)} className="w-full rounded-xl border border-[#e9e5e9] bg-white px-3 py-3 capitalize outline-none focus:border-[#ff7185]">{["birthday","friendship","christmas","new-year","graduation","anniversary","thank-you","congratulations","just-because"].map(x=><option key={x} value={x}>{x.replaceAll("-"," ")}</option>)}</select><label className="block text-sm font-bold">Page title<input value={title} onChange={e=>setTitle(e.target.value)} maxLength={70} className="mt-2 w-full rounded-xl border border-[#e9e5e9] px-3 py-3 font-normal outline-none focus:border-[#ff7185]"/></label><label className="block text-sm font-bold">Who is it for?<input value={recipient} onChange={e=>setRecipient(e.target.value)} maxLength={60} className="mt-2 w-full rounded-xl border border-[#e9e5e9] px-3 py-3 font-normal outline-none focus:border-[#ff7185]"/></label><label className="block text-sm font-bold">Your message<textarea value={message} onChange={e=>setMessage(e.target.value)} rows={5} maxLength={1200} className="mt-2 w-full resize-y rounded-xl border border-[#e9e5e9] px-3 py-3 font-normal leading-6 outline-none focus:border-[#ff7185]"/></label></section>
- <section className="soft-card p-5"><div className="flex items-center justify-between"><h2 className="font-extrabold">Your photographs</h2><span className="text-xs text-[#96909e]">{photos.length}/12</span></div><p className="mt-1 text-xs leading-5 text-[#898493]">Add up to 12 images. Your photos will appear in the celebration page.</p><input ref={fileInput} type="file" accept="image/*" multiple className="hidden" onChange={e=>addFiles(e.target.files)}/><button onClick={()=>fileInput.current?.click()} className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-[#d9d1dd] bg-[#fcfaff] p-5 text-sm font-bold text-[#7665bd]"><ImagePlus size={19}/> Upload photos</button>{photos.length>0&&<div className="mt-4 grid grid-cols-4 gap-2">{photos.map((p,i)=><div key={p.url} className="group relative aspect-square overflow-hidden rounded-lg"><img src={p.url} alt="" className="h-full w-full object-cover"/><button aria-label="Remove photo" onClick={()=>removePhoto(i)} className="absolute right-1 top-1 rounded-full bg-black/65 p-1 text-white opacity-100 sm:opacity-0 sm:group-hover:opacity-100"><Trash2 size={12}/></button></div>)}</div>}</section>
- <section className="soft-card p-5"><h2 className="font-extrabold">Choose a mood</h2><div className="mt-4 grid grid-cols-5 gap-2">{themes.map(t=><button key={t.name} onClick={()=>setTheme(t)} title={t.name} className={`rounded-xl border-2 p-1 ${theme.name===t.name?"border-[#ff7185]":"border-transparent"}`}><span className="block h-9 rounded-lg" style={{background:t.bg}}/><span className="mt-1 block text-[10px] font-bold">{t.name}</span></button>)}</div></section>
- <div className="space-y-3"><button onClick={download} disabled={busy} className="btn-light w-full"><Download size={17}/> Download preview as PNG</button><button onClick={publish} disabled={busy} className="btn-primary w-full"><Sparkles size={17}/>{busy?"Working…":"Publish celebration website"}</button>{notice&&<p className="rounded-xl bg-white p-3 text-sm leading-6 text-[#6d6575]">{notice}</p>}{published&&<div className="break-all rounded-xl border border-[#cce8d5] bg-[#effaf2] p-4 text-sm"><p className="font-bold text-[#286344]">Your shareable link</p><a className="mt-2 block underline" href={published} target="_blank">{published}</a><button onClick={()=>navigator.clipboard.writeText(published)} className="mt-3 inline-flex items-center gap-2 font-bold text-[#286344]"><Link2 size={15}/> Copy link</button></div>}</div>
- </aside>
- <section className="min-w-0"><div className="mb-4 flex items-center justify-between"><div><p className="eyebrow">Live preview</p><p className="mt-1 text-sm text-[#898493]">This is how your celebration will look.</p></div><span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-[#817c8b]">Website preview</span></div>
- <div className="rounded-[28px] border border-[#eae5eb] bg-[#eae7ed] p-3 sm:p-6"><div ref={preview} style={{background:theme.bg,color:theme.ink}} className="mx-auto min-h-[720px] max-w-[760px] overflow-hidden rounded-[20px] shadow-soft"><div className="relative flex min-h-[330px] flex-col items-center justify-center overflow-hidden px-7 py-14 text-center" style={{background:`linear-gradient(135deg,${theme.bg},${theme.accent}35)`}}><span className="text-4xl">✦</span><p className="mt-5 text-xs font-black uppercase tracking-[.24em]" style={{color:theme.accent}}>{occasion.replaceAll("-"," ")} celebration</p><h2 className="mt-4 max-w-[600px] text-4xl font-black leading-tight tracking-[-1.5px] sm:text-6xl">{title}</h2><p className="mt-4 text-lg opacity-70">For {recipient}</p><div className="mt-8 text-2xl">✧　♡　✧</div></div><div className="mx-auto max-w-[600px] px-7 py-12 text-center"><p className="text-xs font-black uppercase tracking-[.2em]" style={{color:theme.accent}}>A note from the heart</p><p className="mt-5 whitespace-pre-wrap text-lg leading-9">{message}</p><div className="mt-7 text-2xl">With love, always. ♡</div></div>{photos.length>0?<div className="px-5 pb-12 sm:px-10"><p className="mb-5 text-center text-xs font-black uppercase tracking-[.2em]" style={{color:theme.accent}}>Little moments, big memories</p><div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{photos.map((p,i)=><div key={p.url} className={`overflow-hidden rounded-xl ${i===0?"col-span-2 aspect-[2/1] sm:col-span-2": "aspect-square"}`}><img src={p.url} alt="" className="h-full w-full object-cover"/></div>)}</div></div>:<div className="mx-7 mb-10 rounded-2xl border border-dashed p-8 text-center opacity-60"><ImagePlus className="mx-auto" size={25}/><p className="mt-2 text-sm font-bold">Your photo memories will appear here</p><p className="mt-1 text-xs">Upload photos to bring this page to life.</p></div>}<div className="px-7 pb-10 text-center"><span className="text-2xl">✦</span><p className="mt-3 text-xs font-bold opacity-50">Made with love on Celebrate</p></div></div></div>
- <div className="mt-4 flex items-center gap-2 text-xs leading-5 text-[#898493]"><Sparkles size={14}/> Your published page is designed to work on phones, tablets and computers.</div></section></div></main>;
+import CelebrationExperience from "@/components/celebration-experience";
+import { ArrowLeft, Download, ImagePlus, Sparkles, Link2, Trash2, Check } from "lucide-react";
+
+type Photo = { url: string; file: File };
+type Theme = { name: string; bg: string; ink: string; accent: string };
+const themes: Theme[] = [
+  { name: "Blush", bg: "#fff0ed", ink: "#49333b", accent: "#e87989" },
+  { name: "Lavender", bg: "#f0edff", ink: "#38334e", accent: "#8c79d6" },
+  { name: "Golden", bg: "#fff5d9", ink: "#51432b", accent: "#c18c39" },
+  { name: "Evergreen", bg: "#e8f4ec", ink: "#294538", accent: "#548b69" },
+  { name: "Midnight", bg: "#292638", ink: "#fffaf5", accent: "#ff91a2" },
+];
+const christmasTemplates = [
+  { id: "christmas-tree-orbit", name: "Around the Christmas tree", detail: "Your photos orbit a decorated tree as the page unfolds.", icon: "🎄" },
+  { id: "christmas-snow-globe", name: "A snow globe of memories", detail: "Your photos float inside a glowing winter snow globe.", icon: "❄️" },
+  { id: "christmas-postcards", name: "Holiday postcards", detail: "A sequence of beautiful photo postcards and little notes.", icon: "💌" },
+];
+const standardTemplates = [
+  { id: "classic-story", name: "The story", detail: "An elegant letter followed by a photo story.", icon: "✉️" },
+  { id: "memory-film", name: "Memory gallery", detail: "A playful editorial arrangement of your favourite moments.", icon: "📷" },
+];
+const templateOptions = (occasion: string) => occasion === "christmas" ? christmasTemplates : standardTemplates;
+
+export default function CreatePage() {
+  const [title, setTitle] = useState("A little celebration for you");
+  const [recipient, setRecipient] = useState("Someone special");
+  const [message, setMessage] = useState("Some people make the world brighter just by being in it. Today is all about celebrating you and all the wonderful memories still to come.");
+  const [occasion, setOccasion] = useState("birthday");
+  const [templateId, setTemplateId] = useState("classic-story");
+  const [theme, setTheme] = useState(themes[0]);
+  const [photos, setPhotos] = useState<Photo[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [published, setPublished] = useState("");
+  const preview = useRef<HTMLDivElement>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const templates = templateOptions(occasion);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const o = params.get("occasion");
+    if (o) {
+      setOccasion(o);
+      setTemplateId(o === "christmas" ? "christmas-tree-orbit" : "classic-story");
+    }
+  }, []);
+
+  function changeOccasion(value: string) {
+    setOccasion(value);
+    setTemplateId(value === "christmas" ? "christmas-tree-orbit" : "classic-story");
+    if (value === "christmas") setTheme(themes[3]);
+  }
+
+  function addFiles(files: FileList | null) {
+    if (!files) return;
+    const remaining = 12 - photos.length;
+    const added = Array.from(files).filter(file => file.type.startsWith("image/")).slice(0, remaining)
+      .map(file => ({ file, url: URL.createObjectURL(file) }));
+    setPhotos(current => [...current, ...added].slice(0, 12));
+  }
+  function removePhoto(index: number) {
+    setPhotos(current => {
+      URL.revokeObjectURL(current[index].url);
+      return current.filter((_, i) => i !== index);
+    });
+  }
+
+  async function download() {
+    if (!preview.current) return;
+    setBusy(true);
+    try {
+      const data = await toPng(preview.current, { pixelRatio: 1, cacheBust: true });
+      const a = document.createElement("a");
+      a.download = "celebrate-preview.png";
+      a.href = data;
+      a.click();
+    } catch {
+      setNotice("We couldn't export this preview. You can still publish the website.");
+    } finally { setBusy(false); }
+  }
+
+  async function publish() {
+    setBusy(true); setNotice(""); setPublished("");
+    try {
+      const supabase = createClient();
+      const { data: { user }, error: authError } = await supabase.auth.getUser();
+      if (authError || !user) { window.location.href = "/sign-in"; return; }
+      const id = crypto.randomUUID();
+      const uploaded: string[] = [];
+      for (let i = 0; i < photos.length; i++) {
+        const p = photos[i];
+        const ext = p.file.name.split(".").pop() || "jpg";
+        const path = `${user.id}/${id}/${i}.${ext}`;
+        const { error } = await supabase.storage.from("celebration-photos").upload(path, p.file, { upsert: true, contentType: p.file.type });
+        if (error) throw error;
+        const { data } = supabase.storage.from("celebration-photos").getPublicUrl(path);
+        uploaded.push(data.publicUrl);
+      }
+      const slug = `${title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 35) || "celebration"}-${id.slice(0, 6)}`;
+      const { error } = await supabase.from("celebrations").insert({
+        id, user_id: user.id, slug, title, recipient, message, occasion, template_id: templateId,
+        theme: theme.name, theme_bg: theme.bg, theme_ink: theme.ink, theme_accent: theme.accent,
+        photos: uploaded, published: true,
+      });
+      if (error) throw error;
+      const url = `${window.location.origin}/c/${slug}`;
+      setPublished(url); setNotice("Your celebration website is live!");
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "We couldn't publish your celebration. Check your Supabase setup.");
+    } finally { setBusy(false); }
+  }
+
+  return <main className="min-h-screen bg-[#f8f6f7] pb-16">
+    <div className="border-b bg-white"><div className="container flex h-[66px] items-center justify-between">
+      <Link href="/" className="flex items-center gap-2 text-sm font-bold text-[#777386]"><ArrowLeft size={16}/> Back to Celebrate</Link>
+      <span className="text-sm font-black">Celebration studio <span className="text-[#ff7185]">✦</span></span>
+      <Link href="/dashboard" className="text-sm font-bold text-[#777386]">My celebrations</Link>
+    </div></div>
+
+    <div className="container grid gap-8 py-8 lg:grid-cols-[390px_1fr]">
+      <aside className="space-y-5">
+        <div><p className="eyebrow">Make it yours</p><h1 className="mt-2 text-3xl font-black tracking-tight">Create a moment.</h1>
+          <p className="mt-2 text-sm leading-6 text-[#817c8b]">Build a little website they can open, scroll through and keep coming back to.</p></div>
+
+        <section className="soft-card space-y-4 p-5">
+          <h2 className="font-extrabold">The occasion</h2>
+          <select value={occasion} onChange={e => changeOccasion(e.target.value)} className="w-full rounded-xl border border-[#e9e5e9] bg-white px-3 py-3 capitalize outline-none focus:border-[#ff7185]">
+            {["birthday","friendship","christmas","new-year","graduation","anniversary","thank-you","congratulations","just-because"].map(x => <option key={x} value={x}>{x.replaceAll("-", " ")}</option>)}
+          </select>
+          <label className="block text-sm font-bold">Page title<input value={title} onChange={e => setTitle(e.target.value)} maxLength={70} className="mt-2 w-full rounded-xl border border-[#e9e5e9] px-3 py-3 font-normal outline-none focus:border-[#ff7185]"/></label>
+          <label className="block text-sm font-bold">Who is it for?<input value={recipient} onChange={e => setRecipient(e.target.value)} maxLength={60} className="mt-2 w-full rounded-xl border border-[#e9e5e9] px-3 py-3 font-normal outline-none focus:border-[#ff7185]"/></label>
+          <label className="block text-sm font-bold">Your message<textarea value={message} onChange={e => setMessage(e.target.value)} rows={5} maxLength={1200} className="mt-2 w-full resize-y rounded-xl border border-[#e9e5e9] px-3 py-3 font-normal leading-6 outline-none focus:border-[#ff7185]"/></label>
+        </section>
+
+        <section className="soft-card p-5">
+          <div className="flex items-center justify-between"><h2 className="font-extrabold">Choose your experience</h2><span className="text-xs text-[#96909e]">{templates.length} designs</span></div>
+          <p className="mt-1 text-xs leading-5 text-[#898493]">These are different page experiences, not just photo arrangements.</p>
+          <div className="mt-4 space-y-2">
+            {templates.map(t => <button key={t.id} type="button" onClick={() => setTemplateId(t.id)} className={`w-full rounded-2xl border p-3 text-left transition ${templateId === t.id ? "border-[#315d45] bg-[#f0f7f1] ring-1 ring-[#315d45]" : "border-[#eee9ed] bg-white hover:border-[#cfc5ce]"}`}>
+              <div className="flex items-start gap-3"><span className="text-2xl">{t.icon}</span><span className="min-w-0 flex-1"><span className="flex items-center justify-between gap-2 text-sm font-extrabold">{t.name}{templateId === t.id && <Check size={16} className="shrink-0 text-[#315d45]"/>}</span><span className="mt-1 block text-xs leading-5 text-[#817c8b]">{t.detail}</span></span></div>
+            </button>)}
+          </div>
+        </section>
+
+        <section className="soft-card p-5">
+          <div className="flex items-center justify-between"><h2 className="font-extrabold">Your photographs</h2><span className="text-xs text-[#96909e]">{photos.length}/12</span></div>
+          <p className="mt-1 text-xs leading-5 text-[#898493]">Add up to 12 photos. The selected design will arrange them as part of the story.</p>
+          <input ref={fileInput} type="file" accept="image/*" multiple className="hidden" onChange={e => addFiles(e.target.files)}/>
+          <button onClick={() => fileInput.current?.click()} className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-[#d9d1dd] bg-[#fcfaff] p-5 text-sm font-bold text-[#7665bd]"><ImagePlus size={19}/> Upload photos</button>
+          {photos.length > 0 && <div className="mt-4 grid grid-cols-4 gap-2">{photos.map((p, i) => <div key={p.url} className="group relative aspect-square overflow-hidden rounded-lg"><img src={p.url} alt="" className="h-full w-full object-cover"/><button aria-label="Remove photo" onClick={() => removePhoto(i)} className="absolute right-1 top-1 rounded-full bg-black/65 p-1 text-white"><Trash2 size={12}/></button></div>)}</div>}
+        </section>
+
+        <section className="soft-card p-5"><h2 className="font-extrabold">Choose a colour mood</h2><div className="mt-4 grid grid-cols-5 gap-2">{themes.map(t => <button key={t.name} onClick={() => setTheme(t)} title={t.name} className={`rounded-xl border-2 p-1 ${theme.name === t.name ? "border-[#ff7185]" : "border-transparent"}`}><span className="block h-9 rounded-lg" style={{ background: t.bg }}/><span className="mt-1 block text-[10px] font-bold">{t.name}</span></button>)}</div></section>
+
+        <div className="space-y-3">
+          <button onClick={download} disabled={busy} className="btn-light w-full"><Download size={17}/> Download preview as PNG</button>
+          <button onClick={publish} disabled={busy} className="btn-primary w-full"><Sparkles size={17}/>{busy ? "Working…" : "Publish celebration website"}</button>
+          {notice && <p className="rounded-xl bg-white p-3 text-sm leading-6 text-[#6d6575]">{notice}</p>}
+          {published && <div className="break-all rounded-xl border border-[#cce8d5] bg-[#effaf2] p-4 text-sm"><p className="font-bold text-[#286344]">Your shareable link</p><a className="mt-2 block underline" href={published} target="_blank" rel="noreferrer">{published}</a><button onClick={() => navigator.clipboard.writeText(published)} className="mt-3 inline-flex items-center gap-2 font-bold text-[#286344]"><Link2 size={15}/> Copy link</button></div>}
+        </div>
+      </aside>
+
+      <section className="min-w-0">
+        <div className="mb-4 flex items-center justify-between"><div><p className="eyebrow">Live preview</p><p className="mt-1 text-sm text-[#898493]">Scroll inside the preview to experience the design.</p></div><span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-[#817c8b]">Website preview</span></div>
+        <div className="rounded-[28px] border border-[#eae5eb] bg-[#eae7ed] p-3 sm:p-5">
+          <div ref={preview} className="mx-auto max-w-[760px] overflow-hidden rounded-[20px] shadow-soft">
+            <CelebrationExperience title={title} recipient={recipient} message={message} occasion={occasion} templateId={templateId} photos={photos.map(p => p.url)} themeBg={theme.bg} themeInk={theme.ink} themeAccent={theme.accent}/>
+          </div>
+        </div>
+        <div className="mt-4 flex items-center gap-2 text-xs leading-5 text-[#898493]"><Sparkles size={14}/> The published page uses the same responsive design on phones, tablets and computers.</div>
+      </section>
+    </div>
+  </main>;
 }

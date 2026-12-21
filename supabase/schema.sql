@@ -13,6 +13,7 @@ create table if not exists public.celebrations (
  theme_ink text not null default '#49333b',
  theme_accent text not null default '#e87989',
  photos jsonb not null default '[]'::jsonb,
+ customization jsonb not null default '{}'::jsonb,
  published boolean not null default false,
  created_at timestamptz not null default now(),
  updated_at timestamptz not null default now()

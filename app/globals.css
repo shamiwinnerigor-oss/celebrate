@@ -111,7 +111,14 @@
 .scattered-photo-3{grid-column:5/span 4;grid-row:9/span 6;transform:rotate(-1.5deg)}
 .scattered-photo-4{grid-column:9/span 4;grid-row:8/span 5;transform:rotate(3deg)}
 .scattered-photo-5{grid-column:3/span 4;grid-row:16/span 5;transform:rotate(-2deg)}
-.scattered-photo:nth-child(n+7){grid-column:7/span 4;grid-row:16/span 5}
+
+.scattered-photo-6{grid-column:8/span 4;grid-row:16/span 6;transform:rotate(2deg)}
+.scattered-photo-7{grid-column:2/span 4;grid-row:23/span 5;transform:rotate(-3deg)}
+.scattered-photo-8{grid-column:7/span 5;grid-row:24/span 6;transform:rotate(3deg)}
+.scattered-photo-9{grid-column:1/span 4;grid-row:31/span 5;transform:rotate(-2deg)}
+.scattered-photo-10{grid-column:5/span 4;grid-row:32/span 6;transform:rotate(2deg)}
+.scattered-photo-11{grid-column:9/span 4;grid-row:32/span 5;transform:rotate(-3deg)}
+
 .birthday-gallery .scattered-photo-0{grid-column:1/span 5;grid-row:span 7}
 .birthday-gallery .scattered-photo-1{grid-column:8/span 5;grid-row:2/span 6}
 .friendship-gallery .scattered-photo-0{grid-column:2/span 4}
@@ -151,7 +158,14 @@
  .scattered-photo-3{grid-column:4/span 3;grid-row:18/span 6}
  .scattered-photo-4{grid-column:1/span 3;grid-row:25/span 5}
  .scattered-photo-5{grid-column:4/span 3;grid-row:30/span 5}
- .scattered-photo:nth-child(n+7){grid-column:2/span 4;grid-row:auto}
+ 
+ .scattered-photo-6{grid-column:2/span 4;grid-row:37/span 5}
+ .scattered-photo-7{grid-column:1/span 4;grid-row:43/span 5}
+ .scattered-photo-8{grid-column:3/span 4;grid-row:49/span 5}
+ .scattered-photo-9{grid-column:1/span 3;grid-row:55/span 5}
+ .scattered-photo-10{grid-column:4/span 3;grid-row:61/span 5}
+ .scattered-photo-11{grid-column:2/span 4;grid-row:67/span 5}
+
  .memory-feature{grid-template-columns:1fr;gap:10px;padding:10px}
  .memory-feature>img{height:250px}
  .memory-feature>div{padding:14px}
@@ -216,7 +230,7 @@
 .template-gift-explosion .cover-action{animation:giftContentIn .7s .55s both}
 @keyframes giftIdle{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
 @keyframes giftSpark{0%,100%{opacity:.35;transform:scale(.8) rotate(-8deg)}50%{opacity:1;transform:scale(1.2) rotate(12deg)}}
-@keyframes giftPhotoBlast{0%{opacity:0;transform:translate(-50%,-50%) scale(.08) rotate(0)}22%{opacity:1}75%{opacity:1}100%{opacity:1;transform:translate(var(--burst-x),var(--burst-y)) scale(1) rotate(calc((var(--burst-index) - 5)*5deg))}}
+@keyframes giftPhotoBlast{0%{opacity:0;transform:translate(-50%,-50%) scale(.08) rotate(0)}22%{opacity:1}75%{opacity:1}100%{opacity:1;transform:translate(calc(-50% + var(--burst-x)),calc(-50% + var(--burst-y))) scale(1) rotate(calc((var(--burst-index) - 5)*5deg))}}
 @keyframes giftContentIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:640px){.gift-opening{min-height:78svh}.gift-box-button{transform:scale(.88);margin:0}.gift-photo-burst img{width:74px;height:92px}.gift-photo-burst img:nth-child(n+7){display:none}}
 @media(prefers-reduced-motion:reduce){.gift-box,.gift-spark,.gift-photo-burst img{animation:none!important}.gift-photo-burst img{opacity:1;transform:translate(var(--burst-x),var(--burst-y)) scale(.85)}}

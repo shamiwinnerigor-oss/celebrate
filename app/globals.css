@@ -159,3 +159,35 @@
  .surprise-section{padding:80px 18px}
 }
 @media(prefers-reduced-motion:reduce){.experience-button,.scattered-photo,.surprise-reveal{transition:none;animation:none}}
+
+
+/* Occasion-specific template identities */
+.template-birthday-confetti .celebrate-cover:before{content:"✦  ·  ✧  ·  ✺  ·  ✦";position:absolute;top:13%;left:0;right:0;text-align:center;color:var(--celebrate-accent);font-size:clamp(18px,4vw,34px);letter-spacing:1.1em;opacity:.55;animation:emblemFloat 5s ease-in-out infinite}
+.template-birthday-memory-trail .scattered-photo:nth-child(odd){border-radius:3px;transform:rotate(-4deg)}
+.template-birthday-memory-trail .scattered-photo:nth-child(even){border-radius:3px;transform:rotate(3deg)}
+.template-birthday-surprise .cover-emblem{font-size:76px;text-shadow:0 12px 35px color-mix(in srgb,var(--celebrate-accent) 35%,transparent)}
+.template-friendship-scrapbook .scattered-photo{border-radius:4px;padding-bottom:37px}
+.template-friendship-scrapbook .scattered-photo:nth-child(3n){transform:rotate(5deg)}
+.template-friendship-photo-walk .scattered-gallery{max-width:820px;grid-template-columns:repeat(8,minmax(0,1fr))}
+.template-friendship-photo-walk .scattered-photo:nth-child(odd){grid-column:1/span 4}
+.template-friendship-photo-walk .scattered-photo:nth-child(even){grid-column:5/span 4;margin-top:80px}
+.template-graduation-chapters .experience-memory-section{background:linear-gradient(180deg,#f6f0df,var(--celebrate-bg))}
+.template-graduation-chapters .scattered-photo{border:1px solid #d4bd87}
+.template-graduation-spotlight .celebrate-cover{background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--celebrate-accent) 28%,var(--celebrate-bg)),var(--celebrate-bg) 72%)}
+.template-newyear-midnight .celebrate-cover{background:radial-gradient(ellipse at 50% 35%,#43547f,#1b2440 55%,#101a32)}
+.template-newyear-midnight .cover-emblem{color:#f4d17d;text-shadow:0 0 35px #f4d17d88}
+.template-newyear-yearbook .scattered-photo{background:#17213d;color:#f9efd8}
+.template-newyear-yearbook .scattered-photo figcaption{color:#f9efd8}
+.template-anniversary-timeline .scattered-gallery{position:relative}
+.template-anniversary-timeline .scattered-photo{border-radius:14px}
+.template-anniversary-gallery .scattered-photo{padding:12px 12px 35px}
+.template-thanks-bloom .cover-emblem{font-size:70px;color:#6f9d76}
+.template-thanks-bloom .surprise-section{background:linear-gradient(145deg,#edf5e9,#fff8ef)}
+.template-congrats-spotlight .celebrate-cover{background:linear-gradient(145deg,color-mix(in srgb,var(--celebrate-accent) 28%,var(--celebrate-bg)),var(--celebrate-bg) 65%)}
+.template-congrats-journey .scattered-photo{border-radius:18px}
+.template-justbecause-surprise .surprise-section{background:radial-gradient(ellipse at center,color-mix(in srgb,var(--celebrate-accent) 22%,var(--celebrate-bg)),var(--celebrate-bg) 70%)}
+@media(max-width:700px){
+ .template-friendship-photo-walk .scattered-gallery{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .template-friendship-photo-walk .scattered-photo:nth-child(odd){grid-column:1/span 5}
+ .template-friendship-photo-walk .scattered-photo:nth-child(even){grid-column:2/span 5;margin-top:20px}
+}

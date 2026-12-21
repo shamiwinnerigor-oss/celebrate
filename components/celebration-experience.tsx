@@ -8,6 +8,7 @@ type Props = {
 
 const captions = ["The day we laughed", "One for the memory book", "A moment worth keeping", "The good old days", "Little things, big memories", "A story worth telling"];
 const ornaments = ["✦", "❄", "✧", "❅", "✦", "❄", "✧", "❅"];
+const burstOffsets = [[-280,-180],[210,-220],[-90,-270],[300,-40],[-320,35],[100,190],[-210,220],[270,180],[-30,280],[20,-130],[-170,-30],[170,20]];
 
 function Tree() {
   return <div className="christmas-tree" aria-label="Decorated Christmas tree">
@@ -63,7 +64,7 @@ export default function CelebrationExperience({ title, recipient, message, occas
         </button>
         <p className="gift-hint">TAP THE GIFT TO OPEN</p>
       </div> : <>
-        {isGiftExplosion && <div className="gift-photo-burst" aria-hidden="true">{safePhotos.map((photo, i) => <img key={photo + i} src={photo} alt="" style={{ "--burst-index": i, "--burst-total": safePhotos.length } as React.CSSProperties} />)}</div>}
+        {isGiftExplosion && <div className="gift-photo-burst" aria-hidden="true">{safePhotos.map((photo, i) => <img key={photo + i} src={photo} alt="" style={{ "--burst-index": i, "--burst-total": safePhotos.length, "--burst-x": `${burstOffsets[i % burstOffsets.length][0]}px`, "--burst-y": `${burstOffsets[i % burstOffsets.length][1]}px` } as React.CSSProperties} />)}</div>}
         <span className="cover-kicker">{isGiftExplosion ? "Your surprise is here" : coverKicker}</span><div className="cover-emblem">{isGiftExplosion ? "✦" : isChristmas ? "✧" : isBirthday ? "✺" : isGraduation ? "✦" : isNewYear ? "✷" : "♡"}</div>
         <p className="cover-overline">MADE ESPECIALLY FOR</p><h1>{title}</h1><p className="cover-recipient">{recipient}</p>
         <div className="cover-rule"><span />{isChristmas ? "MERRY CHRISTMAS" : isBirthday ? "HAPPY BIRTHDAY" : isGraduation ? "THE NEXT CHAPTER" : isNewYear ? "HAPPY NEW YEAR" : label.toUpperCase()}<span /></div>

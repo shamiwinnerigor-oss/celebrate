@@ -511,7 +511,7 @@ export default function CreatePage() {
         </div>
       </aside>
 
-      <section className="min-w-0">
+      <section className="min-w-0 xl:sticky xl:top-6 xl:self-start">
         <div className="mb-4 flex items-center justify-between"><div><p className="eyebrow">Live preview</p><p className="mt-1 text-sm text-[#898493]">Scroll inside the preview to experience the design.</p></div><span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-[#817c8b]">Website preview</span></div>
         <div className="rounded-[24px] border border-[#eae5eb] bg-[#eae7ed] p-2 sm:p-3">
           <div className="preview-browser-bar"><span></span><span></span><span></span><p>Live mini-website · scroll to explore</p></div>

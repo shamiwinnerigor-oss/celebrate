@@ -28,6 +28,7 @@ export default function CelebrationExperience({ title, recipient, message, occas
   };
   const background = customization._background || {};
   const decorations = Array.isArray(customization._decorations) ? customization._decorations : [];
+  const galleryLayout = customization._galleryLayout || "editorial";
   const patternLayers = background.pattern === "dots"
     ? "radial-gradient(rgba(255,255,255,.24) 1.2px, transparent 1.4px)"
     : background.pattern === "grid"
@@ -125,7 +126,7 @@ export default function CelebrationExperience({ title, recipient, message, occas
       <div className="tree-gallery-heading celebrate-reveal"><p className="section-label">{isChristmas ? "Memories dressed for the season" : isBirthday ? "A little gallery of you" : isFriendship ? "The story of us" : isGraduation ? "The moments that brought you here" : isNewYear ? "A look back before we look ahead" : "A collection of little moments"}</p><h2>{isChristmas ? "Our little world of Christmas." : isBirthday ? "A life full of little celebrations." : isFriendship ? "Look how far our memories go." : isGraduation ? "Every step led to this moment." : isNewYear ? "The year, in little snapshots." : "Memories we made."}</h2><p>Scroll around. Every picture holds a little piece of the story.</p></div>
       {isOrbit ? <div className="tree-orbit-stage"><Tree /><div className="orbit-ring" /><div className="orbit-track">{safePhotos.map((photo, i) => <figure className="orbit-photo" key={photo + i} style={{ "--photo-index": i, "--photo-count": safePhotos.length } as React.CSSProperties}><img src={photo} alt={`Christmas memory ${i + 1}`} /><figcaption>{captions[i % captions.length]}</figcaption></figure>)}</div></div>
       : isGlobe ? <div className="snowglobe"><div className="globe-snow">{ornaments.map((o, i) => <span key={i} style={{ left: `${(i * 29) % 90 + 5}%`, top: `${(i * 43) % 85 + 5}%` }}>{o}</span>)}</div>{safePhotos.slice(0, 5).map((photo, i) => <img key={photo + i} src={photo} alt={`Memory ${i + 1}`} className={`globe-photo globe-photo-${i + 1}`} />)}</div>
-      : <div className={`scattered-gallery ${isFriendship ? "friendship-gallery" : ""} ${isBirthday ? "birthday-gallery" : ""} ${isGraduation ? "graduation-gallery" : ""} ${isNewYear ? "newyear-gallery" : ""}`}>
+      : <div className={`scattered-gallery gallery-layout-${galleryLayout} ${isFriendship ? "friendship-gallery" : ""} ${isBirthday ? "birthday-gallery" : ""} ${isGraduation ? "graduation-gallery" : ""} ${isNewYear ? "newyear-gallery" : ""}`}>
         {orderedPhotos.map(({ photo, i }) => <figure key={photo + i} style={elementStyle(`gallery-${i + 1}`)} className={`scattered-photo scattered-photo-${i % 12}`}><img src={photo} alt={`Celebration memory ${i + 1}`} /><figcaption><span>0{i + 1}</span>{captions[i % captions.length]}</figcaption></figure>)}
       </div>}
       <div className="memory-interaction celebrate-reveal">

@@ -396,6 +396,7 @@ export default function CreatePage() {
           <div ref={preview} className="mx-auto max-w-[900px] overflow-hidden rounded-[14px] shadow-soft">
             <CelebrationExperience title={title} recipient={recipient} message={message} occasion={occasion} templateId={templateId} photos={photos.map(p => p.url)} themeBg={theme.bg} themeInk={theme.ink} themeAccent={theme.accent} customization={{ ...customization, _background: background, _decorations: decorations, _galleryLayout: galleryLayout, _ambientEffect: ambientEffect, _effectIntensity: effectIntensity, _effectSpeed: effectSpeed, _relationship: relationship, _creatorName: creatorName }}/>
           </div>
+          </div>
         </div>
         <div className="mt-4 flex items-center gap-2 text-xs leading-5 text-[#898493]"><Sparkles size={14}/> Your shared celebration is designed to work on phones, tablets and computers.</div>
       </section>

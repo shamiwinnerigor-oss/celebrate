@@ -1,0 +1,3 @@
+import Link from "next/link";
+import { Sparkles } from "lucide-react";
+export default function NotFound(){return <main className="grid min-h-[75vh] place-items-center bg-[#fff9f6] px-6 text-center"><div><div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-[#eeeaff] text-[#806bd0]"><Sparkles size={28}/></div><p className="eyebrow mt-6">A little plot twist</p><h1 className="mt-3 text-4xl font-black">This page wandered off.</h1><p className="mx-auto mt-4 max-w-md leading-7 text-[#817c8b]">We couldn't find that celebration. It may be private, unpublished or no longer available.</p><Link href="/" className="btn-primary mt-7">Back to Celebrate</Link></div></main>}

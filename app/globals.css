@@ -318,3 +318,21 @@
 .celebration-experience.has-custom-background .section-ornament{
   color:var(--celebrate-accent);
 }
+
+
+.cover-relationship{
+  margin-top:.55rem;
+  color:var(--celebrate-accent);
+  font-size:.82rem;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  opacity:.9;
+  animation:cover-rise .9s .25s both;
+}
+.celebrate-ending small{
+  display:inline-block;
+  max-width:90%;
+  line-height:1.8;
+  letter-spacing:.16em;
+}

@@ -319,9 +319,13 @@ export default function CreatePage() {
       const { error } = await supabase.from("celebrations").insert({
         id, user_id: user.id, slug, title, recipient, message, occasion, template_id: templateId,
         theme: theme.name, theme_bg: theme.bg, theme_ink: theme.ink, theme_accent: theme.accent,
-        photos: uploaded, customization: savedCustomization, visibility, published: true,
+        photos: uploaded, customization: savedCustomization, visibility, published: !isPrivate,
       });
       if (error) throw error;
+      if (isPrivate) {
+        setNotice("Saved privately to your account. It has no public share link.");
+        return;
+      }
       const url = `${window.location.origin}/c/${slug}`;
       setPublished(url); setNotice("Your celebration is ready to share!");
     } catch (error) {
@@ -498,7 +502,7 @@ export default function CreatePage() {
               <option value="unlisted">Unlisted · only people with the link</option>
               <option value="private">Private · only you can access it</option>
             </select>
-            <p className="text-[11px] leading-5 text-[#898493]">{visibility === "public" ? "Your published page is accessible to anyone. A public discovery directory is not available yet." : visibility === "unlisted" ? "The page is accessible by its unique link, but Celebrate does not currently list it in a public directory." : "Only your signed-in account can read the celebration record. Its photos are stored in a private bucket and are not publicly served."}</p>
+            <p className="text-[11px] leading-5 text-[#898493]">{visibility === "public" ? "Your published page is accessible to anyone. A public discovery directory is not available yet." : visibility === "unlisted" ? "The page is accessible by its unique link, but Celebrate does not currently list it in a public directory." : "This saves the celebration to your account without publishing a public website or share link. Its photos are stored in a private bucket."}</p>
           </div>
           <button onClick={download} disabled={busy} className="btn-light w-full"><Download size={17}/> Download preview as PNG</button>
           <button onClick={publish} disabled={busy} className="btn-primary w-full"><Sparkles size={17}/>{busy ? "Creating your link…" : "Share celebration"}</button>

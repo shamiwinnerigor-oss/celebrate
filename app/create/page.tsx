@@ -94,6 +94,7 @@ export default function CreatePage() {
   const [backgroundFile, setBackgroundFile] = useState<File | null>(null);
   const [backgroundInputKey, setBackgroundInputKey] = useState(0);
   const [decorations, setDecorations] = useState<Decoration[]>([]);
+  const [galleryLayout, setGalleryLayout] = useState<"editorial" | "masonry" | "polaroid" | "cinematic">("editorial");
   const [selectedDecoration, setSelectedDecoration] = useState(0);
   const decorationPresets = [{ symbol: "✦", label: "Sparkle", color: "#e6b84c" }, { symbol: "♡", label: "Heart", color: "#e87989" }, { symbol: "✿", label: "Flower", color: "#d58aa9" }, { symbol: "★", label: "Star", color: "#d5a23e" }, { symbol: "🦋", label: "Butterfly", color: "#8c79d6" }, { symbol: "🎈", label: "Balloon", color: "#e87989" }, { symbol: "☁", label: "Cloud", color: "#ffffff" }, { symbol: "❀", label: "Bloom", color: "#d58aa9" }, { symbol: "✧", label: "Twinkle", color: "#f0d58a" }, { symbol: "🎉", label: "Party", color: "#e87989" }];
   const activeDecoration = decorations[selectedDecoration];
@@ -200,7 +201,7 @@ export default function CreatePage() {
         const { data } = supabase.storage.from("celebration-photos").getPublicUrl(path);
         savedBackground = { ...background, imageUrl: data.publicUrl };
       }
-      const savedCustomization: Customization = { ...customization, _background: savedBackground, _decorations: decorations, _relationship: relationship.trim(), _creatorName: creatorName.trim() };
+      const savedCustomization: Customization = { ...customization, _background: savedBackground, _decorations: decorations, _galleryLayout: galleryLayout, _relationship: relationship.trim(), _creatorName: creatorName.trim() };
       const slug = `${title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 35) || "celebration"}-${id.slice(0, 6)}`;
       const { error } = await supabase.from("celebrations").insert({
         id, user_id: user.id, slug, title, recipient, message, occasion, template_id: templateId,
@@ -226,6 +227,13 @@ export default function CreatePage() {
       <aside className="space-y-5">
         <div><p className="eyebrow">Make it yours</p><h1 className="mt-2 text-3xl font-black tracking-tight">Create a moment.</h1>
           <p className="mt-2 text-sm leading-6 text-[#817c8b]">Shape every part of the experience: choose the story, write the words, arrange the photos and set the mood.</p></div>
+
+        <section className="soft-card space-y-4 p-5">
+          <div><p className="eyebrow">Creative control</p><h2 className="font-extrabold">Photo composition</h2><p className="mt-1 text-xs leading-5 text-[#898493]">Choose how your memories flow through the page. Fine-tune individual photo positions in the layout controls.</p></div>
+          <div className="grid grid-cols-2 gap-2">
+            {([{id:"editorial",name:"Editorial scatter",detail:"Overlapping portfolio layout"},{id:"masonry",name:"Masonry flow",detail:"Uneven magazine columns"},{id:"polaroid",name:"Polaroid wall",detail:"Tilted printed snapshots"},{id:"cinematic",name:"Cinematic",detail:"Large alternating frames"}] as const).map(layout => <button key={layout.id} type="button" onClick={() => setGalleryLayout(layout.id)} className={`rounded-xl border p-3 text-left transition ${galleryLayout===layout.id?"border-[#315d45] bg-[#f0f7f1] ring-1 ring-[#315d45]":"border-[#e9e5e9] bg-white hover:border-[#d58aa9]"}`}><span className="block text-xs font-extrabold">{layout.name}</span><span className="mt-1 block text-[10px] leading-4 text-[#898493]">{layout.detail}</span></button>)}
+          </div>
+        </section>
 
         <section className="soft-card space-y-4 p-5">
           <div><p className="eyebrow">Add personality</p><h2 className="font-extrabold">Decoration studio</h2><p className="mt-1 text-xs leading-5 text-[#898493]">Add several decorative elements, then customize each one's position, colour, size and animation.</p></div>
@@ -352,7 +360,7 @@ export default function CreatePage() {
         <div className="mb-4 flex items-center justify-between"><div><p className="eyebrow">Live preview</p><p className="mt-1 text-sm text-[#898493]">Scroll inside the preview to experience the design.</p></div><span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-[#817c8b]">Website preview</span></div>
         <div className="rounded-[28px] border border-[#eae5eb] bg-[#eae7ed] p-3 sm:p-5">
           <div ref={preview} className="mx-auto max-w-[760px] overflow-hidden rounded-[20px] shadow-soft">
-            <CelebrationExperience title={title} recipient={recipient} message={message} occasion={occasion} templateId={templateId} photos={photos.map(p => p.url)} themeBg={theme.bg} themeInk={theme.ink} themeAccent={theme.accent} customization={{ ...customization, _background: background, _decorations: decorations, _relationship: relationship, _creatorName: creatorName }}/>
+            <CelebrationExperience title={title} recipient={recipient} message={message} occasion={occasion} templateId={templateId} photos={photos.map(p => p.url)} themeBg={theme.bg} themeInk={theme.ink} themeAccent={theme.accent} customization={{ ...customization, _background: background, _decorations: decorations, _galleryLayout: galleryLayout, _relationship: relationship, _creatorName: creatorName }}/>
           </div>
         </div>
         <div className="mt-4 flex items-center gap-2 text-xs leading-5 text-[#898493]"><Sparkles size={14}/> The published page uses the same responsive design on phones, tablets and computers.</div>

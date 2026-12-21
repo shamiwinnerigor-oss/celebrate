@@ -10,6 +10,7 @@ type Theme = { name: string; bg: string; ink: string; accent: string };
 type ElementTransform = { x: number; y: number; scale: number; rotate: number };
 type Decoration = { id: string; symbol: string; color: string; size: number; x: number; y: number; rotate: number; opacity: number; motion: "float" | "spin" | "pulse" | "none" };
 type BackgroundCustomization = { mode: "solid" | "gradient" | "image"; color: string; from: string; to: string; angle: number; overlay: number; pattern: "none" | "dots" | "grid" | "glow" | "blobs" | "waves" | "rings" | "confetti" | "diagonal" | "arches"; imageUrl?: string };
+type MusicTrack = { id: string; name: string; artist: string; albumImage: string; audio: string; licenseUrl: string; duration: number };
 type Customization = { [key: string]: ElementTransform | BackgroundCustomization | Decoration[] | MusicTrack | { id: string; name: string; artist: string; audio: string; licenseUrl: string } | string | number | null | undefined; _background?: BackgroundCustomization; _decorations?: Decoration[]; _relationship?: string; _creatorName?: string; _ambientEffect?: string; _effectIntensity?: number; _effectSpeed?: number };
 const editableElements = [
   { id: "title", label: "Main title" }, { id: "recipient", label: "Recipient name" },
@@ -121,7 +122,6 @@ export default function CreatePage() {
   const [ambientEffect, setAmbientEffect] = useState<"none" | "snow" | "butterflies" | "bubbles" | "fireflies" | "petals" | "confetti">("none");
   const [effectIntensity, setEffectIntensity] = useState(2);
   const [effectSpeed, setEffectSpeed] = useState(2);
-  type MusicTrack = { id: string; name: string; artist: string; albumImage: string; audio: string; licenseUrl: string; duration: number };
   const [musicQuery, setMusicQuery] = useState("");
   const [musicMood, setMusicMood] = useState("relaxing");
   const [musicResults, setMusicResults] = useState<MusicTrack[]>([]);

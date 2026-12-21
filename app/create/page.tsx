@@ -202,7 +202,7 @@ export default function CreatePage() {
       a.href = data;
       a.click();
     } catch {
-      setNotice("We couldn't export this preview. You can still publish the website.");
+      setNotice("We couldn't download this preview. You can still share your celebration online.");
     } finally { setBusy(false); }
   }
 
@@ -241,9 +241,9 @@ export default function CreatePage() {
       });
       if (error) throw error;
       const url = `${window.location.origin}/c/${slug}`;
-      setPublished(url); setNotice("Your celebration website is live!");
+      setPublished(url); setNotice("Your celebration is ready to share!");
     } catch (error) {
-      setNotice(error instanceof Error ? error.message : "We couldn't publish your celebration. Check your Supabase setup.");
+      setNotice(error instanceof Error ? error.message : "We couldn't create your celebration link. Please try again.");
     } finally { setBusy(false); }
   }
 
@@ -257,12 +257,13 @@ export default function CreatePage() {
     <div className="container grid gap-6 py-6 xl:grid-cols-[430px_minmax(0,1fr)]">
       <aside className="space-y-5">
         <div><p className="eyebrow">Make it yours</p><h1 className="mt-2 text-3xl font-black tracking-tight">Create a moment.</h1>
-          <p className="mt-2 text-sm leading-6 text-[#817c8b]">Shape every part of the experience: choose the story, write the words, arrange the photos and set the mood.</p></div>
+          <p className="mt-2 text-sm leading-6 text-[#817c8b]">Follow the steps below. Add your message and photos first, then choose a look. The preview on the right updates as you make changes. You can skip any optional step.</p></div>
 
+        <div className="rounded-xl border border-[#e9e5e9] bg-white p-3 text-xs leading-5 text-[#817c8b]"><strong className="text-[#494252]">Quick guide:</strong> 1. Tell us who it is for. 2. Pick a design. 3. Add photos and your message. 4. Adjust the look if you want. 5. Press <strong className="text-[#494252]">Share celebration</strong> to get a link.</div>
         <nav aria-label="Creation steps" className="create-step-nav">
-          <p className="mb-2 text-[10px] font-extrabold uppercase tracking-[.16em] text-[#898493]">Build your mini-website</p>
+          <p className="mb-2 text-[10px] font-extrabold uppercase tracking-[.16em] text-[#898493]">Your simple creation steps</p>
           <div className="grid grid-cols-4 gap-1.5">
-            {[["01","Story","section-story"],["02","Experience","section-experience"],["03","Photos","section-photos"],["04","Layout","section-layout"],["05","Appearance","section-background"],["06","Decor","section-decorations"],["07","Adjust","section-position"],["08","Publish","section-publish"]].map(([number,label,target]) => <a key={target} href={`#${target}`} className="create-step-link"><span>{number}</span>{label}</a>)}
+            {[["01","Your story","section-story"],["02","Design","section-experience"],["03","Add photos","section-photos"],["04","Photo layout","section-layout"],["05","Background","section-background"],["06","Effects","section-decorations"],["07","Arrange","section-position"],["08","Share","section-publish"]].map(([number,label,target]) => <a key={target} href={`#${target}`} className="create-step-link"><span>{number}</span>{label}</a>)}
           </div>
         </nav>
 <section id="section-story" className="soft-card space-y-4 p-5">
@@ -301,14 +302,14 @@ export default function CreatePage() {
         </section>
 
         <section id="section-layout" className="soft-card space-y-4 p-5">
-          <div><p className="eyebrow">04 · Layout</p><h2 className="font-extrabold">Photo composition</h2><p className="mt-1 text-xs leading-5 text-[#898493]">Choose how your memories flow through the page. Fine-tune individual photo positions in the layout controls.</p></div>
+          <div><p className="eyebrow">04 · Layout</p><h2 className="font-extrabold">Choose a photo layout</h2><p className="mt-1 text-xs leading-5 text-[#898493]">This controls how all your photos are arranged. Pick the style you like; you can still move individual items in the Arrange step.</p></div>
           <div className="grid grid-cols-2 gap-2">
             {([{id:"editorial",name:"Editorial scatter",detail:"Overlapping portfolio layout"},{id:"masonry",name:"Masonry flow",detail:"Uneven magazine columns"},{id:"polaroid",name:"Polaroid wall",detail:"Tilted printed snapshots"},{id:"cinematic",name:"Cinematic",detail:"Large alternating frames"}] as const).map(layout => <button key={layout.id} type="button" onClick={() => setGalleryLayout(layout.id)} className={`rounded-xl border p-3 text-left transition ${galleryLayout===layout.id?"border-[#315d45] bg-[#f0f7f1] ring-1 ring-[#315d45]":"border-[#e9e5e9] bg-white hover:border-[#d58aa9]"}`}><span className="block text-xs font-extrabold">{layout.name}</span><span className="mt-1 block text-[10px] leading-4 text-[#898493]">{layout.detail}</span></button>)}
           </div>
         </section>
 
         <section id="section-background" className="soft-card space-y-4 p-5">
-          <div><p className="eyebrow">05 · Set the mood</p><h2 className="font-extrabold">Background studio</h2><p className="mt-1 text-xs leading-5 text-[#898493]">Build your own backdrop with colours, gradients, uploaded images, overlays and textures.</p></div>
+          <div><p className="eyebrow">05 · Set the mood</p><h2 className="font-extrabold">Choose your background</h2><p className="mt-1 text-xs leading-5 text-[#898493]">Choose one colour, blend two colours, or upload a picture to use behind your celebration. You can also add a subtle pattern.</p></div>
           <div className="grid grid-cols-3 gap-2">
             {(["solid","gradient","image"] as const).map(mode => <button key={mode} type="button" onClick={() => setBackground(current => ({ ...current, mode }))} className={`rounded-xl border px-2 py-3 text-xs font-bold capitalize ${background.mode === mode ? "border-[#315d45] bg-[#f0f7f1] text-[#315d45]" : "border-[#e9e5e9] bg-white"}`}>{mode === "solid" ? "One colour" : mode === "gradient" ? "Gradient" : "Photo background"}</button>)}
           </div>
@@ -343,7 +344,7 @@ export default function CreatePage() {
         <section id="section-theme" className="soft-card p-5"><p className="eyebrow">05 · Colour palette</p><h2 className="font-extrabold">Choose a colour mood</h2><div className="mt-4 grid grid-cols-5 gap-2">{themes.map(t => <button key={t.name} onClick={() => setTheme(t)} title={t.name} className={`rounded-xl border-2 p-1 ${theme.name === t.name ? "border-[#ff7185]" : "border-transparent"}`}><span className="block h-9 rounded-lg" style={{ background: t.bg }}/><span className="mt-1 block text-[10px] font-bold">{t.name}</span></button>)}</div></section>
 
 <section id="section-decorations" className="soft-card space-y-4 p-5">
-  <div><p className="eyebrow">06 · Living atmosphere</p><h2 className="font-extrabold">Motion effects</h2><p className="mt-1 text-xs leading-5 text-[#898493]">Choose an effect that moves naturally through the whole celebration page, not fixed stickers.</p></div>
+  <div><p className="eyebrow">06 · Living atmosphere</p><h2 className="font-extrabold">Add moving effects</h2><p className="mt-1 text-xs leading-5 text-[#898493]">Choose what visitors will see moving across the page, such as snow, butterflies or confetti. These effects move as visitors scroll. This step is optional.</p></div>
   <div className="grid grid-cols-2 gap-2">
     {([["none","No effect","○"],["snow","Falling snow","❄️"],["butterflies","Flying butterflies","🦋"],["bubbles","Floating bubbles","◌"],["fireflies","Wandering fireflies","✦"],["petals","Falling petals","🌸"],["confetti","Celebration confetti","🎊"]] as const).map(([id,label,icon]) => <button key={id} type="button" onClick={() => setAmbientEffect(id)} className={ambientEffect===id?"flex items-center gap-2 rounded-xl border border-[#315d45] bg-[#f0f7f1] p-3 text-left ring-1 ring-[#315d45]":"flex items-center gap-2 rounded-xl border border-[#e9e5e9] bg-white p-3 text-left"}><span className="text-xl">{icon}</span><span className="text-xs font-bold">{label}</span></button>)}
   </div>
@@ -355,23 +356,23 @@ export default function CreatePage() {
 </section>
 <section id="section-position" className="soft-card space-y-4 p-5">
           <div><p className="eyebrow">07 · Fine-tune</p><h2 className="font-extrabold">Move things around</h2>
-            <p className="mt-1 text-xs leading-5 text-[#898493]">Choose an object or text, then adjust its position, size and angle. Changes appear in the live preview and are saved when you publish.</p></div>
+            <p className="mt-1 text-xs leading-5 text-[#898493]">Optional: select a title, photo or symbol, then use the sliders to move it, make it bigger or smaller, or turn it. Watch the preview as you adjust. You can leave everything as it is.</p></div>
           <label className="block text-sm font-bold">What do you want to edit?
             <select value={selectedElement} onChange={e => setSelectedElement(e.target.value)} className="mt-2 w-full rounded-xl border border-[#e9e5e9] bg-white px-3 py-3 font-normal">
               {editableElements.filter(item => !item.id.startsWith("gallery-") || Number(item.id.split("-")[1]) <= Math.max(photos.length, 1)).map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
             </select>
           </label>
           <div className="space-y-4">
-            <label className="block text-xs font-bold text-[#625b69]">Horizontal position <span className="float-right tabular-nums">{selectedTransform.x}</span>
+            <label className="block text-xs font-bold text-[#625b69]">Move left or right <span className="float-right tabular-nums">{selectedTransform.x}</span>
               <input type="range" min="-35" max="35" value={selectedTransform.x} onChange={e => updateTransform("x", Number(e.target.value))} className="mt-2 w-full accent-[#e87989]"/>
             </label>
-            <label className="block text-xs font-bold text-[#625b69]">Vertical position <span className="float-right tabular-nums">{selectedTransform.y}</span>
+            <label className="block text-xs font-bold text-[#625b69]">Move up or down <span className="float-right tabular-nums">{selectedTransform.y}</span>
               <input type="range" min="-35" max="35" value={selectedTransform.y} onChange={e => updateTransform("y", Number(e.target.value))} className="mt-2 w-full accent-[#e87989]"/>
             </label>
             <label className="block text-xs font-bold text-[#625b69]">Size <span className="float-right tabular-nums">{selectedTransform.scale.toFixed(2)}×</span>
               <input type="range" min="0.5" max="1.8" step="0.05" value={selectedTransform.scale} onChange={e => updateTransform("scale", Number(e.target.value))} className="mt-2 w-full accent-[#e87989]"/>
             </label>
-            <label className="block text-xs font-bold text-[#625b69]">Rotation <span className="float-right tabular-nums">{selectedTransform.rotate}°</span>
+            <label className="block text-xs font-bold text-[#625b69]">Turn / rotate <span className="float-right tabular-nums">{selectedTransform.rotate}°</span>
               <input type="range" min="-30" max="30" value={selectedTransform.rotate} onChange={e => updateTransform("rotate", Number(e.target.value))} className="mt-2 w-full accent-[#e87989]"/>
             </label>
           </div>
@@ -379,9 +380,9 @@ export default function CreatePage() {
         </section>
 
                 <div id="section-publish" className="space-y-3 rounded-2xl border border-[#e8e2e9] bg-white p-4">
-          <p className="eyebrow">08 · Ready to share?</p><h2 className="font-extrabold">Finish your celebration</h2><p className="text-xs leading-5 text-[#898493]">Check the preview, then publish a link that anyone can open.</p>
+          <p className="eyebrow">08 · Ready to share?</p><h2 className="font-extrabold">Share your celebration</h2><p className="text-xs leading-5 text-[#898493]">Your celebration will become a website with its own link. Anyone with the link can open it. Check the preview before sharing.</p>
           <button onClick={download} disabled={busy} className="btn-light w-full"><Download size={17}/> Download preview as PNG</button>
-          <button onClick={publish} disabled={busy} className="btn-primary w-full"><Sparkles size={17}/>{busy ? "Working…" : "Publish celebration website"}</button>
+          <button onClick={publish} disabled={busy} className="btn-primary w-full"><Sparkles size={17}/>{busy ? "Creating your link…" : "Share celebration"}</button>
           {notice && <p className="rounded-xl bg-white p-3 text-sm leading-6 text-[#6d6575]">{notice}</p>}
           {published && <div className="break-all rounded-xl border border-[#cce8d5] bg-[#effaf2] p-4 text-sm"><p className="font-bold text-[#286344]">Your shareable link</p><a className="mt-2 block underline" href={published} target="_blank" rel="noreferrer">{published}</a><button onClick={() => navigator.clipboard.writeText(published)} className="mt-3 inline-flex items-center gap-2 font-bold text-[#286344]"><Link2 size={15}/> Copy link</button></div>}
         </div>

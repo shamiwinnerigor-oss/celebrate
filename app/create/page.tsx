@@ -321,7 +321,7 @@ export default function CreatePage() {
           </div>}
           {background.mode === "image" && <div className="space-y-2">
             <input key={backgroundInputKey} type="file" accept="image/*" onChange={e => { const file = e.target.files?.[0]; if (file) { const imageUrl = URL.createObjectURL(file); setBackgroundFile(file); setBackground(v => ({ ...v, imageUrl })); } }} className="block w-full text-xs file:mr-3 file:rounded-lg file:border-0 file:bg-[#f5edf0] file:px-3 file:py-2 file:text-xs file:font-bold"/>
-            <p className="text-[11px] leading-5 text-[#898493]">Upload a JPG, PNG or WebP image. It will be stored with your celebration when published.</p>
+            <p className="text-[11px] leading-5 text-[#898493]">Upload a JPG, PNG or WebP image. It will be saved as part of your celebration when you share it.</p>
             {background.imageUrl && <div className="relative h-28 overflow-hidden rounded-xl"><img src={background.imageUrl} alt="Background preview" className="h-full w-full object-cover"/><button type="button" onClick={() => { setBackgroundFile(null); setBackground(v => ({ ...v, imageUrl: undefined })); setBackgroundInputKey(v => v + 1); }} className="absolute right-2 top-2 rounded-lg bg-black/70 px-2 py-1 text-xs font-bold text-white">Remove image</button></div>}
           </div>}
           {background.mode === "image" && <label className="block text-xs font-bold">Dark overlay <span className="float-right">{background.overlay}%</span><input type="range" min="0" max="80" value={background.overlay} onChange={e => setBackground(v => ({ ...v, overlay: Number(e.target.value) }))} className="mt-2 w-full accent-[#e87989]"/></label>}
@@ -355,7 +355,7 @@ export default function CreatePage() {
   </div>}
 </section>
 <section id="section-position" className="soft-card space-y-4 p-5">
-          <div><p className="eyebrow">07 · Fine-tune</p><h2 className="font-extrabold">Move things around</h2>
+          <div><p className="eyebrow">07 · Arrange</p><h2 className="font-extrabold">Move things around</h2>
             <p className="mt-1 text-xs leading-5 text-[#898493]">Optional: select a title, photo or symbol, then use the sliders to move it, make it bigger or smaller, or turn it. Watch the preview as you adjust. You can leave everything as it is.</p></div>
           <label className="block text-sm font-bold">What do you want to edit?
             <select value={selectedElement} onChange={e => setSelectedElement(e.target.value)} className="mt-2 w-full rounded-xl border border-[#e9e5e9] bg-white px-3 py-3 font-normal">
@@ -369,7 +369,7 @@ export default function CreatePage() {
             <label className="block text-xs font-bold text-[#625b69]">Move up or down <span className="float-right tabular-nums">{selectedTransform.y}</span>
               <input type="range" min="-35" max="35" value={selectedTransform.y} onChange={e => updateTransform("y", Number(e.target.value))} className="mt-2 w-full accent-[#e87989]"/>
             </label>
-            <label className="block text-xs font-bold text-[#625b69]">Size <span className="float-right tabular-nums">{selectedTransform.scale.toFixed(2)}×</span>
+            <label className="block text-xs font-bold text-[#625b69]">Make smaller or bigger <span className="float-right tabular-nums">{selectedTransform.scale.toFixed(2)}×</span>
               <input type="range" min="0.5" max="1.8" step="0.05" value={selectedTransform.scale} onChange={e => updateTransform("scale", Number(e.target.value))} className="mt-2 w-full accent-[#e87989]"/>
             </label>
             <label className="block text-xs font-bold text-[#625b69]">Turn / rotate <span className="float-right tabular-nums">{selectedTransform.rotate}°</span>
@@ -397,7 +397,7 @@ export default function CreatePage() {
             <CelebrationExperience title={title} recipient={recipient} message={message} occasion={occasion} templateId={templateId} photos={photos.map(p => p.url)} themeBg={theme.bg} themeInk={theme.ink} themeAccent={theme.accent} customization={{ ...customization, _background: background, _decorations: decorations, _galleryLayout: galleryLayout, _ambientEffect: ambientEffect, _effectIntensity: effectIntensity, _effectSpeed: effectSpeed, _relationship: relationship, _creatorName: creatorName }}/>
           </div>
         </div>
-        <div className="mt-4 flex items-center gap-2 text-xs leading-5 text-[#898493]"><Sparkles size={14}/> The published page uses the same responsive design on phones, tablets and computers.</div>
+        <div className="mt-4 flex items-center gap-2 text-xs leading-5 text-[#898493]"><Sparkles size={14}/> Your shared celebration is designed to work on phones, tablets and computers.</div>
       </section>
     </div>
   </main>;

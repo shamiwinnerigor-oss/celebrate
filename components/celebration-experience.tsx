@@ -28,7 +28,8 @@ export default function CelebrationExperience({ title, recipient, message, occas
   };
   const [letterOpen, setLetterOpen] = useState(false);
   const [activePhoto, setActivePhoto] = useState(0);
-  const [surpriseOpen, setSurpriseOpen] = useState(false);\n  const [capsuleOpen, setCapsuleOpen] = useState(false);
+  const [surpriseOpen, setSurpriseOpen] = useState(false);
+  const [capsuleOpen, setCapsuleOpen] = useState(false);
   const [giftOpened, setGiftOpened] = useState(false);
   const safePhotos = photos.slice(0, 12);
   const isChristmas = occasion === "christmas" || templateId.startsWith("christmas-");

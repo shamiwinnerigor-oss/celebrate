@@ -465,3 +465,22 @@ html.dark .auth-input,html.dark input,html.dark textarea,html.dark select{backgr
 html.dark .btn-light{background:#292736;color:#f2eff6;border-color:#464052}
 html.dark .dashboard-page .bg-\\[\\#eeeaff\\]{background:#302a46}
 html.dark .site-header .btn-primary,html.dark .dashboard-page .btn-primary{background:#e9a0ad;color:#211923}
+
+/* Extend the theme to the homepage and creation studio without recolouring recipient celebration designs */
+html.dark main:not(.celebration-experience){background-color:#11111a;color:#f2eff6}
+html.dark main:not(.celebration-experience) [class*="bg-white"],
+html.dark main:not(.celebration-experience) [class*="bg-[#fff"],
+html.dark main:not(.celebration-experience) [class*="bg-[#f8"],
+html.dark main:not(.celebration-experience) [class*="bg-[#f7"],
+html.dark main:not(.celebration-experience) [class*="bg-[#f0"]{background-color:#201f2c!important;color:#f2eff6}
+html.dark main:not(.celebration-experience) [class*="border-[#f"],
+html.dark main:not(.celebration-experience) [class*="border-[#e"]{border-color:#393446!important}
+html.dark main:not(.celebration-experience) [class*="text-[#7"],
+html.dark main:not(.celebration-experience) [class*="text-[#8"],
+html.dark main:not(.celebration-experience) [class*="text-[#9"]{color:#b8b0c2!important}
+html.dark main:not(.celebration-experience) input,
+html.dark main:not(.celebration-experience) textarea,
+html.dark main:not(.celebration-experience) select{background:#171621;color:#f4f0f7;border-color:#40394b}
+html.dark main:not(.celebration-experience) .create-step-link{background:#242231;color:#d9d3e1;border-color:#393446}
+html.dark main:not(.celebration-experience) .create-preview-window{background:#171621}
+html.dark main:not(.celebration-experience) .auth-art{background:#211d31}

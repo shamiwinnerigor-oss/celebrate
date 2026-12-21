@@ -11,7 +11,7 @@ async function getCelebration(slug: string) {
   if (!url || !key) return null;
   const supabase = createClient(url, key);
   const { data, error } = await supabase.from("celebrations")
-    .select("title,recipient,message,occasion,template_id,theme_bg,theme_ink,theme_accent,photos,created_at")
+    .select("title,recipient,message,occasion,template_id,theme_bg,theme_ink,theme_accent,photos,customization,created_at")
     .eq("slug", slug).eq("published", true).single();
   return error ? null : data;
 }
@@ -46,5 +46,6 @@ export default async function CelebrationPage({ params }: { params: Promise<{ sl
     themeBg={String(data.theme_bg || "#fff0ed")}
     themeInk={String(data.theme_ink || "#49333b")}
     themeAccent={String(data.theme_accent || "#e87989")}
+    customization={(data.customization && typeof data.customization === "object" ? data.customization : {}) as Record<string, { x: number; y: number; scale: number; rotate: number }>}
   />;
 }

@@ -336,3 +336,18 @@
   line-height:1.8;
   letter-spacing:.16em;
 }
+
+
+/* Background studio pattern previews */
+.pattern-swatch{display:block;height:48px;background-color:#e9dfe8;background-position:center;background-size:cover}
+.pattern-swatch-none{background:linear-gradient(135deg,#f8edf0,#e8e4f6)}
+.pattern-swatch-glow{background:radial-gradient(circle at 28% 35%,#fff8 0 12%,transparent 38%),radial-gradient(circle at 75% 70%,#fff7 0 10%,transparent 38%),linear-gradient(135deg,#d8b8c7,#b7addc)}
+.pattern-swatch-blobs{background:radial-gradient(ellipse at 18% 28%,#fff9 0 18%,transparent 20%),radial-gradient(ellipse at 83% 35%,#fff8 0 22%,transparent 24%),radial-gradient(ellipse at 52% 100%,#fff7 0 28%,transparent 30%),linear-gradient(135deg,#d7b7c6,#b9b1dd)}
+.pattern-swatch-waves{background:repeating-radial-gradient(ellipse at 50% 125%,transparent 0 8px,#fff9 9px 10px,transparent 11px 17px),linear-gradient(135deg,#d9b6c7,#b7b0db)}
+.pattern-swatch-rings{background:repeating-radial-gradient(circle at 20% 35%,transparent 0 8px,#fff9 9px 10px,transparent 11px 17px),linear-gradient(135deg,#d9b6c7,#b7b0db)}
+.pattern-swatch-confetti{background:radial-gradient(ellipse 3px 8px at 15% 20%,#fff 98%,transparent),radial-gradient(ellipse 3px 8px at 45% 70%,#fff 98%,transparent),radial-gradient(ellipse 3px 8px at 78% 25%,#fff 98%,transparent),radial-gradient(ellipse 3px 8px at 88% 82%,#fff 98%,transparent),linear-gradient(135deg,#d9b6c7,#b7b0db)}
+.pattern-swatch-diagonal{background:repeating-linear-gradient(135deg,transparent 0 8px,#fff8 9px 10px,transparent 11px 19px),linear-gradient(135deg,#d9b6c7,#b7b0db)}
+.pattern-swatch-arches{background:radial-gradient(ellipse 90% 95% at 50% 110%,transparent 52%,#fff9 53% 55%,transparent 56% 64%,#fff8 65% 67%,transparent 68%),linear-gradient(135deg,#d9b6c7,#b7b0db)}
+.pattern-swatch-dots{background:radial-gradient(#fff9 1px,transparent 1.5px),linear-gradient(135deg,#d9b6c7,#b7b0db);background-size:10px 10px,cover}
+.pattern-swatch-grid{background:linear-gradient(#fff7 1px,transparent 1px),linear-gradient(90deg,#fff7 1px,transparent 1px),linear-gradient(135deg,#d9b6c7,#b7b0db);background-size:12px 12px,12px 12px,cover}
+@media(prefers-reduced-motion:reduce){.pattern-swatch{transition:none}}

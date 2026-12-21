@@ -251,20 +251,26 @@ export default function CreatePage() {
       <Link href="/dashboard" className="text-sm font-bold text-[#777386]">My celebrations</Link>
     </div></div>
 
-    <div className="container grid gap-8 py-8 lg:grid-cols-[390px_1fr]">
+    <div className="container grid gap-6 py-6 xl:grid-cols-[430px_minmax(0,1fr)]">
       <aside className="space-y-5">
         <div><p className="eyebrow">Make it yours</p><h1 className="mt-2 text-3xl font-black tracking-tight">Create a moment.</h1>
           <p className="mt-2 text-sm leading-6 text-[#817c8b]">Shape every part of the experience: choose the story, write the words, arrange the photos and set the mood.</p></div>
 
-        <section className="soft-card space-y-4 p-5">
-          <div><p className="eyebrow">Creative control</p><h2 className="font-extrabold">Photo composition</h2><p className="mt-1 text-xs leading-5 text-[#898493]">Choose how your memories flow through the page. Fine-tune individual photo positions in the layout controls.</p></div>
+        <nav aria-label="Creation steps" className="create-step-nav">
+          <p className="mb-2 text-[10px] font-extrabold uppercase tracking-[.16em] text-[#898493]">Build your mini-website</p>
+          <div className="grid grid-cols-4 gap-1.5">
+            {[["01","Story","section-story"],["02","Experience","section-experience"],["03","Photos","section-photos"],["04","Layout","section-layout"],["05","Appearance","section-background"],["06","Decor","section-decorations"],["07","Adjust","section-position"],["08","Publish","section-publish"]].map(([number,label,target]) => <a key={target} href={`#${target}`} className="create-step-link"><span>{number}</span>{label}</a>)}
+          </div>
+        </nav>
+        <section id="section-layout" className="soft-card space-y-4 p-5">
+          <div><p className="eyebrow">04 · Layout</p><h2 className="font-extrabold">Photo composition</h2><p className="mt-1 text-xs leading-5 text-[#898493]">Choose how your memories flow through the page. Fine-tune individual photo positions in the layout controls.</p></div>
           <div className="grid grid-cols-2 gap-2">
             {([{id:"editorial",name:"Editorial scatter",detail:"Overlapping portfolio layout"},{id:"masonry",name:"Masonry flow",detail:"Uneven magazine columns"},{id:"polaroid",name:"Polaroid wall",detail:"Tilted printed snapshots"},{id:"cinematic",name:"Cinematic",detail:"Large alternating frames"}] as const).map(layout => <button key={layout.id} type="button" onClick={() => setGalleryLayout(layout.id)} className={`rounded-xl border p-3 text-left transition ${galleryLayout===layout.id?"border-[#315d45] bg-[#f0f7f1] ring-1 ring-[#315d45]":"border-[#e9e5e9] bg-white hover:border-[#d58aa9]"}`}><span className="block text-xs font-extrabold">{layout.name}</span><span className="mt-1 block text-[10px] leading-4 text-[#898493]">{layout.detail}</span></button>)}
           </div>
         </section>
 
-        <section className="soft-card space-y-4 p-5">
-          <div><p className="eyebrow">Add personality</p><h2 className="font-extrabold">Decoration studio</h2><p className="mt-1 text-xs leading-5 text-[#898493]">Add several decorative elements, then customize each one's position, colour, size and animation.</p></div>
+        <section id="section-decorations" className="soft-card space-y-4 p-5">
+          <div><p className="eyebrow">06 · Details</p><h2 className="font-extrabold">Decoration studio</h2><p className="mt-1 text-xs leading-5 text-[#898493]">Add several decorative elements, then customize each one's position, colour, size and animation.</p></div>
           <div className="grid grid-cols-5 gap-2">
             {decorationPresets.map(preset => <button key={preset.label} type="button" title={preset.label} onClick={() => addDecoration(preset)} className="flex flex-col items-center gap-1 rounded-xl border border-[#e9e5e9] bg-white px-1 py-2 hover:border-[#d58aa9]"><span className="text-2xl" style={{ color: preset.color }}>{preset.symbol}</span><span className="text-[9px] font-semibold text-[#817c8b]">{preset.label}</span></button>)}
           </div>
@@ -281,8 +287,8 @@ export default function CreatePage() {
           <button type="button" onClick={() => { setDecorations([]); setSelectedDecoration(0); }} disabled={!decorations.length} className="w-full rounded-xl border border-[#e9e5e9] px-3 py-2 text-xs font-bold disabled:opacity-40">Clear all decorations</button>
         </section>
 
-        <section className="soft-card space-y-4 p-5">
-          <h2 className="font-extrabold">The occasion</h2>
+        <section id="section-story" className="soft-card space-y-4 p-5">
+          <div><p className="eyebrow">01 · Start here</p><h2 className="font-extrabold">Your celebration story</h2><p className="mt-1 text-xs leading-5 text-[#898493]">Tell us who this is for and what you want the page to say.</p></div>
           <select value={occasion} onChange={e => changeOccasion(e.target.value)} className="w-full rounded-xl border border-[#e9e5e9] bg-white px-3 py-3 capitalize outline-none focus:border-[#ff7185]">
             {["birthday","friendship","christmas","new-year","graduation","anniversary","thank-you","congratulations","just-because"].map(x => <option key={x} value={x}>{x.replaceAll("-", " ")}</option>)}
           </select>
@@ -298,8 +304,8 @@ export default function CreatePage() {
           </div>
         </section>
 
-        <section className="soft-card p-5">
-          <div className="flex items-center justify-between"><h2 className="font-extrabold">Choose your experience</h2><span className="text-xs text-[#96909e]">{templates.length} designs</span></div>
+        <section id="section-experience" className="soft-card p-5">
+          <div className="flex items-center justify-between"><div><p className="eyebrow">02 · Choose a story format</p><h2 className="font-extrabold">Choose your experience</h2></div><span className="text-xs text-[#96909e]">{templates.length} designs</span></div>
           <p className="mt-1 text-xs leading-5 text-[#898493]">These are different page experiences, not just photo arrangements.</p>
           <div className="mt-4 space-y-2">
             {templates.map(t => <button key={t.id} type="button" onClick={() => setTemplateId(t.id)} className={`w-full rounded-2xl border p-3 text-left transition ${templateId === t.id ? "border-[#315d45] bg-[#f0f7f1] ring-1 ring-[#315d45]" : "border-[#eee9ed] bg-white hover:border-[#cfc5ce]"}`}>
@@ -308,16 +314,16 @@ export default function CreatePage() {
           </div>
         </section>
 
-        <section className="soft-card p-5">
-          <div className="flex items-center justify-between"><h2 className="font-extrabold">Your photographs</h2><span className="text-xs text-[#96909e]">{photos.length}/12</span></div>
+        <section id="section-photos" className="soft-card p-5">
+          <div className="flex items-center justify-between"><div><p className="eyebrow">03 · Add your memories</p><h2 className="font-extrabold">Your photographs</h2></div><span className="text-xs text-[#96909e]">{photos.length}/12</span></div>
           <p className="mt-1 text-xs leading-5 text-[#898493]">Add up to 12 photos, then use the arrows to decide their order. Your first photo leads the story.</p>
           <input ref={fileInput} type="file" accept="image/*" multiple className="hidden" onChange={e => addFiles(e.target.files)}/>
           <button onClick={() => fileInput.current?.click()} className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-[#d9d1dd] bg-[#fcfaff] p-5 text-sm font-bold text-[#7665bd]"><ImagePlus size={19}/> Upload photos</button>
           {photos.length > 0 && <div className="mt-4 grid grid-cols-4 gap-2">{photos.map((p, i) => <div key={p.url} className="group relative aspect-square overflow-hidden rounded-lg"><img src={p.url} alt="" className="h-full w-full object-cover"/><div className="absolute inset-x-1 bottom-1 flex justify-between gap-1"><button type="button" aria-label="Move photo earlier" disabled={i === 0} onClick={() => movePhoto(i, -1)} className="rounded-md bg-black/70 px-1.5 py-1 text-[10px] font-bold text-white disabled:opacity-30">←</button><span className="rounded-md bg-black/60 px-1.5 py-1 text-[10px] text-white">{i + 1}</span><button type="button" aria-label="Move photo later" disabled={i === photos.length - 1} onClick={() => movePhoto(i, 1)} className="rounded-md bg-black/70 px-1.5 py-1 text-[10px] font-bold text-white disabled:opacity-30">→</button></div><button aria-label="Remove photo" onClick={() => removePhoto(i)} className="absolute right-1 top-1 rounded-full bg-black/65 p-1 text-white"><Trash2 size={12}/></button></div>)}</div>}
         </section>
 
-        <section className="soft-card space-y-4 p-5">
-          <div><p className="eyebrow">Make it unique</p><h2 className="font-extrabold">Move things around</h2>
+        <section id="section-position" className="soft-card space-y-4 p-5">
+          <div><p className="eyebrow">07 · Fine-tune</p><h2 className="font-extrabold">Move things around</h2>
             <p className="mt-1 text-xs leading-5 text-[#898493]">Choose an object or text, then adjust its position, size and angle. Changes appear in the live preview and are saved when you publish.</p></div>
           <label className="block text-sm font-bold">What do you want to edit?
             <select value={selectedElement} onChange={e => setSelectedElement(e.target.value)} className="mt-2 w-full rounded-xl border border-[#e9e5e9] bg-white px-3 py-3 font-normal">
@@ -341,8 +347,8 @@ export default function CreatePage() {
           <button type="button" onClick={resetElement} className="w-full rounded-xl border border-[#e9e5e9] bg-white px-3 py-2 text-xs font-bold text-[#766b78]">Reset selected element</button>
         </section>
 
-        <section className="soft-card space-y-4 p-5">
-          <div><p className="eyebrow">Set the atmosphere</p><h2 className="font-extrabold">Background studio</h2><p className="mt-1 text-xs leading-5 text-[#898493]">Build your own backdrop with colours, gradients, uploaded images, overlays and textures.</p></div>
+        <section id="section-background" className="soft-card space-y-4 p-5">
+          <div><p className="eyebrow">05 · Set the mood</p><h2 className="font-extrabold">Background studio</h2><p className="mt-1 text-xs leading-5 text-[#898493]">Build your own backdrop with colours, gradients, uploaded images, overlays and textures.</p></div>
           <div className="grid grid-cols-3 gap-2">
             {(["solid","gradient","image"] as const).map(mode => <button key={mode} type="button" onClick={() => setBackground(current => ({ ...current, mode }))} className={`rounded-xl border px-2 py-3 text-xs font-bold capitalize ${background.mode === mode ? "border-[#315d45] bg-[#f0f7f1] text-[#315d45]" : "border-[#e9e5e9] bg-white"}`}>{mode === "solid" ? "One colour" : mode === "gradient" ? "Gradient" : "Photo background"}</button>)}
           </div>
@@ -374,9 +380,10 @@ export default function CreatePage() {
           <button type="button" onClick={() => { setBackground({ mode: "gradient", color: "#fff0ed", from: "#fff0ed", to: "#f0edff", angle: 135, overlay: 12, pattern: "glow" }); setBackgroundFile(null); setBackgroundInputKey(v => v + 1); }} className="w-full rounded-xl border border-[#e9e5e9] px-3 py-2 text-xs font-bold">Reset background</button>
         </section>
 
-        <section className="soft-card p-5"><h2 className="font-extrabold">Choose a colour mood</h2><div className="mt-4 grid grid-cols-5 gap-2">{themes.map(t => <button key={t.name} onClick={() => setTheme(t)} title={t.name} className={`rounded-xl border-2 p-1 ${theme.name === t.name ? "border-[#ff7185]" : "border-transparent"}`}><span className="block h-9 rounded-lg" style={{ background: t.bg }}/><span className="mt-1 block text-[10px] font-bold">{t.name}</span></button>)}</div></section>
+        <section id="section-theme" className="soft-card p-5"><p className="eyebrow">05 · Colour palette</p><h2 className="font-extrabold">Choose a colour mood</h2><div className="mt-4 grid grid-cols-5 gap-2">{themes.map(t => <button key={t.name} onClick={() => setTheme(t)} title={t.name} className={`rounded-xl border-2 p-1 ${theme.name === t.name ? "border-[#ff7185]" : "border-transparent"}`}><span className="block h-9 rounded-lg" style={{ background: t.bg }}/><span className="mt-1 block text-[10px] font-bold">{t.name}</span></button>)}</div></section>
 
-        <div className="space-y-3">
+        <div id="section-publish" className="space-y-3 rounded-2xl border border-[#e8e2e9] bg-white p-4">
+          <p className="eyebrow">08 · Ready to share?</p><h2 className="font-extrabold">Finish your celebration</h2><p className="text-xs leading-5 text-[#898493]">Check the preview, then publish a link that anyone can open.</p>
           <button onClick={download} disabled={busy} className="btn-light w-full"><Download size={17}/> Download preview as PNG</button>
           <button onClick={publish} disabled={busy} className="btn-primary w-full"><Sparkles size={17}/>{busy ? "Working…" : "Publish celebration website"}</button>
           {notice && <p className="rounded-xl bg-white p-3 text-sm leading-6 text-[#6d6575]">{notice}</p>}
@@ -386,8 +393,10 @@ export default function CreatePage() {
 
       <section className="min-w-0">
         <div className="mb-4 flex items-center justify-between"><div><p className="eyebrow">Live preview</p><p className="mt-1 text-sm text-[#898493]">Scroll inside the preview to experience the design.</p></div><span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-[#817c8b]">Website preview</span></div>
-        <div className="rounded-[28px] border border-[#eae5eb] bg-[#eae7ed] p-3 sm:p-5">
-          <div ref={preview} className="mx-auto max-w-[760px] overflow-hidden rounded-[20px] shadow-soft">
+        <div className="rounded-[24px] border border-[#eae5eb] bg-[#eae7ed] p-2 sm:p-3">
+          <div className="preview-browser-bar"><span></span><span></span><span></span><p>Live mini-website · scroll to explore</p></div>
+          <div className="create-preview-window">
+          <div ref={preview} className="mx-auto max-w-[900px] overflow-hidden rounded-[14px] shadow-soft">
             <CelebrationExperience title={title} recipient={recipient} message={message} occasion={occasion} templateId={templateId} photos={photos.map(p => p.url)} themeBg={theme.bg} themeInk={theme.ink} themeAccent={theme.accent} customization={{ ...customization, _background: background, _decorations: decorations, _galleryLayout: galleryLayout, _relationship: relationship, _creatorName: creatorName }}/>
           </div>
         </div>

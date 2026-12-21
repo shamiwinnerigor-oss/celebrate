@@ -402,3 +402,16 @@
  .gallery-layout-cinematic .scattered-photo:nth-child(4n){grid-column:3/span 4;grid-row:span 6}
 }
 @media(prefers-reduced-motion:reduce){.scattered-photo img,.experience-button{transition:none!important}}
+
+
+/* Keep long celebration pages responsive by deferring off-screen sections. */
+.experience-memory-section,
+.story-chapters,
+.memory-capsule,
+.surprise-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+/* Avoid allocating a separate compositor layer for every gallery photo. */
+.scattered-photo { will-change: auto; }
+.celebrate-decoration { will-change: auto; }

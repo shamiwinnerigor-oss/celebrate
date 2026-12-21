@@ -111,6 +111,7 @@ export default function CreatePage() {
   const [creatorName, setCreatorName] = useState("");
   const [message, setMessage] = useState("Some people make the world brighter just by being in it. Today is all about celebrating you and all the wonderful memories still to come.");
   const [occasion, setOccasion] = useState("birthday");
+  const [visibility, setVisibility] = useState<"public" | "unlisted" | "private">("public");
   const [templateId, setTemplateId] = useState("gift-explosion");
   const [theme, setTheme] = useState(themes[0]);
   const [photos, setPhotos] = useState<Photo[]>([]);
@@ -282,31 +283,43 @@ export default function CreatePage() {
       const { data: { user }, error: authError } = await supabase.auth.getUser();
       if (authError || !user) { window.location.href = "/sign-in"; return; }
       const id = crypto.randomUUID();
+      const isPrivate = visibility === "private";
+      const photoBucket = isPrivate ? "private-celebration-photos" : "celebration-photos";
       const uploaded: string[] = [];
       for (let i = 0; i < photos.length; i++) {
         const p = photos[i];
         const ext = p.file.name.split(".").pop() || "jpg";
-        const path = `${user.id}/${id}/${i}.${ext}`;
-        const { error } = await supabase.storage.from("celebration-photos").upload(path, p.file, { upsert: true, contentType: p.file.type });
+        const path = user.id + "/" + id + "/" + i + "." + ext;
+        const { error } = await supabase.storage.from(photoBucket).upload(path, p.file, { upsert: false, contentType: p.file.type });
         if (error) throw error;
-        const { data } = supabase.storage.from("celebration-photos").getPublicUrl(path);
-        uploaded.push(data.publicUrl);
+        if (isPrivate) {
+          uploaded.push(path);
+        } else {
+          const { data } = supabase.storage.from(photoBucket).getPublicUrl(path);
+          uploaded.push(data.publicUrl);
+        }
       }
       let savedBackground = background;
+      let privateBackgroundPath: string | null = null;
       if (backgroundFile) {
         const ext = backgroundFile.name.split(".").pop() || "jpg";
-        const path = `${user.id}/${id}/background.${ext}`;
-        const { error } = await supabase.storage.from("celebration-photos").upload(path, backgroundFile, { upsert: true, contentType: backgroundFile.type });
+        const path = user.id + "/" + id + "/background." + ext;
+        const { error } = await supabase.storage.from(photoBucket).upload(path, backgroundFile, { upsert: false, contentType: backgroundFile.type });
         if (error) throw error;
-        const { data } = supabase.storage.from("celebration-photos").getPublicUrl(path);
-        savedBackground = { ...background, imageUrl: data.publicUrl };
+        if (isPrivate) {
+          privateBackgroundPath = path;
+          savedBackground = { ...background, imageUrl: undefined };
+        } else {
+          const { data } = supabase.storage.from(photoBucket).getPublicUrl(path);
+          savedBackground = { ...background, imageUrl: data.publicUrl };
+        }
       }
-      const savedCustomization: Customization = { ...customization, _background: savedBackground, _decorations: decorations, _galleryLayout: galleryLayout, _ambientEffect: ambientEffect, _effectIntensity: effectIntensity, _effectSpeed: effectSpeed, _relationship: relationship.trim(), _creatorName: creatorName.trim(), _music: musicTrack ? { id: musicTrack.id, name: musicTrack.name, artist: musicTrack.artist, audio: musicTrack.audio, licenseUrl: musicTrack.licenseUrl, shareUrl: musicTrack.shareUrl } : null };
+      const savedCustomization: Customization = { ...customization, _background: savedBackground, _privateBackgroundPath: privateBackgroundPath, _decorations: decorations, _galleryLayout: galleryLayout, _ambientEffect: ambientEffect, _effectIntensity: effectIntensity, _effectSpeed: effectSpeed, _relationship: relationship.trim(), _creatorName: creatorName.trim(), _music: musicTrack ? { id: musicTrack.id, name: musicTrack.name, artist: musicTrack.artist, audio: musicTrack.audio, licenseUrl: musicTrack.licenseUrl, shareUrl: musicTrack.shareUrl } : null };
       const slug = `${title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 35) || "celebration"}-${id.slice(0, 6)}`;
       const { error } = await supabase.from("celebrations").insert({
         id, user_id: user.id, slug, title, recipient, message, occasion, template_id: templateId,
         theme: theme.name, theme_bg: theme.bg, theme_ink: theme.ink, theme_accent: theme.accent,
-        photos: uploaded, customization: savedCustomization, published: true,
+        photos: uploaded, customization: savedCustomization, visibility, published: true,
       });
       if (error) throw error;
       const url = `${window.location.origin}/c/${slug}`;
@@ -477,7 +490,16 @@ export default function CreatePage() {
         </section>
 
                 <div id="section-publish" className="space-y-3 rounded-2xl border border-[#e8e2e9] bg-white p-4">
-          <p className="eyebrow">09 · Ready to share?</p><h2 className="font-extrabold">Share your celebration</h2><p className="text-xs leading-5 text-[#898493]">Your celebration will become a website with its own link. Anyone with the link can open it. Check the preview before sharing.</p>
+          <p className="eyebrow">09 · Ready to share?</p><h2 className="font-extrabold">Share your celebration</h2><p className="text-xs leading-5 text-[#898493]">Choose who can open your celebration. Private celebrations keep their photos in protected storage.</p>
+          <div className="space-y-2">
+            <label htmlFor="celebration-visibility" className="block text-xs font-bold text-[#625b69]">Who can see this celebration?</label>
+            <select id="celebration-visibility" value={visibility} onChange={e => setVisibility(e.target.value as "public" | "unlisted" | "private")} className="w-full rounded-xl border border-[#e9e5e9] bg-white px-3 py-3 text-sm outline-none focus:border-[#ff7185]">
+              <option value="public">Public · anyone can open it</option>
+              <option value="unlisted">Unlisted · only people with the link</option>
+              <option value="private">Private · only you can access it</option>
+            </select>
+            <p className="text-[11px] leading-5 text-[#898493]">{visibility === "public" ? "Your published page is accessible to anyone. A public discovery directory is not available yet." : visibility === "unlisted" ? "The page is accessible by its unique link, but Celebrate does not currently list it in a public directory." : "Only your signed-in account can read the celebration record. Its photos are stored in a private bucket and are not publicly served."}</p>
+          </div>
           <button onClick={download} disabled={busy} className="btn-light w-full"><Download size={17}/> Download preview as PNG</button>
           <button onClick={publish} disabled={busy} className="btn-primary w-full"><Sparkles size={17}/>{busy ? "Creating your link…" : "Share celebration"}</button>
           {notice && <p className="rounded-xl bg-white p-3 text-sm leading-6 text-[#6d6575]">{notice}</p>}

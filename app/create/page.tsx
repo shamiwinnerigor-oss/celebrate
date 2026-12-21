@@ -10,7 +10,7 @@ type Photo = { url: string; file: File };
 type Theme = { name: string; bg: string; ink: string; accent: string };
 type ElementTransform = { x: number; y: number; scale: number; rotate: number };
 type BackgroundCustomization = { mode: "solid" | "gradient" | "image"; color: string; from: string; to: string; angle: number; overlay: number; pattern: "none" | "dots" | "grid" | "glow"; imageUrl?: string };
-type Customization = Record<string, ElementTransform> & { _background?: BackgroundCustomization };
+type Customization = { [key: string]: ElementTransform | BackgroundCustomization | undefined; _background?: BackgroundCustomization };
 const editableElements = [
   { id: "title", label: "Main title" }, { id: "recipient", label: "Recipient name" },
   { id: "emblem", label: "Decorative symbol" }, { id: "cover-photo-1", label: "Cover photo 1" },
@@ -91,11 +91,11 @@ export default function CreatePage() {
   const [backgroundFile, setBackgroundFile] = useState<File | null>(null);
   const [backgroundInputKey, setBackgroundInputKey] = useState(0);
   const [selectedElement, setSelectedElement] = useState("title");
-  const selectedTransform = customization[selectedElement] || { x: 0, y: 0, scale: 1, rotate: 0 };
+  const selectedTransform = (customization[selectedElement] as ElementTransform | undefined) || { x: 0, y: 0, scale: 1, rotate: 0 };
   function updateTransform(key: keyof ElementTransform, value: number) {
     setCustomization(current => ({
       ...current,
-      [selectedElement]: { ...(current[selectedElement] || { x: 0, y: 0, scale: 1, rotate: 0 }), [key]: value }
+      [selectedElement]: { ...((current[selectedElement] as ElementTransform | undefined) || { x: 0, y: 0, scale: 1, rotate: 0 }), [key]: value }
     }));
   }
   function resetElement() {

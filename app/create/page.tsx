@@ -13,7 +13,7 @@ type Decoration = { id: string; symbol: string; color: string; size: number; x: 
 type BackgroundCustomization = { mode: "solid" | "gradient" | "image"; color: string; from: string; to: string; angle: number; overlay: number; pattern: "none" | "dots" | "grid" | "glow" | "blobs" | "waves" | "rings" | "confetti" | "diagonal" | "arches"; imageUrl?: string };
 type MusicProvider = "jamendo" | "youtube";
 type MusicTrack = { id: string; provider: MusicProvider; videoId?: string; audioUrl?: string; name: string; artist: string; albumImage: string; watchUrl: string; duration: number };
-type Customization = { [key: string]: ElementTransform | BackgroundCustomization | Decoration[] | MusicTrack | { id: string; name: string; artist: string; videoId: string; watchUrl: string } | string | number | null | undefined; _background?: BackgroundCustomization; _decorations?: Decoration[]; _relationship?: string; _creatorName?: string; _ambientEffect?: string; _effectIntensity?: number; _effectSpeed?: number };
+type Customization = { [key: string]: ElementTransform | BackgroundCustomization | Decoration[] | Record<number, MomentCustomization> | MusicTrack | { id: string; name: string; artist: string; videoId: string; watchUrl: string } | string | number | null | undefined; _background?: BackgroundCustomization; _decorations?: Decoration[]; _relationship?: string; _creatorName?: string; _ambientEffect?: string; _effectIntensity?: number; _effectSpeed?: number };
 const editableElements = [
   { id: "title", label: "Main title" }, { id: "recipient", label: "Recipient name" },
   { id: "emblem", label: "Decorative symbol" }, { id: "cover-photo-1", label: "Cover photo 1" },
@@ -563,7 +563,7 @@ export default function CreatePage() {
           <div className="preview-browser-bar"><span></span><span></span><span></span><p>Live mini-website · scroll to explore</p></div>
           <div className="create-preview-window">
           <div ref={preview} className="mx-auto max-w-[900px] overflow-hidden rounded-[14px] shadow-soft">
-            <CelebrationExperience title={title} recipient={recipient} message={message} occasion={occasion} templateId={templateId} photos={photos.map(p => p.url)} themeBg={theme.bg} themeInk={theme.ink} themeAccent={theme.accent} customization={{ ...customization, _background: background, _decorations: decorations, _galleryLayout: galleryLayout, _ambientEffect: ambientEffect, _effectIntensity: effectIntensity, _effectSpeed: effectSpeed, _relationship: relationship, _creatorName: creatorName, _music: musicTrack }}/>
+            <CelebrationExperience title={title} recipient={recipient} message={message} occasion={occasion} templateId={templateId} photos={photos.map(p => p.url)} themeBg={theme.bg} themeInk={theme.ink} themeAccent={theme.accent} customization={{ ...customization, _background: background, _decorations: decorations, _galleryLayout: galleryLayout, _moments: momentCustomizations, _ambientEffect: ambientEffect, _effectIntensity: effectIntensity, _effectSpeed: effectSpeed, _relationship: relationship, _creatorName: creatorName, _music: musicTrack }}/>
           </div>
           </div>
         </div>

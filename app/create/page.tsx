@@ -81,7 +81,7 @@ const messageIdeas: Record<string, string[]> = {
 export default function CreatePage() {
   const [title, setTitle] = useState("A little celebration for you");
   const [recipient, setRecipient] = useState("Someone special");
-  const [relationship, setRelationship] = useState("Someone special to me");
+  const [relationship, setRelationship] = useState("");
   const [creatorName, setCreatorName] = useState("");
   const [message, setMessage] = useState("Some people make the world brighter just by being in it. Today is all about celebrating you and all the wonderful memories still to come.");
   const [occasion, setOccasion] = useState("birthday");

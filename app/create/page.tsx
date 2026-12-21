@@ -7,7 +7,7 @@ import { ArrowLeft, Download, ImagePlus, Sparkles, Link2, Trash2, Check } from "
 
 type Photo = { url: string; file: File };
 type Theme = { name: string; bg: string; ink: string; accent: string };
-type ElementTransform = { x: number; y: number; scale: number; rotate: number };
+type ElementTransform = { x: number; y: number; scale: number; rotate: number; color?: string; fontSize?: number; fontFamily?: string; opacity?: number; shadow?: boolean };
 type Decoration = { id: string; symbol: string; color: string; size: number; x: number; y: number; rotate: number; opacity: number; motion: "float" | "spin" | "pulse" | "none" };
 type BackgroundCustomization = { mode: "solid" | "gradient" | "image"; color: string; from: string; to: string; angle: number; overlay: number; pattern: "none" | "dots" | "grid" | "glow" | "blobs" | "waves" | "rings" | "confetti" | "diagonal" | "arches"; imageUrl?: string };
 type MusicProvider = "jamendo" | "youtube";
@@ -497,6 +497,14 @@ export default function CreatePage() {
               <input type="range" min="-30" max="30" value={selectedTransform.rotate} onChange={e => updateTransform("rotate", Number(e.target.value))} className="mt-2 w-full accent-[#e87989]"/>
             </label>
           </div>
+          <div className="grid grid-cols-2 gap-3 rounded-xl border border-[#eee8ed] bg-[#fcfafb] p-3">
+            <label className="text-xs font-bold">Text colour<input type="color" value={selectedTransform.color || theme.ink} onChange={e => updateTransform("color", e.target.value)} className="mt-2 h-9 w-full cursor-pointer rounded-lg border-0 bg-transparent"/></label>
+            <label className="text-xs font-bold">Font family<select value={selectedTransform.fontFamily || "inherit"} onChange={e => updateTransform("fontFamily", e.target.value)} className="mt-2 w-full rounded-lg border border-[#e9e5e9] bg-white px-2 py-2 font-normal"><option value="inherit">Template default</option><option value="Georgia, serif">Georgia</option><option value="Arial, sans-serif">Arial</option><option value="Verdana, sans-serif">Verdana</option><option value="Trebuchet MS, sans-serif">Trebuchet</option><option value="Courier New, monospace">Courier</option></select></label>
+            <label className="col-span-2 block text-xs font-bold">Text size <span className="float-right">{selectedTransform.fontSize || 0}px · 0 = default</span><input type="range" min="0" max="96" step="1" value={selectedTransform.fontSize || 0} onChange={e => updateTransform("fontSize", Number(e.target.value))} className="mt-2 w-full accent-[#e87989]"/></label>
+            <label className="col-span-2 block text-xs font-bold">Opacity <span className="float-right">{Math.round((selectedTransform.opacity ?? 100))}%</span><input type="range" min="10" max="100" value={selectedTransform.opacity ?? 100} onChange={e => updateTransform("opacity", Number(e.target.value))} className="mt-2 w-full accent-[#e87989]"/></label>
+            <label className="col-span-2 flex items-center justify-between text-xs font-bold">Text shadow<input type="checkbox" checked={Boolean(selectedTransform.shadow)} onChange={e => updateTransform("shadow", e.target.checked as any)} className="h-4 w-4 accent-[#e87989]"/></label>
+          </div>
+          <p className="text-[11px] leading-5 text-[#898493]">Style controls apply to text and symbols. Position, scale, rotation and opacity also work on photos.</p>
           <button type="button" onClick={resetElement} className="w-full rounded-xl border border-[#e9e5e9] bg-white px-3 py-2 text-xs font-bold text-[#766b78]">Reset selected element</button>
         </section>
 

@@ -384,7 +384,7 @@ export default function CreatePage() {
           <button onClick={download} disabled={busy} className="btn-light w-full"><Download size={17}/> Download preview as PNG</button>
           <button onClick={publish} disabled={busy} className="btn-primary w-full"><Sparkles size={17}/>{busy ? "Creating your link…" : "Share celebration"}</button>
           {notice && <p className="rounded-xl bg-white p-3 text-sm leading-6 text-[#6d6575]">{notice}</p>}
-          {published && <div className="break-all rounded-xl border border-[#cce8d5] bg-[#effaf2] p-4 text-sm"><p className="font-bold text-[#286344]">Your shareable link</p><a className="mt-2 block underline" href={published} target="_blank" rel="noreferrer">{published}</a><button onClick={() => navigator.clipboard.writeText(published)} className="mt-3 inline-flex items-center gap-2 font-bold text-[#286344]"><Link2 size={15}/> Copy link</button></div>}
+          {published && <div className="break-all rounded-xl border border-[#cce8d5] bg-[#effaf2] p-4 text-sm"><p className="font-bold text-[#286344]">Your celebration is ready!</p><p className="mt-1 text-xs leading-5 text-[#527260]">Send this link to the person you made it for, or share it with friends.</p><a className="mt-2 block underline" href={published} target="_blank" rel="noreferrer">{published}</a><div className="mt-3 flex flex-wrap gap-3"><button onClick={() => navigator.clipboard.writeText(published)} className="inline-flex items-center gap-2 font-bold text-[#286344]"><Link2 size={15}/> Copy share link</button><a href={published} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 font-bold text-[#286344]"><Link2 size={15}/> Open celebration</a></div></div>}
         </div>
       </aside>
 

@@ -118,6 +118,9 @@ export default function CreatePage() {
   const [backgroundFile, setBackgroundFile] = useState<File | null>(null);
   const [backgroundInputKey, setBackgroundInputKey] = useState(0);
   const [decorations, setDecorations] = useState<Decoration[]>([]);
+  const [ambientEffect, setAmbientEffect] = useState<"none" | "snow" | "butterflies" | "bubbles" | "fireflies" | "petals" | "confetti">("none");
+  const [effectIntensity, setEffectIntensity] = useState(2);
+  const [effectSpeed, setEffectSpeed] = useState(2);
   const [galleryLayout, setGalleryLayout] = useState<"editorial" | "masonry" | "polaroid" | "cinematic">("editorial");
   const [selectedDecoration, setSelectedDecoration] = useState(0);
   const decorationPresets = [{ symbol: "✦", label: "Sparkle", color: "#e6b84c" }, { symbol: "♡", label: "Heart", color: "#e87989" }, { symbol: "✿", label: "Flower", color: "#d58aa9" }, { symbol: "★", label: "Star", color: "#d5a23e" }, { symbol: "🦋", label: "Butterfly", color: "#8c79d6" }, { symbol: "🎈", label: "Balloon", color: "#e87989" }, { symbol: "☁", label: "Cloud", color: "#ffffff" }, { symbol: "❀", label: "Bloom", color: "#d58aa9" }, { symbol: "✧", label: "Twinkle", color: "#f0d58a" }, { symbol: "🎉", label: "Party", color: "#e87989" }];
@@ -229,7 +232,7 @@ export default function CreatePage() {
         const { data } = supabase.storage.from("celebration-photos").getPublicUrl(path);
         savedBackground = { ...background, imageUrl: data.publicUrl };
       }
-      const savedCustomization: Customization = { ...customization, _background: savedBackground, _decorations: decorations, _galleryLayout: galleryLayout, _relationship: relationship.trim(), _creatorName: creatorName.trim() };
+      const savedCustomization: Customization = { ...customization, _background: savedBackground, _decorations: decorations, _galleryLayout: galleryLayout, _ambientEffect: ambientEffect, _effectIntensity: effectIntensity, _effectSpeed: effectSpeed, _relationship: relationship.trim(), _creatorName: creatorName.trim() };
       const slug = `${title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 35) || "celebration"}-${id.slice(0, 6)}`;
       const { error } = await supabase.from("celebrations").insert({
         id, user_id: user.id, slug, title, recipient, message, occasion, template_id: templateId,
@@ -340,24 +343,17 @@ export default function CreatePage() {
         <section id="section-theme" className="soft-card p-5"><p className="eyebrow">05 · Colour palette</p><h2 className="font-extrabold">Choose a colour mood</h2><div className="mt-4 grid grid-cols-5 gap-2">{themes.map(t => <button key={t.name} onClick={() => setTheme(t)} title={t.name} className={`rounded-xl border-2 p-1 ${theme.name === t.name ? "border-[#ff7185]" : "border-transparent"}`}><span className="block h-9 rounded-lg" style={{ background: t.bg }}/><span className="mt-1 block text-[10px] font-bold">{t.name}</span></button>)}</div></section>
 
 <section id="section-decorations" className="soft-card space-y-4 p-5">
-          <div><p className="eyebrow">06 · Details</p><h2 className="font-extrabold">Decoration studio</h2><p className="mt-1 text-xs leading-5 text-[#898493]">Add several decorative elements, then customize each one's position, colour, size and animation.</p></div>
-          <div className="grid grid-cols-5 gap-2">
-            {decorationPresets.map(preset => <button key={preset.label} type="button" title={preset.label} onClick={() => addDecoration(preset)} className="flex flex-col items-center gap-1 rounded-xl border border-[#e9e5e9] bg-white px-1 py-2 hover:border-[#d58aa9]"><span className="text-2xl" style={{ color: preset.color }}>{preset.symbol}</span><span className="text-[9px] font-semibold text-[#817c8b]">{preset.label}</span></button>)}
-          </div>
-          {decorations.length > 0 ? <>
-            <div><p className="mb-2 text-xs font-bold">Your decorations ({decorations.length})</p><div className="flex flex-wrap gap-2">{decorations.map((item,index) => <button key={item.id} type="button" onClick={() => setSelectedDecoration(index)} className={`relative grid h-11 w-11 place-items-center rounded-xl border text-xl ${selectedDecoration === index ? "border-[#315d45] bg-[#f0f7f1] ring-1 ring-[#315d45]" : "border-[#e9e5e9] bg-white"}`}><span style={{color:item.color}}>{item.symbol}</span><span className="absolute -right-1 -top-1 rounded-full bg-[#e9e5e9] px-1 text-[9px]">{index+1}</span></button>)}</div></div>
-            {activeDecoration && <div className="space-y-3 rounded-xl border border-[#eee8ed] bg-white p-3">
-              <div className="flex items-center justify-between"><p className="text-xs font-extrabold">Edit decoration {selectedDecoration+1}</p><button type="button" onClick={() => { setDecorations(items => items.filter((_,i) => i !== selectedDecoration)); setSelectedDecoration(Math.max(0, selectedDecoration-1)); }} className="text-xs font-bold text-rose-600">Remove</button></div>
-              <label className="flex items-center justify-between text-xs font-bold">Symbol <input value={activeDecoration.symbol} maxLength={4} onChange={e => updateDecoration("symbol",e.target.value)} className="w-24 rounded-lg border border-[#e9e5e9] px-2 py-2 text-center text-lg"/></label>
-              <label className="flex items-center justify-between text-xs font-bold">Colour <input type="color" value={activeDecoration.color} onChange={e => updateDecoration("color",e.target.value)} className="h-9 w-14"/></label>
-              {([{key:"size",label:"Size",min:14,max:100,suffix:"px"},{key:"x",label:"Horizontal position",min:0,max:100,suffix:"%"},{key:"y",label:"Vertical position",min:0,max:100,suffix:"%"},{key:"rotate",label:"Rotation",min:-180,max:180,suffix:"°"},{key:"opacity",label:"Opacity",min:10,max:100,suffix:"%"}] as const).map(control => <label key={control.key} className="block text-xs font-bold">{control.label}<span className="float-right text-[#898493]">{activeDecoration[control.key]}{control.suffix}</span><input type="range" min={control.min} max={control.max} value={activeDecoration[control.key]} onChange={e => updateDecoration(control.key,Number(e.target.value))} className="mt-2 w-full accent-[#e87989]"/></label>)}
-              <label className="block text-xs font-bold">Animation<select value={activeDecoration.motion} onChange={e => updateDecoration("motion",e.target.value as Decoration["motion"])} className="mt-1 w-full rounded-lg border border-[#e9e5e9] bg-white p-2"><option value="float">Floating</option><option value="spin">Slow spin</option><option value="pulse">Gentle pulse</option><option value="none">No animation</option></select></label>
-            </div>}
-          </> : <p className="rounded-xl bg-[#faf7f9] p-3 text-xs text-[#898493]">No decorations yet. Choose any symbols above to start building your own arrangement.</p>}
-          <button type="button" onClick={() => { setDecorations([]); setSelectedDecoration(0); }} disabled={!decorations.length} className="w-full rounded-xl border border-[#e9e5e9] px-3 py-2 text-xs font-bold disabled:opacity-40">Clear all decorations</button>
-        </section>
-
-        <section id="section-position" className="soft-card space-y-4 p-5">
+  <div><p className="eyebrow">06 · Living atmosphere</p><h2 className="font-extrabold">Motion effects</h2><p className="mt-1 text-xs leading-5 text-[#898493]">Choose an effect that moves naturally through the whole celebration page, not fixed stickers.</p></div>
+  <div className="grid grid-cols-2 gap-2">
+    {([["none","No effect","○"],["snow","Falling snow","❄️"],["butterflies","Flying butterflies","🦋"],["bubbles","Floating bubbles","◌"],["fireflies","Wandering fireflies","✦"],["petals","Falling petals","🌸"],["confetti","Celebration confetti","🎊"]] as const).map(([id,label,icon]) => <button key={id} type="button" onClick={() => setAmbientEffect(id)} className={ambientEffect===id?"flex items-center gap-2 rounded-xl border border-[#315d45] bg-[#f0f7f1] p-3 text-left ring-1 ring-[#315d45]":"flex items-center gap-2 rounded-xl border border-[#e9e5e9] bg-white p-3 text-left"}><span className="text-xl">{icon}</span><span className="text-xs font-bold">{label}</span></button>)}
+  </div>
+  {ambientEffect!=="none" && <div className="space-y-4 rounded-xl border bg-[#faf8fa] p-3">
+    <label className="block text-xs font-bold">Effect amount · {["","Gentle","Balanced","Rich"][effectIntensity]}<input type="range" min="1" max="3" value={effectIntensity} onChange={e=>setEffectIntensity(Number(e.target.value))} className="mt-2 w-full accent-[#e87989]"/></label>
+    <label className="block text-xs font-bold">Movement speed · {["","Slow","Natural","Playful"][effectSpeed]}<input type="range" min="1" max="3" value={effectSpeed} onChange={e=>setEffectSpeed(Number(e.target.value))} className="mt-2 w-full accent-[#e87989]"/></label>
+    <p className="text-[11px] leading-5 text-[#898493]">Effects continue across the page as visitors scroll. Reduced-motion preferences are respected.</p>
+  </div>}
+</section>
+<section id="section-position" className="soft-card space-y-4 p-5">
           <div><p className="eyebrow">07 · Fine-tune</p><h2 className="font-extrabold">Move things around</h2>
             <p className="mt-1 text-xs leading-5 text-[#898493]">Choose an object or text, then adjust its position, size and angle. Changes appear in the live preview and are saved when you publish.</p></div>
           <label className="block text-sm font-bold">What do you want to edit?
@@ -397,7 +393,7 @@ export default function CreatePage() {
           <div className="preview-browser-bar"><span></span><span></span><span></span><p>Live mini-website · scroll to explore</p></div>
           <div className="create-preview-window">
           <div ref={preview} className="mx-auto max-w-[900px] overflow-hidden rounded-[14px] shadow-soft">
-            <CelebrationExperience title={title} recipient={recipient} message={message} occasion={occasion} templateId={templateId} photos={photos.map(p => p.url)} themeBg={theme.bg} themeInk={theme.ink} themeAccent={theme.accent} customization={{ ...customization, _background: background, _decorations: decorations, _galleryLayout: galleryLayout, _relationship: relationship, _creatorName: creatorName }}/>
+            <CelebrationExperience title={title} recipient={recipient} message={message} occasion={occasion} templateId={templateId} photos={photos.map(p => p.url)} themeBg={theme.bg} themeInk={theme.ink} themeAccent={theme.accent} customization={{ ...customization, _background: background, _decorations: decorations, _galleryLayout: galleryLayout, _ambientEffect: ambientEffect, _effectIntensity: effectIntensity, _effectSpeed: effectSpeed, _relationship: relationship, _creatorName: creatorName }}/>
           </div>
         </div>
         <div className="mt-4 flex items-center gap-2 text-xs leading-5 text-[#898493]"><Sparkles size={14}/> The published page uses the same responsive design on phones, tablets and computers.</div>

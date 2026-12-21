@@ -10,7 +10,7 @@ type Theme = { name: string; bg: string; ink: string; accent: string };
 type ElementTransform = { x: number; y: number; scale: number; rotate: number };
 type Decoration = { id: string; symbol: string; color: string; size: number; x: number; y: number; rotate: number; opacity: number; motion: "float" | "spin" | "pulse" | "none" };
 type BackgroundCustomization = { mode: "solid" | "gradient" | "image"; color: string; from: string; to: string; angle: number; overlay: number; pattern: "none" | "dots" | "grid" | "glow" | "blobs" | "waves" | "rings" | "confetti" | "diagonal" | "arches"; imageUrl?: string };
-type Customization = { [key: string]: ElementTransform | BackgroundCustomization | Decoration[] | string | undefined; _background?: BackgroundCustomization; _decorations?: Decoration[]; _relationship?: string; _creatorName?: string };
+type Customization = { [key: string]: ElementTransform | BackgroundCustomization | Decoration[] | string | number | undefined; _background?: BackgroundCustomization; _decorations?: Decoration[]; _relationship?: string; _creatorName?: string; _ambientEffect?: string; _effectIntensity?: number; _effectSpeed?: number };
 const editableElements = [
   { id: "title", label: "Main title" }, { id: "recipient", label: "Recipient name" },
   { id: "emblem", label: "Decorative symbol" }, { id: "cover-photo-1", label: "Cover photo 1" },

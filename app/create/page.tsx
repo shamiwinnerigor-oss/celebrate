@@ -10,7 +10,7 @@ type Theme = { name: string; bg: string; ink: string; accent: string };
 type ElementTransform = { x: number; y: number; scale: number; rotate: number };
 type Decoration = { id: string; symbol: string; color: string; size: number; x: number; y: number; rotate: number; opacity: number; motion: "float" | "spin" | "pulse" | "none" };
 type BackgroundCustomization = { mode: "solid" | "gradient" | "image"; color: string; from: string; to: string; angle: number; overlay: number; pattern: "none" | "dots" | "grid" | "glow" | "blobs" | "waves" | "rings" | "confetti" | "diagonal" | "arches"; imageUrl?: string };
-type MusicTrack = { id: string; name: string; artist: string; albumImage: string; audio: string; licenseUrl: string; duration: number };
+type MusicTrack = { id: string; name: string; artist: string; albumImage: string; audio: string; licenseUrl: string; shareUrl: string; duration: number };
 type Customization = { [key: string]: ElementTransform | BackgroundCustomization | Decoration[] | MusicTrack | { id: string; name: string; artist: string; audio: string; licenseUrl: string } | string | number | null | undefined; _background?: BackgroundCustomization; _decorations?: Decoration[]; _relationship?: string; _creatorName?: string; _ambientEffect?: string; _effectIntensity?: number; _effectSpeed?: number };
 const editableElements = [
   { id: "title", label: "Main title" }, { id: "recipient", label: "Recipient name" },
@@ -258,7 +258,7 @@ export default function CreatePage() {
         const { data } = supabase.storage.from("celebration-photos").getPublicUrl(path);
         savedBackground = { ...background, imageUrl: data.publicUrl };
       }
-      const savedCustomization: Customization = { ...customization, _background: savedBackground, _decorations: decorations, _galleryLayout: galleryLayout, _ambientEffect: ambientEffect, _effectIntensity: effectIntensity, _effectSpeed: effectSpeed, _relationship: relationship.trim(), _creatorName: creatorName.trim(), _music: musicTrack ? { id: musicTrack.id, name: musicTrack.name, artist: musicTrack.artist, audio: musicTrack.audio, licenseUrl: musicTrack.licenseUrl } : null };
+      const savedCustomization: Customization = { ...customization, _background: savedBackground, _decorations: decorations, _galleryLayout: galleryLayout, _ambientEffect: ambientEffect, _effectIntensity: effectIntensity, _effectSpeed: effectSpeed, _relationship: relationship.trim(), _creatorName: creatorName.trim(), _music: musicTrack ? { id: musicTrack.id, name: musicTrack.name, artist: musicTrack.artist, audio: musicTrack.audio, licenseUrl: musicTrack.licenseUrl, shareUrl: musicTrack.shareUrl } : null };
       const slug = `${title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 35) || "celebration"}-${id.slice(0, 6)}`;
       const { error } = await supabase.from("celebrations").insert({
         id, user_id: user.id, slug, title, recipient, message, occasion, template_id: templateId,
@@ -289,7 +289,7 @@ export default function CreatePage() {
         <nav aria-label="Creation steps" className="create-step-nav">
           <p className="mb-2 text-[10px] font-extrabold uppercase tracking-[.16em] text-[#898493]">Your simple creation steps</p>
           <div className="grid grid-cols-4 gap-1.5">
-            {[["01","Your story","section-story"],["02","Design","section-experience"],["03","Add photos","section-photos"],["04","Photo layout","section-layout"],["05","Background","section-background"],["06","Effects","section-decorations"],["07","Arrange","section-position"],["08","Share","section-publish"]].map(([number,label,target]) => <a key={target} href={`#${target}`} className="create-step-link"><span>{number}</span>{label}</a>)}
+            {[["01","Your story","section-story"],["02","Design","section-experience"],["03","Add photos","section-photos"],["04","Photo layout","section-layout"],["05","Background","section-background"],["06","Effects","section-decorations"],["07","Music","section-music"],["08","Arrange","section-position"],["09","Share","section-publish"]].map(([number,label,target]) => <a key={target} href={`#${target}`} className="create-step-link"><span>{number}</span>{label}</a>)}
           </div>
         </nav>
 <section id="section-story" className="soft-card space-y-4 p-5">
@@ -409,7 +409,7 @@ export default function CreatePage() {
   <p className="text-[10px] leading-4 text-[#898493]">Jamendo catalogue access is currently for non-commercial use. Track licences vary; check each licence before sharing or using a track. No music is downloaded or copied into Celebrate.</p>
 </section>
 <section id="section-position" className="soft-card space-y-4 p-5">
-          <div><p className="eyebrow">07 · Arrange</p><h2 className="font-extrabold">Move things around</h2>
+          <div><p className="eyebrow">08 · Arrange</p><h2 className="font-extrabold">Move things around</h2>
             <p className="mt-1 text-xs leading-5 text-[#898493]">Optional: select a title, photo or symbol, then use the sliders to move it, make it bigger or smaller, or turn it. Watch the preview as you adjust. You can leave everything as it is.</p></div>
           <label className="block text-sm font-bold">What do you want to edit?
             <select value={selectedElement} onChange={e => setSelectedElement(e.target.value)} className="mt-2 w-full rounded-xl border border-[#e9e5e9] bg-white px-3 py-3 font-normal">
@@ -434,7 +434,7 @@ export default function CreatePage() {
         </section>
 
                 <div id="section-publish" className="space-y-3 rounded-2xl border border-[#e8e2e9] bg-white p-4">
-          <p className="eyebrow">08 · Ready to share?</p><h2 className="font-extrabold">Share your celebration</h2><p className="text-xs leading-5 text-[#898493]">Your celebration will become a website with its own link. Anyone with the link can open it. Check the preview before sharing.</p>
+          <p className="eyebrow">09 · Ready to share?</p><h2 className="font-extrabold">Share your celebration</h2><p className="text-xs leading-5 text-[#898493]">Your celebration will become a website with its own link. Anyone with the link can open it. Check the preview before sharing.</p>
           <button onClick={download} disabled={busy} className="btn-light w-full"><Download size={17}/> Download preview as PNG</button>
           <button onClick={publish} disabled={busy} className="btn-primary w-full"><Sparkles size={17}/>{busy ? "Creating your link…" : "Share celebration"}</button>
           {notice && <p className="rounded-xl bg-white p-3 text-sm leading-6 text-[#6d6575]">{notice}</p>}

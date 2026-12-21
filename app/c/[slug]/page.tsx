@@ -11,7 +11,7 @@ async function getCelebration(slug: string) {
   if (!url || !key) return null;
   const supabase = createClient(url, key);
   const { data, error } = await supabase.from("celebrations")
-    .select("title,recipient,message,occasion,template_id,theme_bg,theme_ink,theme_accent,photos,customization,created_at")
+    .select("title,recipient,message,occasion,template_id,theme_bg,theme_ink,theme_accent,photos,customization,created_at,visibility")
     .eq("slug", slug).eq("published", true).single();
   return error ? null : data;
 }
@@ -28,6 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${title} | Celebrate`, description,
     openGraph: { title, description, type: "website", ...(image ? { images: [{ url: image, alt: title }] } : {}) },
     twitter: { card: image ? "summary_large_image" : "summary", title, description, ...(image ? { images: [image] } : {}) },
+    robots: { index: data.visibility === "public", follow: data.visibility === "public" },
   };
 }
 

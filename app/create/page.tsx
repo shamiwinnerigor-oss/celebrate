@@ -55,13 +55,14 @@ const occasionTemplates: Record<string, { id: string; name: string; detail: stri
     { id: "justbecause-surprise", name: "A small surprise for you", detail: "A personal note, scattered photos and interactive reveal.", icon: "🎁" },
   ],
 };
-const templateOptions = (occasion: string) => occasionTemplates[occasion] || occasionTemplates["just-because"];
+const giftTemplate = { id: "gift-explosion", name: "Open the gift", detail: "Tap a gift box, watch your photos burst out, then explore the full celebration website.", icon: "🎁" };
+const templateOptions = (occasion: string) => [...(occasionTemplates[occasion] || occasionTemplates["just-because"]), giftTemplate];
 export default function CreatePage() {
   const [title, setTitle] = useState("A little celebration for you");
   const [recipient, setRecipient] = useState("Someone special");
   const [message, setMessage] = useState("Some people make the world brighter just by being in it. Today is all about celebrating you and all the wonderful memories still to come.");
   const [occasion, setOccasion] = useState("birthday");
-  const [templateId, setTemplateId] = useState("birthday-confetti");
+  const [templateId, setTemplateId] = useState("gift-explosion");
   const [theme, setTheme] = useState(themes[0]);
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [busy, setBusy] = useState(false);
@@ -76,13 +77,13 @@ export default function CreatePage() {
     const o = params.get("occasion");
     if (o) {
       setOccasion(o);
-      setTemplateId(occasionTemplates[o]?.[0]?.id || "birthday-confetti");
+      setTemplateId("gift-explosion");
     }
   }, []);
 
   function changeOccasion(value: string) {
     setOccasion(value);
-    setTemplateId(occasionTemplates[value]?.[0]?.id || "birthday-confetti");
+    setTemplateId("gift-explosion");
     if (value === "christmas") setTheme(themes[3]);
   }
 

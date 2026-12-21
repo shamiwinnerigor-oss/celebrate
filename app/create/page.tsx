@@ -401,11 +401,12 @@ export default function CreatePage() {
               </select>
             </label>
             {(() => {
-              const current = momentCustomizations[selectedMoment] || { title: "", description: "", layout: "classic" as const, background: "#fffaf7", textColor: "#49333b" };
-              const updateMoment = (patch: Partial<MomentCustomization>) => setMomentCustomizations(items => ({ ...items, [selectedMoment]: { ...(items[selectedMoment] || current), ...patch } }));
+              const momentIndex = Math.min(selectedMoment, photos.length - 1);
+              const current = momentCustomizations[momentIndex] || { title: "", description: "", layout: "classic" as const, background: "#fffaf7", textColor: "#49333b" };
+              const updateMoment = (patch: Partial<MomentCustomization>) => setMomentCustomizations(items => ({ ...items, [momentIndex]: { ...(items[momentIndex] || current), ...patch } }));
               return <div className="space-y-3 rounded-xl border border-[#eee8ed] bg-[#fcfafb] p-3">
-                <img src={photos[selectedMoment]?.url} alt={`Selected moment ${selectedMoment + 1}`} className="h-36 w-full rounded-lg object-cover"/>
-                <label className="block text-xs font-bold">Moment title<input value={current.title} onChange={e => updateMoment({ title: e.target.value })} maxLength={80} placeholder={`A memory to keep · Moment ${selectedMoment + 1}`} className="mt-2 w-full rounded-xl border border-[#e9e5e9] bg-white px-3 py-2.5 font-normal"/></label>
+                <img src={photos[momentIndex]?.url} alt={`Selected moment ${momentIndex + 1}`} className="h-36 w-full rounded-lg object-cover"/>
+                <label className="block text-xs font-bold">Moment title<input value={current.title} onChange={e => updateMoment({ title: e.target.value })} maxLength={80} placeholder={`A memory to keep · Moment ${momentIndex + 1}`} className="mt-2 w-full rounded-xl border border-[#e9e5e9] bg-white px-3 py-2.5 font-normal"/></label>
                 <label className="block text-xs font-bold">Personal note<textarea value={current.description} onChange={e => updateMoment({ description: e.target.value })} rows={3} maxLength={240} placeholder="What makes this moment special?" className="mt-2 w-full resize-y rounded-xl border border-[#e9e5e9] bg-white px-3 py-2.5 font-normal leading-5"/></label>
                 <div><p className="mb-2 text-xs font-bold">Photo presentation</p><div className="grid grid-cols-3 gap-2">
                   {([{id:"classic",label:"Classic"},{id:"polaroid",label:"Polaroid"},{id:"cinematic",label:"Cinematic"}] as const).map(option => <button key={option.id} type="button" onClick={() => updateMoment({ layout: option.id })} className={`rounded-lg border px-2 py-2 text-xs font-bold ${current.layout === option.id ? "border-[#315d45] bg-[#f0f7f1] text-[#315d45]" : "border-[#e9e5e9] bg-white"}`}>{option.label}</button>)}
@@ -414,7 +415,7 @@ export default function CreatePage() {
                   <label className="text-xs font-bold">Card background<input type="color" value={current.background} onChange={e => updateMoment({ background: e.target.value })} className="mt-2 h-9 w-full cursor-pointer rounded-lg border-0 bg-transparent"/></label>
                   <label className="text-xs font-bold">Text colour<input type="color" value={current.textColor} onChange={e => updateMoment({ textColor: e.target.value })} className="mt-2 h-9 w-full cursor-pointer rounded-lg border-0 bg-transparent"/></label>
                 </div>
-                <button type="button" onClick={() => setMomentCustomizations(items => { const next = { ...items }; delete next[selectedMoment]; return next; })} className="w-full rounded-lg border border-[#e9e5e9] bg-white px-3 py-2 text-xs font-bold">Reset this moment</button>
+                <button type="button" onClick={() => setMomentCustomizations(items => { const next = { ...items }; delete next[momentIndex]; return next; })} className="w-full rounded-lg border border-[#e9e5e9] bg-white px-3 py-2 text-xs font-bold">Reset this moment</button>
               </div>;
             })()}
           </>}

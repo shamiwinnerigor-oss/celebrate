@@ -28,12 +28,24 @@ export default function CelebrationExperience({ title, recipient, message, occas
   };
   const background = customization._background || {};
   const patternLayers = background.pattern === "dots"
-    ? "radial-gradient(rgba(255,255,255,.22) 1px, transparent 1px)"
+    ? "radial-gradient(rgba(255,255,255,.24) 1.2px, transparent 1.4px)"
     : background.pattern === "grid"
-      ? "linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px)"
+      ? "linear-gradient(rgba(255,255,255,.13) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.13) 1px, transparent 1px)"
       : background.pattern === "glow"
-        ? "radial-gradient(ellipse at 20% 15%, rgba(255,255,255,.28), transparent 42%), radial-gradient(ellipse at 80% 80%, rgba(255,255,255,.18), transparent 38%)"
-        : "";
+        ? "radial-gradient(ellipse at 18% 18%, rgba(255,255,255,.3), transparent 38%), radial-gradient(ellipse at 82% 76%, rgba(255,255,255,.2), transparent 40%)"
+        : background.pattern === "blobs"
+          ? "radial-gradient(ellipse 34% 24% at 12% 18%, rgba(255,255,255,.26) 0 45%, transparent 47%), radial-gradient(ellipse 28% 38% at 88% 32%, rgba(255,255,255,.2) 0 45%, transparent 47%), radial-gradient(ellipse 40% 25% at 48% 92%, rgba(255,255,255,.18) 0 45%, transparent 47%)"
+          : background.pattern === "waves"
+            ? "repeating-radial-gradient(ellipse at 50% 120%, transparent 0 22px, rgba(255,255,255,.2) 23px 25px, transparent 26px 42px)"
+            : background.pattern === "rings"
+              ? "repeating-radial-gradient(circle at 18% 22%, transparent 0 24px, rgba(255,255,255,.22) 25px 27px, transparent 28px 48px), repeating-radial-gradient(circle at 86% 78%, transparent 0 34px, rgba(255,255,255,.16) 35px 37px, transparent 38px 65px)"
+              : background.pattern === "confetti"
+                ? "radial-gradient(ellipse 3px 10px at 12% 18%, rgba(255,255,255,.3) 98%, transparent), radial-gradient(ellipse 3px 10px at 42% 68%, rgba(255,255,255,.25) 98%, transparent), radial-gradient(ellipse 3px 10px at 78% 24%, rgba(255,255,255,.28) 98%, transparent), radial-gradient(ellipse 3px 10px at 88% 82%, rgba(255,255,255,.22) 98%, transparent)"
+                : background.pattern === "diagonal"
+                  ? "repeating-linear-gradient(135deg, transparent 0 17px, rgba(255,255,255,.16) 18px 20px, transparent 21px 38px)"
+                  : background.pattern === "arches"
+                    ? "radial-gradient(ellipse 90% 65% at 50% 115%, transparent 58%, rgba(255,255,255,.2) 59% 60%, transparent 61% 68%, rgba(255,255,255,.16) 69% 70%, transparent 71%)"
+                    : "";
   const customBackgroundImage = background.mode === "image" && background.imageUrl
     ? [`linear-gradient(rgba(0,0,0,${Math.max(0, Math.min(80, Number(background.overlay) || 0)) / 100}), rgba(0,0,0,${Math.max(0, Math.min(80, Number(background.overlay) || 0)) / 100}))`, patternLayers, `url("${background.imageUrl}")`].filter(Boolean).join(", ")
     : background.mode === "gradient"
@@ -42,7 +54,7 @@ export default function CelebrationExperience({ title, recipient, message, occas
   const customBackgroundStyle = {
     backgroundColor: background.mode === "solid" ? background.color || themeBg : themeBg,
     ...(customBackgroundImage !== "none" ? { backgroundImage: customBackgroundImage } : {}),
-    backgroundSize: background.mode === "image" ? "cover, cover, cover" : background.pattern === "dots" ? "18px 18px" : background.pattern === "grid" ? "28px 28px, 28px 28px" : "cover",
+    backgroundSize: background.mode === "image" ? `cover, ${background.pattern === "dots" ? "20px 20px" : background.pattern === "grid" || background.pattern === "diagonal" ? "34px 34px" : "cover"}, cover` : background.pattern === "dots" ? "20px 20px" : background.pattern === "grid" ? "28px 28px, 28px 28px" : background.pattern === "diagonal" ? "38px 38px" : "cover",
     backgroundPosition: "center",
     backgroundAttachment: background.mode === "image" ? "fixed" : "scroll",
   } as React.CSSProperties;

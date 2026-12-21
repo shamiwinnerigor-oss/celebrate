@@ -78,6 +78,31 @@ const messageIdeas: Record<string, string[]> = {
   "just-because": ["No special date is needed to remind someone that they matter. This little surprise is just for you.", "I saw these memories and wanted to make something that would bring them all together.", "A few photos, a few words and one simple reminder: you are appreciated."]
 };
 
+async function optimizePhoto(file: File): Promise<File> {
+  // Keep animated images unchanged; canvas conversion would remove animation.
+  if (file.type === "image/gif" || !file.type.startsWith("image/")) return file;
+  try {
+    const bitmap = await createImageBitmap(file);
+    const maxDimension = 1800;
+    const scale = Math.min(1, maxDimension / Math.max(bitmap.width, bitmap.height));
+    const width = Math.max(1, Math.round(bitmap.width * scale));
+    const height = Math.max(1, Math.round(bitmap.height * scale));
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const context = canvas.getContext("2d");
+    if (!context) { bitmap.close(); return file; }
+    context.drawImage(bitmap, 0, 0, width, height);
+    bitmap.close();
+    const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, "image/webp", 0.84));
+    if (!blob || blob.size >= file.size) return file;
+    const baseName = file.name.replace(/\.[^.]+$/, "") || "celebration-photo";
+    return new File([blob], `${baseName}.webp`, { type: "image/webp", lastModified: Date.now() });
+  } catch {
+    return file;
+  }
+}
+
 export default function CreatePage() {
   const [title, setTitle] = useState("A little celebration for you");
   const [recipient, setRecipient] = useState("Someone special");
@@ -137,11 +162,14 @@ export default function CreatePage() {
     if (value === "christmas") setTheme(themes[3]);
   }
 
-  function addFiles(files: FileList | null) {
+  async function addFiles(files: FileList | null) {
     if (!files) return;
     const remaining = 12 - photos.length;
-    const added = Array.from(files).filter(file => file.type.startsWith("image/")).slice(0, remaining)
-      .map(file => ({ file, url: URL.createObjectURL(file) }));
+    const selected = Array.from(files).filter(file => file.type.startsWith("image/")).slice(0, remaining);
+    const added = await Promise.all(selected.map(async original => {
+      const file = await optimizePhoto(original);
+      return { file, url: URL.createObjectURL(file) };
+    }));
     setPhotos(current => [...current, ...added].slice(0, 12));
   }
   function removePhoto(index: number) {

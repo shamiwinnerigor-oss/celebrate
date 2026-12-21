@@ -41,7 +41,7 @@ export default function CelebrationExperience({ title, recipient, message, occas
   const effectSpeed = Math.max(1, Math.min(3, Number(customization._effectSpeed) || 2));
   const particleCount = ambientEffect === "snow" ? [0, 34, 58, 86][effectIntensity] : [0, 12, 20, 30][effectIntensity];
   const galleryLayout = customization._galleryLayout || "editorial";
-  const moments = Array.isArray(customization._moments) ? customization._moments : [];
+  const moments = customization._moments && typeof customization._moments === "object" ? customization._moments : {};
   const patternLayers = background.pattern === "dots"
     ? "radial-gradient(rgba(255,255,255,.24) 1.2px, transparent 1.4px)"
     : background.pattern === "grid"

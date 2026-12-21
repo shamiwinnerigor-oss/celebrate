@@ -24,7 +24,15 @@ export default function CelebrationExperience({ title, recipient, message, occas
   const elementStyle = (key: string): React.CSSProperties => {
     const item = customization[key];
     if (!item) return {};
-    return { transform: `translate(${item.x}%, ${item.y}%) scale(${item.scale}) rotate(${item.rotate}deg)`, transformOrigin: "center" };
+    return {
+      transform: `translate(${item.x || 0}%, ${item.y || 0}%) scale(${item.scale ?? 1}) rotate(${item.rotate || 0}deg)`,
+      transformOrigin: "center",
+      ...(item.color ? { color: item.color } : {}),
+      ...(item.fontSize ? { fontSize: `${item.fontSize}px` } : {}),
+      ...(item.fontFamily && item.fontFamily !== "inherit" ? { fontFamily: item.fontFamily } : {}),
+      ...(item.opacity !== undefined ? { opacity: Math.max(0.1, Math.min(1, item.opacity / 100)) } : {}),
+      ...(item.shadow ? { textShadow: "0 3px 14px rgba(0,0,0,.24)" } : {}),
+    };
   };
   const background = customization._background || {};
   const decorations = Array.isArray(customization._decorations) ? customization._decorations : [];

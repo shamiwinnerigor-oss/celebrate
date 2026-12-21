@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 type Props = {
   title: string; recipient: string; message: string; occasion: string;
   photos: string[]; templateId: string; themeBg?: string; themeInk?: string; themeAccent?: string;
-  customization?: Record<string, { x: number; y: number; scale: number; rotate: number }>;
+  customization?: Record<string, any>;
 };
 
 const captions = ["The day we laughed", "One for the memory book", "A moment worth keeping", "The good old days", "Little things, big memories", "A story worth telling"];
@@ -26,6 +26,27 @@ export default function CelebrationExperience({ title, recipient, message, occas
     if (!item) return {};
     return { transform: `translate(${item.x}%, ${item.y}%) scale(${item.scale}) rotate(${item.rotate}deg)`, transformOrigin: "center" };
   };
+  const background = customization._background || {};
+  const patternLayers = background.pattern === "dots"
+    ? "radial-gradient(rgba(255,255,255,.22) 1px, transparent 1px)"
+    : background.pattern === "grid"
+      ? "linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px)"
+      : background.pattern === "glow"
+        ? "radial-gradient(ellipse at 20% 15%, rgba(255,255,255,.28), transparent 42%), radial-gradient(ellipse at 80% 80%, rgba(255,255,255,.18), transparent 38%)"
+        : "";
+  const customBackgroundImage = background.mode === "image" && background.imageUrl
+    ? [`linear-gradient(rgba(0,0,0,${Math.max(0, Math.min(80, Number(background.overlay) || 0)) / 100}), rgba(0,0,0,${Math.max(0, Math.min(80, Number(background.overlay) || 0)) / 100}))`, patternLayers, `url("${background.imageUrl}")`].filter(Boolean).join(", ")
+    : background.mode === "gradient"
+      ? [`linear-gradient(${Number(background.angle) || 135}deg, ${background.from || themeBg}, ${background.to || themeAccent})`, patternLayers].filter(Boolean).join(", ")
+      : patternLayers || "none";
+  const customBackgroundStyle = {
+    backgroundColor: background.mode === "solid" ? background.color || themeBg : themeBg,
+    ...(customBackgroundImage !== "none" ? { backgroundImage: customBackgroundImage } : {}),
+    backgroundSize: background.mode === "image" ? "cover, cover, cover" : background.pattern === "dots" ? "18px 18px" : background.pattern === "grid" ? "28px 28px, 28px 28px" : "cover",
+    backgroundPosition: "center",
+    backgroundAttachment: background.mode === "image" ? "fixed" : "scroll",
+  } as React.CSSProperties;
+  const hasCustomBackground = Boolean(background.mode);
   const [letterOpen, setLetterOpen] = useState(false);
   const [activePhoto, setActivePhoto] = useState(0);
   const [surpriseOpen, setSurpriseOpen] = useState(false);
@@ -55,7 +76,7 @@ export default function CelebrationExperience({ title, recipient, message, occas
   function goToMemories() { document.getElementById("celebrate-memories")?.scrollIntoView({ behavior: "smooth" }); }
   const coverKicker = isChristmas ? "A little Christmas magic" : isBirthday ? "Today is all about you" : isFriendship ? "A celebration of us" : isGraduation ? "A new chapter begins" : isNewYear ? "A fresh page, a bright beginning" : `A little ${label} magic`;
   const ending = isChristmas ? "May your days be merry & bright." : isBirthday ? "Here's to another beautiful trip around the sun." : isFriendship ? "Some people turn ordinary days into favourite memories." : isGraduation ? "This is not the end. It is your beginning." : isNewYear ? "May the next chapter surprise you beautifully." : "The best moments are the ones we share.";
-  return <div className={`celebration-experience ${isChristmas ? "christmas-experience" : ""} occasion-${occasion} template-${templateId}`} style={{ "--celebrate-bg": themeBg, "--celebrate-ink": themeInk, "--celebrate-accent": themeAccent } as React.CSSProperties}>
+  return <div className={`celebration-experience ${isChristmas ? "christmas-experience" : ""} ${hasCustomBackground ? "has-custom-background" : ""} occasion-${occasion} template-${templateId}`} style={{ "--celebrate-bg": themeBg, "--celebrate-ink": themeInk, "--celebrate-accent": themeAccent, ...customBackgroundStyle } as React.CSSProperties}>
     <div className="celebrate-atmosphere" aria-hidden="true">{Array.from({ length: 18 }, (_, i) => <i key={i} style={{ left: `${(i * 43) % 100}%`, top: `${(i * 31) % 100}%`, animationDelay: `${(i % 7) * -.8}s`, animationDuration: `${8 + (i % 6)}s` }} />)}</div>\n    {isChristmas && <div className="snowfall" aria-hidden="true">{Array.from({ length: 28 }, (_, i) => <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i % 9) * -1.7}s`, animationDuration: `${9 + (i % 7)}s`, opacity: .35 + (i % 5) * .12 }} />)}</div>}
     <section className="celebrate-cover">
       <div className="cover-glow" />

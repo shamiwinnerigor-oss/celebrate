@@ -9,7 +9,8 @@ import { ArrowLeft, Download, ImagePlus, Sparkles, Link2, Trash2, Check } from "
 type Photo = { url: string; file: File };
 type Theme = { name: string; bg: string; ink: string; accent: string };
 type ElementTransform = { x: number; y: number; scale: number; rotate: number };
-type Customization = Record<string, ElementTransform>;
+type BackgroundCustomization = { mode: "solid" | "gradient" | "image"; color: string; from: string; to: string; angle: number; overlay: number; pattern: "none" | "dots" | "grid" | "glow"; imageUrl?: string };
+type Customization = Record<string, ElementTransform> & { _background?: BackgroundCustomization };
 const editableElements = [
   { id: "title", label: "Main title" }, { id: "recipient", label: "Recipient name" },
   { id: "emblem", label: "Decorative symbol" }, { id: "cover-photo-1", label: "Cover photo 1" },
@@ -86,6 +87,9 @@ export default function CreatePage() {
   const [theme, setTheme] = useState(themes[0]);
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [customization, setCustomization] = useState<Customization>({});
+  const [background, setBackground] = useState<BackgroundCustomization>({ mode: "gradient", color: "#fff0ed", from: "#fff0ed", to: "#f0edff", angle: 135, overlay: 12, pattern: "glow" });
+  const [backgroundFile, setBackgroundFile] = useState<File | null>(null);
+  const [backgroundInputKey, setBackgroundInputKey] = useState(0);
   const [selectedElement, setSelectedElement] = useState("title");
   const selectedTransform = customization[selectedElement] || { x: 0, y: 0, scale: 1, rotate: 0 };
   function updateTransform(key: keyof ElementTransform, value: number) {
@@ -173,11 +177,21 @@ export default function CreatePage() {
         const { data } = supabase.storage.from("celebration-photos").getPublicUrl(path);
         uploaded.push(data.publicUrl);
       }
+      let savedBackground = background;
+      if (backgroundFile) {
+        const ext = backgroundFile.name.split(".").pop() || "jpg";
+        const path = `${user.id}/${id}/background.${ext}`;
+        const { error } = await supabase.storage.from("celebration-photos").upload(path, backgroundFile, { upsert: true, contentType: backgroundFile.type });
+        if (error) throw error;
+        const { data } = supabase.storage.from("celebration-photos").getPublicUrl(path);
+        savedBackground = { ...background, imageUrl: data.publicUrl };
+      }
+      const savedCustomization: Customization = { ...customization, _background: savedBackground };
       const slug = `${title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 35) || "celebration"}-${id.slice(0, 6)}`;
       const { error } = await supabase.from("celebrations").insert({
         id, user_id: user.id, slug, title, recipient, message, occasion, template_id: templateId,
         theme: theme.name, theme_bg: theme.bg, theme_ink: theme.ink, theme_accent: theme.accent,
-        photos: uploaded, customization, published: true,
+        photos: uploaded, customization: savedCustomization, published: true,
       });
       if (error) throw error;
       const url = `${window.location.origin}/c/${slug}`;
@@ -257,6 +271,28 @@ export default function CreatePage() {
           <button type="button" onClick={resetElement} className="w-full rounded-xl border border-[#e9e5e9] bg-white px-3 py-2 text-xs font-bold text-[#766b78]">Reset selected element</button>
         </section>
 
+        <section className="soft-card space-y-4 p-5">
+          <div><p className="eyebrow">Set the atmosphere</p><h2 className="font-extrabold">Background studio</h2><p className="mt-1 text-xs leading-5 text-[#898493]">Build your own backdrop with colours, gradients, uploaded images, overlays and textures.</p></div>
+          <div className="grid grid-cols-3 gap-2">
+            {(["solid","gradient","image"] as const).map(mode => <button key={mode} type="button" onClick={() => setBackground(current => ({ ...current, mode }))} className={`rounded-xl border px-2 py-3 text-xs font-bold capitalize ${background.mode === mode ? "border-[#315d45] bg-[#f0f7f1] text-[#315d45]" : "border-[#e9e5e9] bg-white"}`}>{mode === "solid" ? "One colour" : mode === "gradient" ? "Gradient" : "Photo background"}</button>)}
+          </div>
+          {background.mode === "solid" && <label className="flex items-center justify-between text-sm font-bold">Background colour<input type="color" value={background.color} onChange={e => setBackground(v => ({ ...v, color: e.target.value }))} className="h-10 w-16 cursor-pointer rounded-lg border-0 bg-transparent"/></label>}
+          {background.mode === "gradient" && <div className="space-y-3">
+            <label className="flex items-center justify-between text-xs font-bold">First colour<input type="color" value={background.from} onChange={e => setBackground(v => ({ ...v, from: e.target.value }))} className="h-9 w-14"/></label>
+            <label className="flex items-center justify-between text-xs font-bold">Second colour<input type="color" value={background.to} onChange={e => setBackground(v => ({ ...v, to: e.target.value }))} className="h-9 w-14"/></label>
+            <label className="block text-xs font-bold">Gradient direction <span className="float-right">{background.angle}°</span><input type="range" min="0" max="360" value={background.angle} onChange={e => setBackground(v => ({ ...v, angle: Number(e.target.value) }))} className="mt-2 w-full accent-[#e87989]"/></label>
+          </div>}
+          {background.mode === "image" && <div className="space-y-2">
+            <input key={backgroundInputKey} type="file" accept="image/*" onChange={e => { const file = e.target.files?.[0]; if (file) { const imageUrl = URL.createObjectURL(file); setBackgroundFile(file); setBackground(v => ({ ...v, imageUrl })); } }} className="block w-full text-xs file:mr-3 file:rounded-lg file:border-0 file:bg-[#f5edf0] file:px-3 file:py-2 file:text-xs file:font-bold"/>
+            <p className="text-[11px] leading-5 text-[#898493]">Upload a JPG, PNG or WebP image. It will be stored with your celebration when published.</p>
+            {background.imageUrl && <div className="relative h-28 overflow-hidden rounded-xl"><img src={background.imageUrl} alt="Background preview" className="h-full w-full object-cover"/><button type="button" onClick={() => { setBackgroundFile(null); setBackground(v => ({ ...v, imageUrl: undefined })); setBackgroundInputKey(v => v + 1); }} className="absolute right-2 top-2 rounded-lg bg-black/70 px-2 py-1 text-xs font-bold text-white">Remove image</button></div>}
+          </div>}
+          {background.mode === "image" && <label className="block text-xs font-bold">Dark overlay <span className="float-right">{background.overlay}%</span><input type="range" min="0" max="80" value={background.overlay} onChange={e => setBackground(v => ({ ...v, overlay: Number(e.target.value) }))} className="mt-2 w-full accent-[#e87989]"/></label>}
+          <div><p className="mb-2 text-xs font-bold">Atmosphere texture</p><div className="grid grid-cols-4 gap-2">{(["none","dots","grid","glow"] as const).map(pattern => <button key={pattern} type="button" onClick={() => setBackground(v => ({ ...v, pattern }))} className={`rounded-lg border px-2 py-2 text-[11px] font-bold capitalize ${background.pattern === pattern ? "border-[#315d45] bg-[#f0f7f1]" : "border-[#e9e5e9]"}`}>{pattern}</button>)}</div></div>
+          <div className="h-12 rounded-xl border border-black/5" style={{ background: background.mode === "solid" ? background.color : background.mode === "gradient" ? `linear-gradient(${background.angle}deg, ${background.from}, ${background.to})` : background.imageUrl ? `linear-gradient(rgba(0,0,0,${background.overlay / 100}),rgba(0,0,0,${background.overlay / 100})),url(${background.imageUrl}) center/cover` : "#ddd" }}/>
+          <button type="button" onClick={() => { setBackground({ mode: "gradient", color: "#fff0ed", from: "#fff0ed", to: "#f0edff", angle: 135, overlay: 12, pattern: "glow" }); setBackgroundFile(null); setBackgroundInputKey(v => v + 1); }} className="w-full rounded-xl border border-[#e9e5e9] px-3 py-2 text-xs font-bold">Reset background</button>
+        </section>
+
         <section className="soft-card p-5"><h2 className="font-extrabold">Choose a colour mood</h2><div className="mt-4 grid grid-cols-5 gap-2">{themes.map(t => <button key={t.name} onClick={() => setTheme(t)} title={t.name} className={`rounded-xl border-2 p-1 ${theme.name === t.name ? "border-[#ff7185]" : "border-transparent"}`}><span className="block h-9 rounded-lg" style={{ background: t.bg }}/><span className="mt-1 block text-[10px] font-bold">{t.name}</span></button>)}</div></section>
 
         <div className="space-y-3">
@@ -271,7 +307,7 @@ export default function CreatePage() {
         <div className="mb-4 flex items-center justify-between"><div><p className="eyebrow">Live preview</p><p className="mt-1 text-sm text-[#898493]">Scroll inside the preview to experience the design.</p></div><span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-[#817c8b]">Website preview</span></div>
         <div className="rounded-[28px] border border-[#eae5eb] bg-[#eae7ed] p-3 sm:p-5">
           <div ref={preview} className="mx-auto max-w-[760px] overflow-hidden rounded-[20px] shadow-soft">
-            <CelebrationExperience title={title} recipient={recipient} message={message} occasion={occasion} templateId={templateId} photos={photos.map(p => p.url)} themeBg={theme.bg} themeInk={theme.ink} themeAccent={theme.accent} customization={customization}/>
+            <CelebrationExperience title={title} recipient={recipient} message={message} occasion={occasion} templateId={templateId} photos={photos.map(p => p.url)} themeBg={theme.bg} themeInk={theme.ink} themeAccent={theme.accent} customization={{ ...customization, _background: background }}/>
           </div>
         </div>
         <div className="mt-4 flex items-center gap-2 text-xs leading-5 text-[#898493]"><Sparkles size={14}/> The published page uses the same responsive design on phones, tablets and computers.</div>

@@ -8,6 +8,14 @@ import { ArrowLeft, Download, ImagePlus, Sparkles, Link2, Trash2, Check } from "
 
 type Photo = { url: string; file: File };
 type Theme = { name: string; bg: string; ink: string; accent: string };
+type ElementTransform = { x: number; y: number; scale: number; rotate: number };
+type Customization = Record<string, ElementTransform>;
+const editableElements = [
+  { id: "title", label: "Main title" }, { id: "recipient", label: "Recipient name" },
+  { id: "emblem", label: "Decorative symbol" }, { id: "cover-photo-1", label: "Cover photo 1" },
+  { id: "cover-photo-2", label: "Cover photo 2" },
+  ...Array.from({ length: 12 }, (_, i) => ({ id: `gallery-${i + 1}`, label: `Gallery photo ${i + 1}` }))
+];
 const themes: Theme[] = [
   { name: "Blush", bg: "#fff0ed", ink: "#49333b", accent: "#e87989" },
   { name: "Lavender", bg: "#f0edff", ink: "#38334e", accent: "#8c79d6" },
@@ -77,6 +85,18 @@ export default function CreatePage() {
   const [templateId, setTemplateId] = useState("gift-explosion");
   const [theme, setTheme] = useState(themes[0]);
   const [photos, setPhotos] = useState<Photo[]>([]);
+  const [customization, setCustomization] = useState<Customization>({});
+  const [selectedElement, setSelectedElement] = useState("title");
+  const selectedTransform = customization[selectedElement] || { x: 0, y: 0, scale: 1, rotate: 0 };
+  function updateTransform(key: keyof ElementTransform, value: number) {
+    setCustomization(current => ({
+      ...current,
+      [selectedElement]: { ...(current[selectedElement] || { x: 0, y: 0, scale: 1, rotate: 0 }), [key]: value }
+    }));
+  }
+  function resetElement() {
+    setCustomization(current => { const next = { ...current }; delete next[selectedElement]; return next; });
+  }
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [published, setPublished] = useState("");
@@ -157,7 +177,7 @@ export default function CreatePage() {
       const { error } = await supabase.from("celebrations").insert({
         id, user_id: user.id, slug, title, recipient, message, occasion, template_id: templateId,
         theme: theme.name, theme_bg: theme.bg, theme_ink: theme.ink, theme_accent: theme.accent,
-        photos: uploaded, published: true,
+        photos: uploaded, customization, published: true,
       });
       if (error) throw error;
       const url = `${window.location.origin}/c/${slug}`;
@@ -212,6 +232,31 @@ export default function CreatePage() {
           {photos.length > 0 && <div className="mt-4 grid grid-cols-4 gap-2">{photos.map((p, i) => <div key={p.url} className="group relative aspect-square overflow-hidden rounded-lg"><img src={p.url} alt="" className="h-full w-full object-cover"/><div className="absolute inset-x-1 bottom-1 flex justify-between gap-1"><button type="button" aria-label="Move photo earlier" disabled={i === 0} onClick={() => movePhoto(i, -1)} className="rounded-md bg-black/70 px-1.5 py-1 text-[10px] font-bold text-white disabled:opacity-30">←</button><span className="rounded-md bg-black/60 px-1.5 py-1 text-[10px] text-white">{i + 1}</span><button type="button" aria-label="Move photo later" disabled={i === photos.length - 1} onClick={() => movePhoto(i, 1)} className="rounded-md bg-black/70 px-1.5 py-1 text-[10px] font-bold text-white disabled:opacity-30">→</button></div><button aria-label="Remove photo" onClick={() => removePhoto(i)} className="absolute right-1 top-1 rounded-full bg-black/65 p-1 text-white"><Trash2 size={12}/></button></div>)}</div>}
         </section>
 
+        <section className="soft-card space-y-4 p-5">
+          <div><p className="eyebrow">Make it unique</p><h2 className="font-extrabold">Move things around</h2>
+            <p className="mt-1 text-xs leading-5 text-[#898493]">Choose an object or text, then adjust its position, size and angle. Changes appear in the live preview and are saved when you publish.</p></div>
+          <label className="block text-sm font-bold">What do you want to edit?
+            <select value={selectedElement} onChange={e => setSelectedElement(e.target.value)} className="mt-2 w-full rounded-xl border border-[#e9e5e9] bg-white px-3 py-3 font-normal">
+              {editableElements.filter(item => !item.id.startsWith("gallery-") || Number(item.id.split("-")[1]) <= Math.max(photos.length, 1)).map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+            </select>
+          </label>
+          <div className="space-y-4">
+            <label className="block text-xs font-bold text-[#625b69]">Horizontal position <span className="float-right tabular-nums">{selectedTransform.x}</span>
+              <input type="range" min="-35" max="35" value={selectedTransform.x} onChange={e => updateTransform("x", Number(e.target.value))} className="mt-2 w-full accent-[#e87989]"/>
+            </label>
+            <label className="block text-xs font-bold text-[#625b69]">Vertical position <span className="float-right tabular-nums">{selectedTransform.y}</span>
+              <input type="range" min="-35" max="35" value={selectedTransform.y} onChange={e => updateTransform("y", Number(e.target.value))} className="mt-2 w-full accent-[#e87989]"/>
+            </label>
+            <label className="block text-xs font-bold text-[#625b69]">Size <span className="float-right tabular-nums">{selectedTransform.scale.toFixed(2)}×</span>
+              <input type="range" min="0.5" max="1.8" step="0.05" value={selectedTransform.scale} onChange={e => updateTransform("scale", Number(e.target.value))} className="mt-2 w-full accent-[#e87989]"/>
+            </label>
+            <label className="block text-xs font-bold text-[#625b69]">Rotation <span className="float-right tabular-nums">{selectedTransform.rotate}°</span>
+              <input type="range" min="-30" max="30" value={selectedTransform.rotate} onChange={e => updateTransform("rotate", Number(e.target.value))} className="mt-2 w-full accent-[#e87989]"/>
+            </label>
+          </div>
+          <button type="button" onClick={resetElement} className="w-full rounded-xl border border-[#e9e5e9] bg-white px-3 py-2 text-xs font-bold text-[#766b78]">Reset selected element</button>
+        </section>
+
         <section className="soft-card p-5"><h2 className="font-extrabold">Choose a colour mood</h2><div className="mt-4 grid grid-cols-5 gap-2">{themes.map(t => <button key={t.name} onClick={() => setTheme(t)} title={t.name} className={`rounded-xl border-2 p-1 ${theme.name === t.name ? "border-[#ff7185]" : "border-transparent"}`}><span className="block h-9 rounded-lg" style={{ background: t.bg }}/><span className="mt-1 block text-[10px] font-bold">{t.name}</span></button>)}</div></section>
 
         <div className="space-y-3">
@@ -226,7 +271,7 @@ export default function CreatePage() {
         <div className="mb-4 flex items-center justify-between"><div><p className="eyebrow">Live preview</p><p className="mt-1 text-sm text-[#898493]">Scroll inside the preview to experience the design.</p></div><span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-[#817c8b]">Website preview</span></div>
         <div className="rounded-[28px] border border-[#eae5eb] bg-[#eae7ed] p-3 sm:p-5">
           <div ref={preview} className="mx-auto max-w-[760px] overflow-hidden rounded-[20px] shadow-soft">
-            <CelebrationExperience title={title} recipient={recipient} message={message} occasion={occasion} templateId={templateId} photos={photos.map(p => p.url)} themeBg={theme.bg} themeInk={theme.ink} themeAccent={theme.accent}/>
+            <CelebrationExperience title={title} recipient={recipient} message={message} occasion={occasion} templateId={templateId} photos={photos.map(p => p.url)} themeBg={theme.bg} themeInk={theme.ink} themeAccent={theme.accent} customization={customization}/>
           </div>
         </div>
         <div className="mt-4 flex items-center gap-2 text-xs leading-5 text-[#898493]"><Sparkles size={14}/> The published page uses the same responsive design on phones, tablets and computers.</div>

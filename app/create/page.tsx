@@ -8,6 +8,7 @@ import { ArrowLeft, Download, ImagePlus, Sparkles, Link2, Trash2, Check } from "
 type Photo = { url: string; file: File };
 type Theme = { name: string; bg: string; ink: string; accent: string };
 type ElementTransform = { x: number; y: number; scale: number; rotate: number; color?: string; fontSize?: number; fontFamily?: string; opacity?: number; shadow?: boolean };
+type MomentCustomization = { title: string; description: string; layout: "classic" | "polaroid" | "cinematic"; background: string; textColor: string };
 type Decoration = { id: string; symbol: string; color: string; size: number; x: number; y: number; rotate: number; opacity: number; motion: "float" | "spin" | "pulse" | "none" };
 type BackgroundCustomization = { mode: "solid" | "gradient" | "image"; color: string; from: string; to: string; angle: number; overlay: number; pattern: "none" | "dots" | "grid" | "glow" | "blobs" | "waves" | "rings" | "confetti" | "diagonal" | "arches"; imageUrl?: string };
 type MusicProvider = "jamendo" | "youtube";
@@ -132,6 +133,8 @@ export default function CreatePage() {
   const [musicLoading, setMusicLoading] = useState(false);
   const [musicError, setMusicError] = useState("");
 
+  const [momentCustomizations, setMomentCustomizations] = useState<Record<number, MomentCustomization>>({});
+  const [selectedMoment, setSelectedMoment] = useState(0);
   const [galleryLayout, setGalleryLayout] = useState<"editorial" | "masonry" | "polaroid" | "cinematic">("editorial");
   const [selectedDecoration, setSelectedDecoration] = useState(0);
   const decorationPresets = [{ symbol: "✦", label: "Sparkle", color: "#e6b84c" }, { symbol: "♡", label: "Heart", color: "#e87989" }, { symbol: "✿", label: "Flower", color: "#d58aa9" }, { symbol: "★", label: "Star", color: "#d5a23e" }, { symbol: "🦋", label: "Butterfly", color: "#8c79d6" }, { symbol: "🎈", label: "Balloon", color: "#e87989" }, { symbol: "☁", label: "Cloud", color: "#ffffff" }, { symbol: "❀", label: "Bloom", color: "#d58aa9" }, { symbol: "✧", label: "Twinkle", color: "#f0d58a" }, { symbol: "🎉", label: "Party", color: "#e87989" }];
@@ -316,7 +319,7 @@ export default function CreatePage() {
           savedBackground = { ...background, imageUrl: data.publicUrl };
         }
       }
-      const savedCustomization: Customization = { ...customization, _background: savedBackground, _privateBackgroundPath: privateBackgroundPath, _decorations: decorations, _galleryLayout: galleryLayout, _ambientEffect: ambientEffect, _effectIntensity: effectIntensity, _effectSpeed: effectSpeed, _relationship: relationship.trim(), _creatorName: creatorName.trim(), _music: musicTrack ? { id: musicTrack.id, provider: musicTrack.provider, name: musicTrack.name, artist: musicTrack.artist, albumImage: musicTrack.albumImage, duration: musicTrack.duration, videoId: musicTrack.videoId, audioUrl: musicTrack.audioUrl, watchUrl: musicTrack.watchUrl } : null };
+      const savedCustomization: Customization = { ...customization, _background: savedBackground, _privateBackgroundPath: privateBackgroundPath, _decorations: decorations, _galleryLayout: galleryLayout, _moments: momentCustomizations, _ambientEffect: ambientEffect, _effectIntensity: effectIntensity, _effectSpeed: effectSpeed, _relationship: relationship.trim(), _creatorName: creatorName.trim(), _music: musicTrack ? { id: musicTrack.id, provider: musicTrack.provider, name: musicTrack.name, artist: musicTrack.artist, albumImage: musicTrack.albumImage, duration: musicTrack.duration, videoId: musicTrack.videoId, audioUrl: musicTrack.audioUrl, watchUrl: musicTrack.watchUrl } : null };
       const slug = `${title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 35) || "celebration"}-${id.slice(0, 6)}`;
       const { error } = await supabase.from("celebrations").insert({
         id, user_id: user.id, slug, title, recipient, message, occasion, template_id: templateId,
@@ -351,7 +354,7 @@ export default function CreatePage() {
         <nav aria-label="Creation steps" className="create-step-nav">
           <p className="mb-2 text-[10px] font-extrabold uppercase tracking-[.16em] text-[#898493]">Your simple creation steps</p>
           <div className="grid grid-cols-4 gap-1.5">
-            {[["01","Your story","section-story"],["02","Design","section-experience"],["03","Add photos","section-photos"],["04","Photo layout","section-layout"],["05","Background","section-background"],["06","Effects","section-decorations"],["07","Music","section-music"],["08","Arrange","section-position"],["09","Share","section-publish"]].map(([number,label,target]) => <a key={target} href={`#${target}`} className="create-step-link"><span>{number}</span>{label}</a>)}
+            {[["01","Your story","section-story"],["02","Design","section-experience"],["03","Add photos","section-photos"],["04","Moments","section-moments"],["05","Photo layout","section-layout"],["06","Background","section-background"],["07","Effects","section-decorations"],["08","Music","section-music"],["09","Arrange","section-position"],["10","Share","section-publish"]].map(([number,label,target]) => <a key={target} href={`#${target}`} className="create-step-link"><span>{number}</span>{label}</a>)}
           </div>
         </nav>
 <section id="section-story" className="soft-card space-y-4 p-5">
@@ -387,6 +390,34 @@ export default function CreatePage() {
           <input ref={fileInput} type="file" accept="image/*" multiple className="hidden" onChange={e => addFiles(e.target.files)}/>
           <button onClick={() => fileInput.current?.click()} className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-[#d9d1dd] bg-[#fcfaff] p-5 text-sm font-bold text-[#7665bd]"><ImagePlus size={19}/> Upload photos</button>
           {photos.length > 0 && <div className="mt-4 grid grid-cols-4 gap-2">{photos.map((p, i) => <div key={p.url} className="group relative aspect-square overflow-hidden rounded-lg"><img src={p.url} alt="" className="h-full w-full object-cover"/><div className="absolute inset-x-1 bottom-1 flex justify-between gap-1"><button type="button" aria-label="Move photo earlier" disabled={i === 0} onClick={() => movePhoto(i, -1)} className="rounded-md bg-black/70 px-1.5 py-1 text-[10px] font-bold text-white disabled:opacity-30">←</button><span className="rounded-md bg-black/60 px-1.5 py-1 text-[10px] text-white">{i + 1}</span><button type="button" aria-label="Move photo later" disabled={i === photos.length - 1} onClick={() => movePhoto(i, 1)} className="rounded-md bg-black/70 px-1.5 py-1 text-[10px] font-bold text-white disabled:opacity-30">→</button></div><button aria-label="Remove photo" onClick={() => removePhoto(i)} className="absolute right-1 top-1 rounded-full bg-black/65 p-1 text-white"><Trash2 size={12}/></button></div>)}</div>}
+        </section>
+
+        <section id="section-moments" className="soft-card space-y-4 p-5">
+          <div><p className="eyebrow">04 · Moment Studio</p><h2 className="font-extrabold">Customize every moment</h2><p className="mt-1 text-xs leading-5 text-[#898493]">Give each photo its own title, note, card style and colours. Changes apply only to the selected moment.</p></div>
+          {photos.length === 0 ? <p className="rounded-xl bg-[#faf8fa] p-3 text-xs text-[#898493]">Upload photos first. Each photo becomes a moment you can customize here.</p> : <>
+            <label className="block text-xs font-bold">Choose a moment
+              <select value={Math.min(selectedMoment, photos.length - 1)} onChange={e => setSelectedMoment(Number(e.target.value))} className="mt-2 w-full rounded-xl border border-[#e9e5e9] bg-white px-3 py-3 font-normal">
+                {photos.map((photo, index) => <option key={photo.url} value={index}>Moment {index + 1}</option>)}
+              </select>
+            </label>
+            {(() => {
+              const current = momentCustomizations[selectedMoment] || { title: "", description: "", layout: "classic" as const, background: "#fffaf7", textColor: "#49333b" };
+              const updateMoment = (patch: Partial<MomentCustomization>) => setMomentCustomizations(items => ({ ...items, [selectedMoment]: { ...(items[selectedMoment] || current), ...patch } }));
+              return <div className="space-y-3 rounded-xl border border-[#eee8ed] bg-[#fcfafb] p-3">
+                <img src={photos[selectedMoment]?.url} alt={`Selected moment ${selectedMoment + 1}`} className="h-36 w-full rounded-lg object-cover"/>
+                <label className="block text-xs font-bold">Moment title<input value={current.title} onChange={e => updateMoment({ title: e.target.value })} maxLength={80} placeholder={`A memory to keep · Moment ${selectedMoment + 1}`} className="mt-2 w-full rounded-xl border border-[#e9e5e9] bg-white px-3 py-2.5 font-normal"/></label>
+                <label className="block text-xs font-bold">Personal note<textarea value={current.description} onChange={e => updateMoment({ description: e.target.value })} rows={3} maxLength={240} placeholder="What makes this moment special?" className="mt-2 w-full resize-y rounded-xl border border-[#e9e5e9] bg-white px-3 py-2.5 font-normal leading-5"/></label>
+                <div><p className="mb-2 text-xs font-bold">Photo presentation</p><div className="grid grid-cols-3 gap-2">
+                  {([{id:"classic",label:"Classic"},{id:"polaroid",label:"Polaroid"},{id:"cinematic",label:"Cinematic"}] as const).map(option => <button key={option.id} type="button" onClick={() => updateMoment({ layout: option.id })} className={`rounded-lg border px-2 py-2 text-xs font-bold ${current.layout === option.id ? "border-[#315d45] bg-[#f0f7f1] text-[#315d45]" : "border-[#e9e5e9] bg-white"}`}>{option.label}</button>)}
+                </div></div>
+                <div className="grid grid-cols-2 gap-3">
+                  <label className="text-xs font-bold">Card background<input type="color" value={current.background} onChange={e => updateMoment({ background: e.target.value })} className="mt-2 h-9 w-full cursor-pointer rounded-lg border-0 bg-transparent"/></label>
+                  <label className="text-xs font-bold">Text colour<input type="color" value={current.textColor} onChange={e => updateMoment({ textColor: e.target.value })} className="mt-2 h-9 w-full cursor-pointer rounded-lg border-0 bg-transparent"/></label>
+                </div>
+                <button type="button" onClick={() => setMomentCustomizations(items => { const next = { ...items }; delete next[selectedMoment]; return next; })} className="w-full rounded-lg border border-[#e9e5e9] bg-white px-3 py-2 text-xs font-bold">Reset this moment</button>
+              </div>;
+            })()}
+          </>}
         </section>
 
         <section id="section-layout" className="soft-card space-y-4 p-5">

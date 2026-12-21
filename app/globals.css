@@ -236,3 +236,56 @@
 @media(prefers-reduced-motion:reduce){.gift-box,.gift-spark,.gift-photo-burst img{animation:none!important}.gift-photo-burst img{opacity:1;transform:translate(var(--burst-x),var(--burst-y)) scale(.85)}}
 
 .template-gift-explosion .cover-photo-fragment{display:none}
+
+
+/* Richer, more immersive story pacing and motion */
+.celebration-experience{isolation:isolate}
+.celebrate-atmosphere{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.celebrate-atmosphere i{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--celebrate-accent);opacity:.16;filter:blur(.5px);animation:ambientDrift ease-in-out infinite}
+.celebrate-cover,.celebrate-letter,.experience-memory-section,.story-chapters,.memory-capsule,.surprise-section,.celebrate-ending{position:relative;z-index:1}
+.cover-kicker{animation:softFadeUp .9s .1s both}
+.cover-overline{animation:softFadeUp .9s .2s both}
+.celebrate-cover h1{animation:heroTitleIn 1.15s cubic-bezier(.16,1,.3,1) .12s both}
+.cover-recipient{animation:softFadeUp .9s .45s both}
+.cover-rule{animation:softFadeUp .9s .6s both}
+.cover-action{animation:softFadeUp .9s .75s both}
+.cover-photo-fragment{animation:photoFloat 7s ease-in-out infinite}
+.cover-photo-fragment-two{animation-delay:-3s}
+.scattered-photo{animation:photoEntrance .85s cubic-bezier(.2,.7,.2,1) both;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.scattered-photo:nth-child(2n){animation-delay:.12s}
+.scattered-photo:nth-child(3n){animation-delay:.22s}
+.scattered-photo:hover{z-index:5;transform:translateY(-12px) rotate(0deg) scale(1.045)!important;box-shadow:0 28px 65px #0003}
+.tree-gallery-heading h2,.story-chapters-heading h2,.memory-capsule h2{animation:softFadeUp .9s both}
+.story-chapters{padding:115px 24px 125px;background:color-mix(in srgb,var(--celebrate-accent) 8%,var(--celebrate-bg))}
+.story-chapters-heading{text-align:center;max-width:760px;margin:0 auto 45px}
+.story-chapters-heading h2,.memory-capsule h2{font-size:clamp(34px,5vw,62px);line-height:1.04;letter-spacing:-.045em;font-weight:500;margin:0 auto 16px}
+.story-chapters-heading>p:last-child,.capsule-intro{font:14px/1.8 Arial,sans-serif;opacity:.65}
+.chapter-grid{width:min(100%,1050px);margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+.chapter-card{display:flex;flex-direction:column;position:relative;text-align:left;padding:12px;border:1px solid color-mix(in srgb,var(--celebrate-ink) 12%,transparent);border-radius:20px;background:color-mix(in srgb,var(--celebrate-bg) 82%,white);color:var(--celebrate-ink);box-shadow:0 18px 45px #20182b10;cursor:pointer;transition:transform .45s,box-shadow .45s}
+.chapter-card:nth-child(2){margin-top:42px}
+.chapter-card:nth-child(3){margin-top:84px}
+.chapter-card:hover{transform:translateY(-12px) rotate(-1deg);box-shadow:0 30px 65px #20182b20}
+.chapter-number{font:800 9px Arial,sans-serif;letter-spacing:.17em;padding:12px 8px;color:var(--celebrate-accent)}
+.chapter-card img,.chapter-placeholder{width:100%;height:260px;object-fit:cover;border-radius:12px}
+.chapter-placeholder{display:grid;place-items:center;background:color-mix(in srgb,var(--celebrate-accent) 16%,var(--celebrate-bg));font-size:58px;color:var(--celebrate-accent)}
+.chapter-copy{display:flex;flex-direction:column;gap:8px;padding:18px 10px 14px}
+.chapter-copy strong{font:500 27px Georgia,serif}
+.chapter-copy small{font:12px/1.6 Arial,sans-serif;opacity:.65}
+.chapter-copy em{margin-top:8px;font:800 9px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--celebrate-accent);font-style:normal}
+.memory-capsule{padding:125px 24px 135px;text-align:center;overflow:hidden;background:color-mix(in srgb,var(--celebrate-bg) 85%,var(--celebrate-accent))}
+.memory-capsule h2{max-width:700px;margin-bottom:18px}
+.capsule-intro{max-width:470px;margin:0 auto 26px}
+.capsule-orbit{position:absolute;inset:20px;pointer-events:none;opacity:.32}
+.capsule-orbit span{position:absolute;font-size:25px;color:var(--celebrate-accent);animation:emblemFloat 4s ease-in-out infinite}
+.capsule-orbit span:nth-child(1){top:16%;left:15%}.capsule-orbit span:nth-child(2){top:26%;right:17%;animation-delay:-1.4s}.capsule-orbit span:nth-child(3){bottom:16%;left:22%;animation-delay:-2.2s}
+.capsule-button{background:var(--celebrate-ink);color:var(--celebrate-bg)}
+.capsule-message{width:min(100%,650px);margin:34px auto 0;padding:38px 34px;border:1px solid color-mix(in srgb,var(--celebrate-accent) 40%,transparent);border-radius:24px;background:color-mix(in srgb,var(--celebrate-bg) 88%,white);box-shadow:0 25px 65px #21162716;animation:surpriseIn .7s cubic-bezier(.16,1,.3,1) both}
+.capsule-message>span,.capsule-message>small{font:800 9px Arial,sans-serif;letter-spacing:.2em;color:var(--celebrate-accent)}
+.capsule-message p{font-size:clamp(21px,3vw,32px);line-height:1.55;margin:24px 0;font-style:italic}
+@keyframes ambientDrift{0%,100%{transform:translate3d(0,0,0) scale(.75);opacity:.08}50%{transform:translate3d(18px,-28px,0) scale(1.5);opacity:.3}}
+@keyframes softFadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heroTitleIn{0%{opacity:0;transform:translateY(45px) scale(.94);filter:blur(10px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes photoFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-18px) rotate(2deg)}}
+@keyframes photoEntrance{from{opacity:0;transform:translateY(55px) scale(.88) rotate(-5deg)}to{opacity:1}}
+@media(max-width:700px){.story-chapters{padding:78px 17px 85px}.chapter-grid{grid-template-columns:1fr;max-width:440px;gap:18px}.chapter-card:nth-child(2),.chapter-card:nth-child(3){margin-top:0}.chapter-card img,.chapter-placeholder{height:230px}.memory-capsule{padding:85px 18px 95px}.capsule-message{padding:28px 20px}}
+@media(prefers-reduced-motion:reduce){.celebrate-atmosphere i,.cover-kicker,.cover-overline,.celebrate-cover h1,.cover-recipient,.cover-rule,.cover-action,.cover-photo-fragment,.scattered-photo,.chapter-card,.capsule-orbit span{animation:none!important;transition:none!important}.scattered-photo{opacity:1}}

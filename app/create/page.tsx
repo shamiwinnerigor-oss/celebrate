@@ -154,6 +154,7 @@ export default function CreatePage() {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [published, setPublished] = useState("");
+  const [shareNotice, setShareNotice] = useState("");
   const preview = useRef<HTMLDivElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const templates = templateOptions(occasion);
@@ -230,6 +231,48 @@ export default function CreatePage() {
     } catch {
       setNotice("We couldn't download this preview. You can still share your celebration online.");
     } finally { setBusy(false); }
+  }
+
+  async function copyShareLink() {
+    if (!published) return;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(published);
+      } else {
+        const field = document.createElement("textarea");
+        field.value = published;
+        field.setAttribute("readonly", "");
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
+        const copied = document.execCommand("copy");
+        field.remove();
+        if (!copied) throw new Error("Copy was not available");
+      }
+      setShareNotice("Link copied. You can paste it into a message.");
+    } catch {
+      setShareNotice("Copy is unavailable here. Select the link above and copy it manually.");
+    }
+  }
+
+  async function shareNative() {
+    if (!published) return;
+    if (!navigator.share) {
+      setShareNotice("Your browser does not support the share menu. Use one of the sharing links below.");
+      return;
+    }
+    try {
+      await navigator.share({
+        title,
+        text: `${title} — a celebration made for ${recipient}.`,
+        url: published,
+      });
+      setShareNotice("Share menu opened.");
+    } catch (error) {
+      if (error instanceof Error && error.name === "AbortError") return;
+      setShareNotice("The share menu could not be opened. Try another sharing option.");
+    }
   }
 
   async function publish() {
@@ -438,7 +481,7 @@ export default function CreatePage() {
           <button onClick={download} disabled={busy} className="btn-light w-full"><Download size={17}/> Download preview as PNG</button>
           <button onClick={publish} disabled={busy} className="btn-primary w-full"><Sparkles size={17}/>{busy ? "Creating your link…" : "Share celebration"}</button>
           {notice && <p className="rounded-xl bg-white p-3 text-sm leading-6 text-[#6d6575]">{notice}</p>}
-          {published && <div className="break-all rounded-xl border border-[#cce8d5] bg-[#effaf2] p-4 text-sm"><p className="font-bold text-[#286344]">Your celebration is ready!</p><p className="mt-1 text-xs leading-5 text-[#527260]">Send this link to the person you made it for, or share it with friends.</p><a className="mt-2 block underline" href={published} target="_blank" rel="noreferrer">{published}</a><div className="mt-3 flex flex-wrap gap-3"><button onClick={() => navigator.clipboard.writeText(published)} className="inline-flex items-center gap-2 font-bold text-[#286344]"><Link2 size={15}/> Copy share link</button><a href={published} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 font-bold text-[#286344]"><Link2 size={15}/> Open celebration</a></div></div>}
+          {published && <div className="space-y-3 rounded-xl border border-[#cce8d5] bg-[#effaf2] p-4 text-sm"><div><p className="font-bold text-[#286344]">Your celebration is ready!</p><p className="mt-1 text-xs leading-5 text-[#527260]">Your website has been published. Anyone with this link can open it.</p><a className="mt-2 block break-all underline" href={published} target="_blank" rel="noreferrer">{published}</a></div><div className="grid grid-cols-2 gap-2"><button type="button" onClick={copyShareLink} className="rounded-xl bg-white px-3 py-2.5 text-xs font-bold text-[#286344] shadow-sm"><Link2 size={14} className="mr-1 inline"/> Copy link</button><a href={published} target="_blank" rel="noreferrer" className="rounded-xl bg-white px-3 py-2.5 text-center text-xs font-bold text-[#286344] shadow-sm">Open website ↗</a></div><button type="button" onClick={shareNative} className="w-full rounded-xl bg-[#286344] px-3 py-3 text-xs font-bold text-white">Share using your device</button><div className="grid grid-cols-2 gap-2"><a href={`https://wa.me/?text=${encodeURIComponent(title + " — " + published)}`} target="_blank" rel="noreferrer" className="rounded-lg border border-[#cce8d5] bg-white px-3 py-2 text-center text-xs font-bold text-[#286344]">WhatsApp</a><a href={`https://t.me/share/url?url=${encodeURIComponent(published)}&text=${encodeURIComponent(title)}`} target="_blank" rel="noreferrer" className="rounded-lg border border-[#cce8d5] bg-white px-3 py-2 text-center text-xs font-bold text-[#286344]">Telegram</a><a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(published)}`} target="_blank" rel="noreferrer" className="rounded-lg border border-[#cce8d5] bg-white px-3 py-2 text-center text-xs font-bold text-[#286344]">Facebook</a><a href={`mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent("I made this celebration for you: " + published)}`} className="rounded-lg border border-[#cce8d5] bg-white px-3 py-2 text-center text-xs font-bold text-[#286344]">Email</a></div>{shareNotice && <p role="status" className="text-xs leading-5 text-[#527260]">{shareNotice}</p>}</div>}
         </div>
       </aside>
 

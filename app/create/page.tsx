@@ -9,7 +9,7 @@ import { ArrowLeft, Download, ImagePlus, Sparkles, Link2, Trash2, Check } from "
 type Photo = { url: string; file: File };
 type Theme = { name: string; bg: string; ink: string; accent: string };
 type ElementTransform = { x: number; y: number; scale: number; rotate: number };
-type BackgroundCustomization = { mode: "solid" | "gradient" | "image"; color: string; from: string; to: string; angle: number; overlay: number; pattern: "none" | "dots" | "grid" | "glow"; imageUrl?: string };
+type BackgroundCustomization = { mode: "solid" | "gradient" | "image"; color: string; from: string; to: string; angle: number; overlay: number; pattern: "none" | "dots" | "grid" | "glow" | "waves" | "rings" | "confetti" | "diagonal" | "arches"; imageUrl?: string };
 type Customization = { [key: string]: ElementTransform | BackgroundCustomization | string | undefined; _background?: BackgroundCustomization; _relationship?: string; _creatorName?: string };
 const editableElements = [
   { id: "title", label: "Main title" }, { id: "recipient", label: "Recipient name" },
@@ -292,7 +292,18 @@ export default function CreatePage() {
             {background.imageUrl && <div className="relative h-28 overflow-hidden rounded-xl"><img src={background.imageUrl} alt="Background preview" className="h-full w-full object-cover"/><button type="button" onClick={() => { setBackgroundFile(null); setBackground(v => ({ ...v, imageUrl: undefined })); setBackgroundInputKey(v => v + 1); }} className="absolute right-2 top-2 rounded-lg bg-black/70 px-2 py-1 text-xs font-bold text-white">Remove image</button></div>}
           </div>}
           {background.mode === "image" && <label className="block text-xs font-bold">Dark overlay <span className="float-right">{background.overlay}%</span><input type="range" min="0" max="80" value={background.overlay} onChange={e => setBackground(v => ({ ...v, overlay: Number(e.target.value) }))} className="mt-2 w-full accent-[#e87989]"/></label>}
-          <div><p className="mb-2 text-xs font-bold">Atmosphere texture</p><div className="grid grid-cols-4 gap-2">{(["none","dots","grid","glow"] as const).map(pattern => <button key={pattern} type="button" onClick={() => setBackground(v => ({ ...v, pattern }))} className={`rounded-lg border px-2 py-2 text-[11px] font-bold capitalize ${background.pattern === pattern ? "border-[#315d45] bg-[#f0f7f1]" : "border-[#e9e5e9]"}`}>{pattern}</button>)}</div></div>
+          <div>
+            <div className="mb-2 flex items-center justify-between"><p className="text-xs font-bold">Background shapes & patterns</p><span className="text-[10px] text-[#96909e]">Choose a style</span></div>
+            <div className="grid grid-cols-3 gap-2">
+              {([
+                ["none","Clean"],["glow","Soft circles"],["blobs","Organic blobs"],["waves","Waves"],["rings","Orbit rings"],["confetti","Confetti"],["diagonal","Diagonal lines"],["arches","Arches"],["dots","Tiny dots"],["grid","Grid"]
+              ] as const).map(([pattern,label]) => <button key={pattern} type="button" onClick={() => setBackground(v => ({ ...v, pattern }))} className={`overflow-hidden rounded-xl border text-left transition ${background.pattern === pattern ? "border-[#315d45] bg-[#f0f7f1] ring-1 ring-[#315d45]" : "border-[#e9e5e9] bg-white hover:border-[#cfc5ce]"}`}>
+                <span className={`pattern-swatch pattern-swatch-${pattern}`} />
+                <span className="block px-2 py-2 text-[10px] font-bold">{label}</span>
+              </button>)}
+            </div>
+            <p className="mt-2 text-[11px] leading-5 text-[#898493]">These patterns sit behind the photos and text. You can combine them with any colour, gradient or uploaded background.</p>
+          </div>
           <div className="h-12 rounded-xl border border-black/5" style={{ background: background.mode === "solid" ? background.color : background.mode === "gradient" ? `linear-gradient(${background.angle}deg, ${background.from}, ${background.to})` : background.imageUrl ? `linear-gradient(rgba(0,0,0,${background.overlay / 100}),rgba(0,0,0,${background.overlay / 100})),url(${background.imageUrl}) center/cover` : "#ddd" }}/>
           <button type="button" onClick={() => { setBackground({ mode: "gradient", color: "#fff0ed", from: "#fff0ed", to: "#f0edff", angle: 135, overlay: 12, pattern: "glow" }); setBackgroundFile(null); setBackgroundInputKey(v => v + 1); }} className="w-full rounded-xl border border-[#e9e5e9] px-3 py-2 text-xs font-bold">Reset background</button>
         </section>

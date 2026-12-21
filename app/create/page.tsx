@@ -286,7 +286,7 @@ export default function CreatePage() {
     try {
       const supabase = createClient();
       const { data: { user }, error: authError } = await supabase.auth.getUser();
-      if (authError || !user) { window.location.href = "/sign-in"; return; }
+      if (authError || !user) { const next = window.location.pathname + window.location.search; window.location.href = `/sign-in?next=${encodeURIComponent(next)}`; return; }
       const id = crypto.randomUUID();
       const isPrivate = visibility === "private";
       const photoBucket = isPrivate ? "private-celebration-photos" : "celebration-photos";

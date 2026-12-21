@@ -22,6 +22,7 @@ export default function CelebrationExperience({ title, recipient, message, occas
   const [letterOpen, setLetterOpen] = useState(false);
   const [activePhoto, setActivePhoto] = useState(0);
   const [surpriseOpen, setSurpriseOpen] = useState(false);
+  const [giftOpened, setGiftOpened] = useState(false);
   const safePhotos = photos.slice(0, 12);
   const isChristmas = occasion === "christmas" || templateId.startsWith("christmas-");
   const isOrbit = templateId === "christmas-tree-orbit";
@@ -30,6 +31,7 @@ export default function CelebrationExperience({ title, recipient, message, occas
   const isFriendship = occasion === "friendship";
   const isGraduation = occasion === "graduation";
   const isNewYear = occasion === "new-year";
+  const isGiftExplosion = templateId === "gift-explosion";
   const label = occasion.replaceAll("-", " ");
   const activeImage = safePhotos.length ? safePhotos[activePhoto % safePhotos.length] : "";
   const orderedPhotos = useMemo(() => safePhotos.map((photo, i) => ({ photo, i })).sort((a, b) => ((a.i * 7) % 11) - ((b.i * 7) % 11)), [safePhotos]);
@@ -51,11 +53,23 @@ export default function CelebrationExperience({ title, recipient, message, occas
       <div className="cover-glow" />
       {safePhotos[0] && <div className="cover-photo-fragment"><img src={safePhotos[0]} alt="" /></div>}
       {safePhotos[1] && <div className="cover-photo-fragment cover-photo-fragment-two"><img src={safePhotos[1]} alt="" /></div>}
-      <span className="cover-kicker">{coverKicker}</span><div className="cover-emblem">{isChristmas ? "✧" : isBirthday ? "✺" : isGraduation ? "✦" : isNewYear ? "✷" : "♡"}</div>
-      <p className="cover-overline">MADE ESPECIALLY FOR</p><h1>{title}</h1><p className="cover-recipient">{recipient}</p>
-      <div className="cover-rule"><span />{isChristmas ? "MERRY CHRISTMAS" : isBirthday ? "HAPPY BIRTHDAY" : isGraduation ? "THE NEXT CHAPTER" : isNewYear ? "HAPPY NEW YEAR" : label.toUpperCase()}<span /></div>
-      <button className="experience-button cover-action" onClick={goToMemories}>Explore your surprise <span>↓</span></button>
-      <div className="cover-scroll"><span className="scroll-line" />SCROLL TO EXPLORE</div>
+      {isGiftExplosion && !giftOpened ? <div className="gift-opening">
+        <span className="cover-kicker">A surprise is waiting for you</span>
+        <p className="cover-overline">MADE ESPECIALLY FOR</p><h1>{recipient}</h1>
+        <p className="gift-instruction">Something special is waiting inside.</p>
+        <button className="gift-box-button" onClick={() => setGiftOpened(true)} aria-label="Open your surprise gift">
+          <span className="gift-spark gift-spark-one">✦</span><span className="gift-spark gift-spark-two">✧</span><span className="gift-spark gift-spark-three">✺</span>
+          <span className="gift-box"><i className="gift-lid" /><i className="gift-box-body" /><i className="gift-ribbon-vertical" /><i className="gift-ribbon-horizontal" /><i className="gift-bow" /></span>
+        </button>
+        <p className="gift-hint">TAP THE GIFT TO OPEN</p>
+      </div> : <>
+        {isGiftExplosion && <div className="gift-photo-burst" aria-hidden="true">{safePhotos.map((photo, i) => <img key={photo + i} src={photo} alt="" style={{ "--burst-index": i, "--burst-total": safePhotos.length } as React.CSSProperties} />)}</div>}
+        <span className="cover-kicker">{isGiftExplosion ? "Your surprise is here" : coverKicker}</span><div className="cover-emblem">{isGiftExplosion ? "✦" : isChristmas ? "✧" : isBirthday ? "✺" : isGraduation ? "✦" : isNewYear ? "✷" : "♡"}</div>
+        <p className="cover-overline">MADE ESPECIALLY FOR</p><h1>{title}</h1><p className="cover-recipient">{recipient}</p>
+        <div className="cover-rule"><span />{isChristmas ? "MERRY CHRISTMAS" : isBirthday ? "HAPPY BIRTHDAY" : isGraduation ? "THE NEXT CHAPTER" : isNewYear ? "HAPPY NEW YEAR" : label.toUpperCase()}<span /></div>
+        <button className="experience-button cover-action" onClick={goToMemories}>Explore your surprise <span>↓</span></button>
+        <div className="cover-scroll"><span className="scroll-line" />SCROLL TO EXPLORE</div>
+      </>}
     </section>
 
     <section className="celebrate-letter celebrate-reveal" id="celebrate-note">

@@ -314,7 +314,7 @@ export default function CreatePage() {
           savedBackground = { ...background, imageUrl: data.publicUrl };
         }
       }
-      const savedCustomization: Customization = { ...customization, _background: savedBackground, _privateBackgroundPath: privateBackgroundPath, _decorations: decorations, _galleryLayout: galleryLayout, _ambientEffect: ambientEffect, _effectIntensity: effectIntensity, _effectSpeed: effectSpeed, _relationship: relationship.trim(), _creatorName: creatorName.trim(), _music: musicTrack ? { id: musicTrack.id, name: musicTrack.name, artist: musicTrack.artist, audio: musicTrack.audio, licenseUrl: musicTrack.licenseUrl, shareUrl: musicTrack.shareUrl } : null };
+      const savedCustomization: Customization = { ...customization, _background: savedBackground, _privateBackgroundPath: privateBackgroundPath, _decorations: decorations, _galleryLayout: galleryLayout, _ambientEffect: ambientEffect, _effectIntensity: effectIntensity, _effectSpeed: effectSpeed, _relationship: relationship.trim(), _creatorName: creatorName.trim(), _music: musicTrack ? { id: musicTrack.id, name: musicTrack.name, artist: musicTrack.artist, videoId: musicTrack.videoId, watchUrl: musicTrack.watchUrl } : null };
       const slug = `${title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 35) || "celebration"}-${id.slice(0, 6)}`;
       const { error } = await supabase.from("celebrations").insert({
         id, user_id: user.id, slug, title, recipient, message, occasion, template_id: templateId,

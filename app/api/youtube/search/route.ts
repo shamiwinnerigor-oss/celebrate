@@ -44,6 +44,7 @@ export async function GET(request: NextRequest) {
     }
     const tracks = (payload.items || []).filter((item: any) => item?.id?.videoId && item?.snippet).map((item: any) => ({
       id: String(item.id.videoId),
+      provider: "youtube",
       videoId: String(item.id.videoId),
       name: String(item.snippet.title || "YouTube video"),
       artist: String(item.snippet.channelTitle || "YouTube creator"),

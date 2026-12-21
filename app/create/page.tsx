@@ -10,7 +10,7 @@ type Theme = { name: string; bg: string; ink: string; accent: string };
 type ElementTransform = { x: number; y: number; scale: number; rotate: number };
 type Decoration = { id: string; symbol: string; color: string; size: number; x: number; y: number; rotate: number; opacity: number; motion: "float" | "spin" | "pulse" | "none" };
 type BackgroundCustomization = { mode: "solid" | "gradient" | "image"; color: string; from: string; to: string; angle: number; overlay: number; pattern: "none" | "dots" | "grid" | "glow" | "blobs" | "waves" | "rings" | "confetti" | "diagonal" | "arches"; imageUrl?: string };
-type MusicTrack = { id: string; name: string; artist: string; albumImage: string; audio: string; licenseUrl: string; shareUrl: string; duration: number };
+type MusicTrack = { id: string; videoId: string; name: string; artist: string; albumImage: string; watchUrl: string; duration: number };
 type Customization = { [key: string]: ElementTransform | BackgroundCustomization | Decoration[] | MusicTrack | { id: string; name: string; artist: string; audio: string; licenseUrl: string } | string | number | null | undefined; _background?: BackgroundCustomization; _decorations?: Decoration[]; _relationship?: string; _creatorName?: string; _ambientEffect?: string; _effectIntensity?: number; _effectSpeed?: number };
 const editableElements = [
   { id: "title", label: "Main title" }, { id: "recipient", label: "Recipient name" },
@@ -207,7 +207,7 @@ export default function CreatePage() {
     try {
       const params = new URLSearchParams({ mood: musicMood });
       if (musicQuery.trim()) params.set("q", musicQuery.trim());
-      const response = await fetch(`/api/music/search?${params.toString()}`);
+      const response = await fetch(`/api/youtube/search?${params.toString()}`);
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Music search is unavailable right now.");
       setMusicResults(data.tracks || []);
@@ -441,7 +441,7 @@ export default function CreatePage() {
   </div>}
 </section>
 <section id="section-music" className="soft-card space-y-4 p-5">
-  <div><p className="eyebrow">07 · Soundtrack</p><h2 className="font-extrabold">Add background music</h2><p className="mt-1 text-xs leading-5 text-[#898493]">Choose an instrumental track to accompany your celebration. Visitors must press Play before music starts.</p></div>
+  <div><p className="eyebrow">07 · Soundtrack</p><h2 className="font-extrabold">Add background music</h2><p className="mt-1 text-xs leading-5 text-[#898493]">Find Rwandan songs and other music on YouTube. Visitors press Play in the embedded player; Celebrate never downloads the music.</p></div>
   <div className="grid grid-cols-2 gap-2">
     <label className="text-xs font-bold">Mood
       <select value={musicMood} onChange={e => setMusicMood(e.target.value)} className="mt-1 w-full rounded-xl border border-[#e9e5e9] bg-white px-3 py-2 font-normal">
@@ -449,15 +449,15 @@ export default function CreatePage() {
       </select>
     </label>
     <label className="text-xs font-bold">Search (optional)
-      <input value={musicQuery} onChange={e => setMusicQuery(e.target.value)} placeholder="Track or artist" className="mt-1 w-full rounded-xl border border-[#e9e5e9] bg-white px-3 py-2 font-normal"/>
+      <input value={musicQuery} onChange={e => setMusicQuery(e.target.value)} placeholder="Rwandan song, artist or title" className="mt-1 w-full rounded-xl border border-[#e9e5e9] bg-white px-3 py-2 font-normal"/>
     </label>
   </div>
   <button type="button" onClick={searchMusic} disabled={musicLoading} className="btn-light w-full">{musicLoading ? "Searching music…" : "Find music"}</button>
   {musicError && <p className="text-xs text-[#a34b5c]">{musicError}</p>}
   {musicTrack && <div className="rounded-xl border border-[#cce8d5] bg-[#f0f8f2] p-3">
     <div className="flex items-start justify-between gap-2"><div><p className="text-xs font-bold text-[#286344]">Selected soundtrack</p><p className="mt-1 text-sm font-bold">{musicTrack.name}</p><p className="text-xs text-[#6d6575]">{musicTrack.artist}</p></div><button type="button" onClick={() => setMusicTrack(null)} className="text-xs font-bold text-[#8a5660]">Remove</button></div>
-    <audio className="mt-3 w-full" controls preload="none" src={musicTrack.audio}/>
-    <a className="mt-2 inline-block text-[11px] underline text-[#527260]" href={musicTrack.licenseUrl} target="_blank" rel="noreferrer">View track licence</a>
+    <div className="mt-3 aspect-video overflow-hidden rounded-lg bg-black"><iframe className="h-full w-full" src={`https://www.youtube-nocookie.com/embed/${musicTrack.videoId}`} title={`Play ${musicTrack.name}`} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /></div>
+    <a className="mt-2 inline-block text-[11px] underline text-[#527260]" href={musicTrack.watchUrl} target="_blank" rel="noreferrer">Open on YouTube</a>
   </div>}
   {musicResults.length > 0 && <div className="max-h-72 space-y-2 overflow-y-auto">
     {musicResults.map(track => <div key={track.id} className="flex items-center gap-3 rounded-xl border border-[#eee9ed] bg-white p-2">
@@ -466,7 +466,7 @@ export default function CreatePage() {
       <button type="button" onClick={() => setMusicTrack(track)} className="rounded-lg bg-[#f8eef0] px-3 py-2 text-xs font-bold text-[#9d5967]">Choose</button>
     </div>)}
   </div>}
-  <p className="text-[10px] leading-4 text-[#898493]">Jamendo catalogue access is currently for non-commercial use. Track licences vary; check each licence before sharing or using a track. No music is downloaded or copied into Celebrate.</p>
+  <p className="text-[10px] leading-4 text-[#898493]">Music is streamed through YouTube’s official embedded player. Availability and playback depend on the video owner, region and YouTube settings. Celebrate does not download, extract or store music.</p>
 </section>
 <section id="section-position" className="soft-card space-y-4 p-5">
           <div><p className="eyebrow">08 · Arrange</p><h2 className="font-extrabold">Move things around</h2>

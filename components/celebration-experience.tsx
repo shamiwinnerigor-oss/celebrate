@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 type Props = {
   title: string; recipient: string; message: string; occasion: string;
   photos: string[]; templateId: string; themeBg?: string; themeInk?: string; themeAccent?: string;
+  customization?: Record<string, { x: number; y: number; scale: number; rotate: number }>;
 };
 
 const captions = ["The day we laughed", "One for the memory book", "A moment worth keeping", "The good old days", "Little things, big memories", "A story worth telling"];
@@ -19,7 +20,12 @@ function Tree() {
   </div>;
 }
 
-export default function CelebrationExperience({ title, recipient, message, occasion, photos, templateId, themeBg = "#fff0ed", themeInk = "#49333b", themeAccent = "#e87989" }: Props) {
+export default function CelebrationExperience({ title, recipient, message, occasion, photos, templateId, themeBg = "#fff0ed", themeInk = "#49333b", themeAccent = "#e87989", customization = {} }: Props) {
+  const elementStyle = (key: string): React.CSSProperties => {
+    const item = customization[key];
+    if (!item) return {};
+    return { transform: `translate(${item.x}%, ${item.y}%) scale(${item.scale}) rotate(${item.rotate}deg)`, transformOrigin: "center" };
+  };
   const [letterOpen, setLetterOpen] = useState(false);
   const [activePhoto, setActivePhoto] = useState(0);
   const [surpriseOpen, setSurpriseOpen] = useState(false);
@@ -52,11 +58,11 @@ export default function CelebrationExperience({ title, recipient, message, occas
     {isChristmas && <div className="snowfall" aria-hidden="true">{Array.from({ length: 28 }, (_, i) => <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i % 9) * -1.7}s`, animationDuration: `${9 + (i % 7)}s`, opacity: .35 + (i % 5) * .12 }} />)}</div>}
     <section className="celebrate-cover">
       <div className="cover-glow" />
-      {safePhotos[0] && <div className="cover-photo-fragment"><img src={safePhotos[0]} alt="" /></div>}
-      {safePhotos[1] && <div className="cover-photo-fragment cover-photo-fragment-two"><img src={safePhotos[1]} alt="" /></div>}
+      {safePhotos[0] && <div className="cover-photo-fragment" style={elementStyle("cover-photo-1")}><img src={safePhotos[0]} alt="" /></div>}
+      {safePhotos[1] && <div className="cover-photo-fragment cover-photo-fragment-two" style={elementStyle("cover-photo-2")}><img src={safePhotos[1]} alt="" /></div>}
       {isGiftExplosion && !giftOpened ? <div className="gift-opening">
         <span className="cover-kicker">A surprise is waiting for you</span>
-        <p className="cover-overline">MADE ESPECIALLY FOR</p><h1>{recipient}</h1>
+        <p className="cover-overline">MADE ESPECIALLY FOR</p><h1 style={elementStyle("recipient")}>{recipient}</h1>
         <p className="gift-instruction">Something special is waiting inside.</p>
         <button className="gift-box-button" onClick={() => setGiftOpened(true)} aria-label="Open your surprise gift">
           <span className="gift-spark gift-spark-one">✦</span><span className="gift-spark gift-spark-two">✧</span><span className="gift-spark gift-spark-three">✺</span>
@@ -65,8 +71,8 @@ export default function CelebrationExperience({ title, recipient, message, occas
         <p className="gift-hint">TAP THE GIFT TO OPEN</p>
       </div> : <>
         {isGiftExplosion && <div className="gift-photo-burst" aria-hidden="true">{safePhotos.map((photo, i) => <img key={photo + i} src={photo} alt="" style={{ "--burst-index": i, "--burst-total": safePhotos.length, "--burst-x": `${burstOffsets[i % burstOffsets.length][0] / 12}vw`, "--burst-y": `${burstOffsets[i % burstOffsets.length][1] / 8}vh`, "--burst-rotation": `${(i - 5) * 5}deg` } as React.CSSProperties} />)}</div>}
-        <span className="cover-kicker">{isGiftExplosion ? "Your surprise is here" : coverKicker}</span><div className="cover-emblem">{isGiftExplosion ? "✦" : isChristmas ? "✧" : isBirthday ? "✺" : isGraduation ? "✦" : isNewYear ? "✷" : "♡"}</div>
-        <p className="cover-overline">MADE ESPECIALLY FOR</p><h1>{title}</h1><p className="cover-recipient">{recipient}</p>
+        <span className="cover-kicker">{isGiftExplosion ? "Your surprise is here" : coverKicker}</span><div className="cover-emblem" style={elementStyle("emblem")}>{isGiftExplosion ? "✦" : isChristmas ? "✧" : isBirthday ? "✺" : isGraduation ? "✦" : isNewYear ? "✷" : "♡"}</div>
+        <p className="cover-overline">MADE ESPECIALLY FOR</p><h1 style={elementStyle("title")}>{title}</h1><p className="cover-recipient" style={elementStyle("recipient")}>{recipient}</p>
         <div className="cover-rule"><span />{isChristmas ? "MERRY CHRISTMAS" : isBirthday ? "HAPPY BIRTHDAY" : isGraduation ? "THE NEXT CHAPTER" : isNewYear ? "HAPPY NEW YEAR" : label.toUpperCase()}<span /></div>
         <button className="experience-button cover-action" onClick={goToMemories}>Explore your surprise <span>↓</span></button>
         <div className="cover-scroll"><span className="scroll-line" />SCROLL TO EXPLORE</div>
@@ -85,7 +91,7 @@ export default function CelebrationExperience({ title, recipient, message, occas
       {isOrbit ? <div className="tree-orbit-stage"><Tree /><div className="orbit-ring" /><div className="orbit-track">{safePhotos.map((photo, i) => <figure className="orbit-photo" key={photo + i} style={{ "--photo-index": i, "--photo-count": safePhotos.length } as React.CSSProperties}><img src={photo} alt={`Christmas memory ${i + 1}`} /><figcaption>{captions[i % captions.length]}</figcaption></figure>)}</div></div>
       : isGlobe ? <div className="snowglobe"><div className="globe-snow">{ornaments.map((o, i) => <span key={i} style={{ left: `${(i * 29) % 90 + 5}%`, top: `${(i * 43) % 85 + 5}%` }}>{o}</span>)}</div>{safePhotos.slice(0, 5).map((photo, i) => <img key={photo + i} src={photo} alt={`Memory ${i + 1}`} className={`globe-photo globe-photo-${i + 1}`} />)}</div>
       : <div className={`scattered-gallery ${isFriendship ? "friendship-gallery" : ""} ${isBirthday ? "birthday-gallery" : ""} ${isGraduation ? "graduation-gallery" : ""} ${isNewYear ? "newyear-gallery" : ""}`}>
-        {orderedPhotos.map(({ photo, i }) => <figure key={photo + i} className={`scattered-photo scattered-photo-${i % 12}`}><img src={photo} alt={`Celebration memory ${i + 1}`} /><figcaption><span>0{i + 1}</span>{captions[i % captions.length]}</figcaption></figure>)}
+        {orderedPhotos.map(({ photo, i }) => <figure key={photo + i} style={elementStyle(`gallery-${i + 1}`)} className={`scattered-photo scattered-photo-${i % 12}`}><img src={photo} alt={`Celebration memory ${i + 1}`} /><figcaption><span>0{i + 1}</span>{captions[i % captions.length]}</figcaption></figure>)}
       </div>}
       <div className="memory-interaction celebrate-reveal">
         <p className="section-label">One more memory</p><div className="memory-feature">{activeImage && <img src={activeImage} alt="Selected memory" />}<div><span>MEMORY {String((activePhoto % safePhotos.length) + 1).padStart(2, "0")} / {String(safePhotos.length).padStart(2, "0")}</span><h3>{captions[activePhoto % captions.length]}</h3><p>Every photo is a little time capsule. Take a moment to revisit them.</p><button className="experience-button" onClick={() => setActivePhoto(i => (i + 1) % safePhotos.length)}>Show me another <span>→</span></button></div></div>

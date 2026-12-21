@@ -9,8 +9,9 @@ import { ArrowLeft, Download, ImagePlus, Sparkles, Link2, Trash2, Check } from "
 type Photo = { url: string; file: File };
 type Theme = { name: string; bg: string; ink: string; accent: string };
 type ElementTransform = { x: number; y: number; scale: number; rotate: number };
+type Decoration = { id: string; symbol: string; color: string; size: number; x: number; y: number; rotate: number; opacity: number; motion: "float" | "spin" | "pulse" | "none" };
 type BackgroundCustomization = { mode: "solid" | "gradient" | "image"; color: string; from: string; to: string; angle: number; overlay: number; pattern: "none" | "dots" | "grid" | "glow" | "blobs" | "waves" | "rings" | "confetti" | "diagonal" | "arches"; imageUrl?: string };
-type Customization = { [key: string]: ElementTransform | BackgroundCustomization | string | undefined; _background?: BackgroundCustomization; _relationship?: string; _creatorName?: string };
+type Customization = { [key: string]: ElementTransform | BackgroundCustomization | Decoration[] | string | undefined; _background?: BackgroundCustomization; _decorations?: Decoration[]; _relationship?: string; _creatorName?: string };
 const editableElements = [
   { id: "title", label: "Main title" }, { id: "recipient", label: "Recipient name" },
   { id: "emblem", label: "Decorative symbol" }, { id: "cover-photo-1", label: "Cover photo 1" },
@@ -92,6 +93,17 @@ export default function CreatePage() {
   const [background, setBackground] = useState<BackgroundCustomization>({ mode: "gradient", color: "#fff0ed", from: "#fff0ed", to: "#f0edff", angle: 135, overlay: 12, pattern: "glow" });
   const [backgroundFile, setBackgroundFile] = useState<File | null>(null);
   const [backgroundInputKey, setBackgroundInputKey] = useState(0);
+  const [decorations, setDecorations] = useState<Decoration[]>([]);
+  const [selectedDecoration, setSelectedDecoration] = useState(0);
+  const decorationPresets = [{ symbol: "✦", label: "Sparkle", color: "#e6b84c" }, { symbol: "♡", label: "Heart", color: "#e87989" }, { symbol: "✿", label: "Flower", color: "#d58aa9" }, { symbol: "★", label: "Star", color: "#d5a23e" }, { symbol: "🦋", label: "Butterfly", color: "#8c79d6" }, { symbol: "🎈", label: "Balloon", color: "#e87989" }, { symbol: "☁", label: "Cloud", color: "#ffffff" }, { symbol: "❀", label: "Bloom", color: "#d58aa9" }, { symbol: "✧", label: "Twinkle", color: "#f0d58a" }, { symbol: "🎉", label: "Party", color: "#e87989" }];
+  const activeDecoration = decorations[selectedDecoration];
+  function addDecoration(preset: typeof decorationPresets[number]) {
+    const next = [...decorations, { id: `dec-${Date.now()}-${decorations.length}`, symbol: preset.symbol, color: preset.color, size: 34, x: 15 + (decorations.length * 17) % 70, y: 12 + (decorations.length * 19) % 76, rotate: 0, opacity: 85, motion: "float" as const }];
+    setDecorations(next); setSelectedDecoration(next.length - 1);
+  }
+  function updateDecoration<K extends keyof Decoration>(key: K, value: Decoration[K]) {
+    setDecorations(current => current.map((item, index) => index === selectedDecoration ? { ...item, [key]: value } : item));
+  }
   const [selectedElement, setSelectedElement] = useState("title");
   const selectedTransform = (customization[selectedElement] as ElementTransform | undefined) || { x: 0, y: 0, scale: 1, rotate: 0 };
   function updateTransform(key: keyof ElementTransform, value: number) {
@@ -188,7 +200,7 @@ export default function CreatePage() {
         const { data } = supabase.storage.from("celebration-photos").getPublicUrl(path);
         savedBackground = { ...background, imageUrl: data.publicUrl };
       }
-      const savedCustomization: Customization = { ...customization, _background: savedBackground, _relationship: relationship.trim(), _creatorName: creatorName.trim() };
+      const savedCustomization: Customization = { ...customization, _background: savedBackground, _decorations: decorations, _relationship: relationship.trim(), _creatorName: creatorName.trim() };
       const slug = `${title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 35) || "celebration"}-${id.slice(0, 6)}`;
       const { error } = await supabase.from("celebrations").insert({
         id, user_id: user.id, slug, title, recipient, message, occasion, template_id: templateId,
@@ -214,6 +226,24 @@ export default function CreatePage() {
       <aside className="space-y-5">
         <div><p className="eyebrow">Make it yours</p><h1 className="mt-2 text-3xl font-black tracking-tight">Create a moment.</h1>
           <p className="mt-2 text-sm leading-6 text-[#817c8b]">Shape every part of the experience: choose the story, write the words, arrange the photos and set the mood.</p></div>
+
+        <section className="soft-card space-y-4 p-5">
+          <div><p className="eyebrow">Add personality</p><h2 className="font-extrabold">Decoration studio</h2><p className="mt-1 text-xs leading-5 text-[#898493]">Add several decorative elements, then customize each one's position, colour, size and animation.</p></div>
+          <div className="grid grid-cols-5 gap-2">
+            {decorationPresets.map(preset => <button key={preset.label} type="button" title={preset.label} onClick={() => addDecoration(preset)} className="flex flex-col items-center gap-1 rounded-xl border border-[#e9e5e9] bg-white px-1 py-2 hover:border-[#d58aa9]"><span className="text-2xl" style={{ color: preset.color }}>{preset.symbol}</span><span className="text-[9px] font-semibold text-[#817c8b]">{preset.label}</span></button>)}
+          </div>
+          {decorations.length > 0 ? <>
+            <div><p className="mb-2 text-xs font-bold">Your decorations ({decorations.length})</p><div className="flex flex-wrap gap-2">{decorations.map((item,index) => <button key={item.id} type="button" onClick={() => setSelectedDecoration(index)} className={`relative grid h-11 w-11 place-items-center rounded-xl border text-xl ${selectedDecoration === index ? "border-[#315d45] bg-[#f0f7f1] ring-1 ring-[#315d45]" : "border-[#e9e5e9] bg-white"}`}><span style={{color:item.color}}>{item.symbol}</span><span className="absolute -right-1 -top-1 rounded-full bg-[#e9e5e9] px-1 text-[9px]">{index+1}</span></button>)}</div></div>
+            {activeDecoration && <div className="space-y-3 rounded-xl border border-[#eee8ed] bg-white p-3">
+              <div className="flex items-center justify-between"><p className="text-xs font-extrabold">Edit decoration {selectedDecoration+1}</p><button type="button" onClick={() => { setDecorations(items => items.filter((_,i) => i !== selectedDecoration)); setSelectedDecoration(Math.max(0, selectedDecoration-1)); }} className="text-xs font-bold text-rose-600">Remove</button></div>
+              <label className="flex items-center justify-between text-xs font-bold">Symbol <input value={activeDecoration.symbol} maxLength={4} onChange={e => updateDecoration("symbol",e.target.value)} className="w-24 rounded-lg border border-[#e9e5e9] px-2 py-2 text-center text-lg"/></label>
+              <label className="flex items-center justify-between text-xs font-bold">Colour <input type="color" value={activeDecoration.color} onChange={e => updateDecoration("color",e.target.value)} className="h-9 w-14"/></label>
+              {([{key:"size",label:"Size",min:14,max:100,suffix:"px"},{key:"x",label:"Horizontal position",min:0,max:100,suffix:"%"},{key:"y",label:"Vertical position",min:0,max:100,suffix:"%"},{key:"rotate",label:"Rotation",min:-180,max:180,suffix:"°"},{key:"opacity",label:"Opacity",min:10,max:100,suffix:"%"}] as const).map(control => <label key={control.key} className="block text-xs font-bold">{control.label}<span className="float-right text-[#898493]">{activeDecoration[control.key]}{control.suffix}</span><input type="range" min={control.min} max={control.max} value={activeDecoration[control.key]} onChange={e => updateDecoration(control.key,Number(e.target.value))} className="mt-2 w-full accent-[#e87989]"/></label>)}
+              <label className="block text-xs font-bold">Animation<select value={activeDecoration.motion} onChange={e => updateDecoration("motion",e.target.value as Decoration["motion"])} className="mt-1 w-full rounded-lg border border-[#e9e5e9] bg-white p-2"><option value="float">Floating</option><option value="spin">Slow spin</option><option value="pulse">Gentle pulse</option><option value="none">No animation</option></select></label>
+            </div>}
+          </> : <p className="rounded-xl bg-[#faf7f9] p-3 text-xs text-[#898493]">No decorations yet. Choose any symbols above to start building your own arrangement.</p>}
+          <button type="button" onClick={() => { setDecorations([]); setSelectedDecoration(0); }} disabled={!decorations.length} className="w-full rounded-xl border border-[#e9e5e9] px-3 py-2 text-xs font-bold disabled:opacity-40">Clear all decorations</button>
+        </section>
 
         <section className="soft-card space-y-4 p-5">
           <h2 className="font-extrabold">The occasion</h2>
@@ -322,7 +352,7 @@ export default function CreatePage() {
         <div className="mb-4 flex items-center justify-between"><div><p className="eyebrow">Live preview</p><p className="mt-1 text-sm text-[#898493]">Scroll inside the preview to experience the design.</p></div><span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-[#817c8b]">Website preview</span></div>
         <div className="rounded-[28px] border border-[#eae5eb] bg-[#eae7ed] p-3 sm:p-5">
           <div ref={preview} className="mx-auto max-w-[760px] overflow-hidden rounded-[20px] shadow-soft">
-            <CelebrationExperience title={title} recipient={recipient} message={message} occasion={occasion} templateId={templateId} photos={photos.map(p => p.url)} themeBg={theme.bg} themeInk={theme.ink} themeAccent={theme.accent} customization={{ ...customization, _background: background, _relationship: relationship, _creatorName: creatorName }}/>
+            <CelebrationExperience title={title} recipient={recipient} message={message} occasion={occasion} templateId={templateId} photos={photos.map(p => p.url)} themeBg={theme.bg} themeInk={theme.ink} themeAccent={theme.accent} customization={{ ...customization, _background: background, _decorations: decorations, _relationship: relationship, _creatorName: creatorName }}/>
           </div>
         </div>
         <div className="mt-4 flex items-center gap-2 text-xs leading-5 text-[#898493]"><Sparkles size={14}/> The published page uses the same responsive design on phones, tablets and computers.</div>

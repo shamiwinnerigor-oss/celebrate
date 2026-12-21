@@ -46,6 +46,7 @@ export async function GET(request: NextRequest) {
         albumImage: typeof track.album_image === "string" ? track.album_image : "",
         audio: track.audio,
         licenseUrl: track.license_ccurl,
+        shareUrl: typeof track.shareurl === "string" ? track.shareurl : "",
         duration: Number(track.duration) || 0,
       }));
     return NextResponse.json({ tracks });

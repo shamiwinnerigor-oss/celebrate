@@ -220,3 +220,5 @@
 @keyframes giftContentIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:640px){.gift-opening{min-height:78svh}.gift-box-button{transform:scale(.88);margin:0}.gift-photo-burst img{width:74px;height:92px}.gift-photo-burst img:nth-child(n+7){display:none}}
 @media(prefers-reduced-motion:reduce){.gift-box,.gift-spark,.gift-photo-burst img{animation:none!important}.gift-photo-burst img{opacity:1;transform:translate(var(--burst-x),var(--burst-y)) scale(.85)}}
+
+.template-gift-explosion .cover-photo-fragment{display:none}

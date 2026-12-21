@@ -77,7 +77,6 @@ export default function CelebrationExperience({ title, recipient, message, occas
       </div>
     </section>}
 
-    {isChristmas && isGlobe && <section className="snowglobe-section"><p className="section-label">A snow globe of memories</p><h2>Wish you were here.</h2><p className="gallery-footnote">A little world of warmth, wonder and memories.</p></section>}
     <section className="surprise-section celebrate-reveal"><span className="surprise-star">{isBirthday ? "✺" : isFriendship ? "♡" : isGraduation ? "✦" : "✧"}</span><p className="section-label">A little something extra</p><h2>{isBirthday ? "Ready for your birthday surprise?" : isFriendship ? "There's something I want you to know." : isGraduation ? "The world is waiting for you." : "One last little surprise."}</h2>
       <button className="experience-button surprise-button" onClick={() => setSurpriseOpen(v => !v)}>{surpriseOpen ? "Close surprise" : "Tap to reveal"} <span>{surpriseOpen ? "−" : "✦"}</span></button>
       {surpriseOpen && <div className="surprise-reveal"><p>{isBirthday ? "May this year bring new adventures, kind people and countless reasons to smile." : isFriendship ? "Thank you for every laugh, every conversation and every ordinary day you made unforgettable." : isGraduation ? "Be proud of how far you have come, and stay curious about how far you can go." : isNewYear ? "Here is to fresh beginnings, brave ideas and moments worth remembering." : "You matter more than this little website can ever say."}</p></div>}

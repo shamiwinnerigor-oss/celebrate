@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 type Props = {
-  title: string; recipient: string; message: string; occasion: string;
+  title: string; recipient: string; message: string; occasion: string; relationship?: string; creatorName?: string;
   photos: string[]; templateId: string; themeBg?: string; themeInk?: string; themeAccent?: string;
   customization?: Record<string, any>;
 };
@@ -20,7 +20,7 @@ function Tree() {
   </div>;
 }
 
-export default function CelebrationExperience({ title, recipient, message, occasion, photos, templateId, themeBg = "#fff0ed", themeInk = "#49333b", themeAccent = "#e87989", customization = {} }: Props) {
+export default function CelebrationExperience({ title, recipient, message, occasion, relationship = "", creatorName = "", photos, templateId, themeBg = "#fff0ed", themeInk = "#49333b", themeAccent = "#e87989", customization = {} }: Props) {
   const elementStyle = (key: string): React.CSSProperties => {
     const item = customization[key];
     if (!item) return {};
@@ -84,7 +84,7 @@ export default function CelebrationExperience({ title, recipient, message, occas
       {safePhotos[1] && <div className="cover-photo-fragment cover-photo-fragment-two" style={elementStyle("cover-photo-2")}><img src={safePhotos[1]} alt="" /></div>}
       {isGiftExplosion && !giftOpened ? <div className="gift-opening">
         <span className="cover-kicker">A surprise is waiting for you</span>
-        <p className="cover-overline">MADE ESPECIALLY FOR</p><h1 style={elementStyle("recipient")}>{recipient}</h1>
+        <p className="cover-overline">MADE ESPECIALLY FOR</p><h1 style={elementStyle("recipient")}>{recipient}</h1>{relationship && <p className="cover-relationship">My {relationship}</p>}
         <p className="gift-instruction">Something special is waiting inside.</p>
         <button className="gift-box-button" onClick={() => setGiftOpened(true)} aria-label="Open your surprise gift">
           <span className="gift-spark gift-spark-one">✦</span><span className="gift-spark gift-spark-two">✧</span><span className="gift-spark gift-spark-three">✺</span>
@@ -94,7 +94,7 @@ export default function CelebrationExperience({ title, recipient, message, occas
       </div> : <>
         {isGiftExplosion && <div className="gift-photo-burst" aria-hidden="true">{safePhotos.map((photo, i) => <img key={photo + i} src={photo} alt="" style={{ "--burst-index": i, "--burst-total": safePhotos.length, "--burst-x": `${burstOffsets[i % burstOffsets.length][0] / 12}vw`, "--burst-y": `${burstOffsets[i % burstOffsets.length][1] / 8}vh`, "--burst-rotation": `${(i - 5) * 5}deg` } as React.CSSProperties} />)}</div>}
         <span className="cover-kicker">{isGiftExplosion ? "Your surprise is here" : coverKicker}</span><div className="cover-emblem" style={elementStyle("emblem")}>{isGiftExplosion ? "✦" : isChristmas ? "✧" : isBirthday ? "✺" : isGraduation ? "✦" : isNewYear ? "✷" : "♡"}</div>
-        <p className="cover-overline">MADE ESPECIALLY FOR</p><h1 style={elementStyle("title")}>{title}</h1><p className="cover-recipient" style={elementStyle("recipient")}>{recipient}</p>
+        <p className="cover-overline">MADE ESPECIALLY FOR</p><h1 style={elementStyle("title")}>{title}</h1><p className="cover-recipient" style={elementStyle("recipient")}>{recipient}</p>{relationship && <p className="cover-relationship">My {relationship}</p>}
         <div className="cover-rule"><span />{isChristmas ? "MERRY CHRISTMAS" : isBirthday ? "HAPPY BIRTHDAY" : isGraduation ? "THE NEXT CHAPTER" : isNewYear ? "HAPPY NEW YEAR" : label.toUpperCase()}<span /></div>
         <button className="experience-button cover-action" onClick={goToMemories}>Explore your surprise <span>↓</span></button>
         <div className="cover-scroll"><span className="scroll-line" />SCROLL TO EXPLORE</div>
@@ -149,6 +149,6 @@ export default function CelebrationExperience({ title, recipient, message, occas
       {surpriseOpen && <div className="surprise-reveal"><p>{isBirthday ? "May this year bring new adventures, kind people and countless reasons to smile." : isFriendship ? "Thank you for every laugh, every conversation and every ordinary day you made unforgettable." : isGraduation ? "Be proud of how far you have come, and stay curious about how far you can go." : isNewYear ? "Here is to fresh beginnings, brave ideas and moments worth remembering." : "You matter more than this little website can ever say."}</p></div>}
     </section>
 
-    <footer className="celebrate-ending celebrate-reveal"><span>{isChristmas ? "✧ ❄ ✧" : isBirthday ? "✺ ♡ ✺" : "✧ ♡ ✧"}</span><h2>{ending}</h2><p>Keep this little corner of the internet close. Come back whenever you want to relive this moment.</p><small>MADE WITH LOVE ON CELEBRATE</small></footer>
+    <footer className="celebrate-ending celebrate-reveal"><span>{isChristmas ? "✧ ❄ ✧" : isBirthday ? "✺ ♡ ✺" : "✧ ♡ ✧"}</span><h2>{ending}</h2><p>Keep this little corner of the internet close. Come back whenever you want to relive this moment.</p><small>{creatorName ? `BUILT FOR YOU BY ${creatorName.toUpperCase()} · MADE WITH CELEBRATE` : "MADE WITH LOVE ON CELEBRATE"}</small></footer>
   </div>;
 }

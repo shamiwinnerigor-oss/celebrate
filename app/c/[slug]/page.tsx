@@ -39,6 +39,8 @@ export default async function CelebrationPage({ params }: { params: Promise<{ sl
   return <CelebrationExperience
     title={String(data.title || "A special celebration")}
     recipient={String(data.recipient || "Someone special")}
+    relationship={String((data.customization as Record<string, unknown> | null)?._relationship || "")}
+    creatorName={String((data.customization as Record<string, unknown> | null)?._creatorName || "")}
     message={String(data.message || "")}
     occasion={String(data.occasion || "celebration")}
     templateId={String(data.template_id || "classic-story")}

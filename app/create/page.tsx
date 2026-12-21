@@ -10,7 +10,7 @@ type Photo = { url: string; file: File };
 type Theme = { name: string; bg: string; ink: string; accent: string };
 type ElementTransform = { x: number; y: number; scale: number; rotate: number };
 type BackgroundCustomization = { mode: "solid" | "gradient" | "image"; color: string; from: string; to: string; angle: number; overlay: number; pattern: "none" | "dots" | "grid" | "glow"; imageUrl?: string };
-type Customization = { [key: string]: ElementTransform | BackgroundCustomization | undefined; _background?: BackgroundCustomization };
+type Customization = { [key: string]: ElementTransform | BackgroundCustomization | string | undefined; _background?: BackgroundCustomization; _relationship?: string; _creatorName?: string };
 const editableElements = [
   { id: "title", label: "Main title" }, { id: "recipient", label: "Recipient name" },
   { id: "emblem", label: "Decorative symbol" }, { id: "cover-photo-1", label: "Cover photo 1" },
@@ -81,6 +81,8 @@ const messageIdeas: Record<string, string[]> = {
 export default function CreatePage() {
   const [title, setTitle] = useState("A little celebration for you");
   const [recipient, setRecipient] = useState("Someone special");
+  const [relationship, setRelationship] = useState("Someone special to me");
+  const [creatorName, setCreatorName] = useState("");
   const [message, setMessage] = useState("Some people make the world brighter just by being in it. Today is all about celebrating you and all the wonderful memories still to come.");
   const [occasion, setOccasion] = useState("birthday");
   const [templateId, setTemplateId] = useState("gift-explosion");
@@ -186,7 +188,7 @@ export default function CreatePage() {
         const { data } = supabase.storage.from("celebration-photos").getPublicUrl(path);
         savedBackground = { ...background, imageUrl: data.publicUrl };
       }
-      const savedCustomization: Customization = { ...customization, _background: savedBackground };
+      const savedCustomization: Customization = { ...customization, _background: savedBackground, _relationship: relationship.trim(), _creatorName: creatorName.trim() };
       const slug = `${title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 35) || "celebration"}-${id.slice(0, 6)}`;
       const { error } = await supabase.from("celebrations").insert({
         id, user_id: user.id, slug, title, recipient, message, occasion, template_id: templateId,
@@ -219,7 +221,9 @@ export default function CreatePage() {
             {["birthday","friendship","christmas","new-year","graduation","anniversary","thank-you","congratulations","just-because"].map(x => <option key={x} value={x}>{x.replaceAll("-", " ")}</option>)}
           </select>
           <label className="block text-sm font-bold">Page title<input value={title} onChange={e => setTitle(e.target.value)} maxLength={70} className="mt-2 w-full rounded-xl border border-[#e9e5e9] px-3 py-3 font-normal outline-none focus:border-[#ff7185]"/></label>
-          <label className="block text-sm font-bold">Who is it for?<input value={recipient} onChange={e => setRecipient(e.target.value)} maxLength={60} className="mt-2 w-full rounded-xl border border-[#e9e5e9] px-3 py-3 font-normal outline-none focus:border-[#ff7185]"/></label>
+          <label className="block text-sm font-bold">Recipient's name<input value={recipient} onChange={e => setRecipient(e.target.value)} maxLength={60} placeholder="e.g. Alex" className="mt-2 w-full rounded-xl border border-[#e9e5e9] px-3 py-3 font-normal outline-none focus:border-[#ff7185]"/></label>
+          <label className="block text-sm font-bold">Who are they to you?<input value={relationship} onChange={e => setRelationship(e.target.value)} maxLength={60} placeholder="e.g. my best friend, sister, mentor" className="mt-2 w-full rounded-xl border border-[#e9e5e9] px-3 py-3 font-normal outline-none focus:border-[#ff7185]"/><span className="mt-1 block text-xs font-normal text-[#898493]">This appears as a personal touch on the celebration page.</span></label>
+          <label className="block text-sm font-bold">Built for you by<input value={creatorName} onChange={e => setCreatorName(e.target.value)} maxLength={60} placeholder="Your name (optional)" className="mt-2 w-full rounded-xl border border-[#e9e5e9] px-3 py-3 font-normal outline-none focus:border-[#ff7185]"/><span className="mt-1 block text-xs font-normal text-[#898493]">Add your name so the recipient knows who made this.</span></label>
           <label className="block text-sm font-bold">Your message<textarea value={message} onChange={e => setMessage(e.target.value)} rows={5} maxLength={1200} className="mt-2 w-full resize-y rounded-xl border border-[#e9e5e9] px-3 py-3 font-normal leading-6 outline-none focus:border-[#ff7185]"/></label>
           <div className="rounded-2xl bg-[#fff8f6] p-3">
             <div className="flex items-center justify-between gap-2"><p className="text-xs font-extrabold uppercase tracking-wide text-[#8c6570]">Need inspiration?</p><span className="text-[11px] text-[#9b8790]">{message.length}/1200</span></div>
@@ -307,7 +311,7 @@ export default function CreatePage() {
         <div className="mb-4 flex items-center justify-between"><div><p className="eyebrow">Live preview</p><p className="mt-1 text-sm text-[#898493]">Scroll inside the preview to experience the design.</p></div><span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-[#817c8b]">Website preview</span></div>
         <div className="rounded-[28px] border border-[#eae5eb] bg-[#eae7ed] p-3 sm:p-5">
           <div ref={preview} className="mx-auto max-w-[760px] overflow-hidden rounded-[20px] shadow-soft">
-            <CelebrationExperience title={title} recipient={recipient} message={message} occasion={occasion} templateId={templateId} photos={photos.map(p => p.url)} themeBg={theme.bg} themeInk={theme.ink} themeAccent={theme.accent} customization={{ ...customization, _background: background }}/>
+            <CelebrationExperience title={title} recipient={recipient} message={message} occasion={occasion} templateId={templateId} photos={photos.map(p => p.url)} themeBg={theme.bg} themeInk={theme.ink} themeAccent={theme.accent} customization={{ ...customization, _background: background, _relationship: relationship, _creatorName: creatorName }}/>
           </div>
         </div>
         <div className="mt-4 flex items-center gap-2 text-xs leading-5 text-[#898493]"><Sparkles size={14}/> The published page uses the same responsive design on phones, tablets and computers.</div>

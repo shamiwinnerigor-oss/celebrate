@@ -18,24 +18,27 @@ create table if not exists public.celebrations (
  updated_at timestamptz not null default now()
 );
 alter table public.celebrations enable row level security;
+grant select, insert, update, delete on public.celebrations to authenticated;
+grant select on public.celebrations to anon;
 drop policy if exists "Owners can view their celebrations" on public.celebrations;
-create policy "Owners can view their celebrations" on public.celebrations for select to authenticated using (auth.uid()=user_id);
+create policy "Owners can view their celebrations" on public.celebrations for select to authenticated using ((select auth.uid())=user_id);
 drop policy if exists "Owners can create celebrations" on public.celebrations;
-create policy "Owners can create celebrations" on public.celebrations for insert to authenticated with check (auth.uid()=user_id);
+create policy "Owners can create celebrations" on public.celebrations for insert to authenticated with check ((select auth.uid())=user_id);
 drop policy if exists "Owners can update celebrations" on public.celebrations;
-create policy "Owners can update celebrations" on public.celebrations for update to authenticated using (auth.uid()=user_id) with check (auth.uid()=user_id);
+create policy "Owners can update celebrations" on public.celebrations for update to authenticated using ((select auth.uid())=user_id) with check ((select auth.uid())=user_id);
 drop policy if exists "Owners can delete celebrations" on public.celebrations;
-create policy "Owners can delete celebrations" on public.celebrations for delete to authenticated using (auth.uid()=user_id);
+create policy "Owners can delete celebrations" on public.celebrations for delete to authenticated using ((select auth.uid())=user_id);
 drop policy if exists "Public can view published celebrations" on public.celebrations;
 create policy "Public can view published celebrations" on public.celebrations for select to anon, authenticated using (published=true);
 insert into storage.buckets (id,name,public,file_size_limit,allowed_mime_types)
 values ('celebration-photos','celebration-photos',true,10485760,array['image/jpeg','image/png','image/webp','image/gif'])
 on conflict (id) do update set public=true,file_size_limit=10485760;
 drop policy if exists "Users upload own celebration photos" on storage.objects;
-create policy "Users upload own celebration photos" on storage.objects for insert to authenticated with check (bucket_id='celebration-photos' and (storage.foldername(name))[1]=auth.uid()::text);
+create policy "Users upload own celebration photos" on storage.objects for insert to authenticated with check (bucket_id='celebration-photos' and (storage.foldername(name))[1]=(select auth.uid())::text);
+-- Public bucket downloads are intentionally public by URL. Do not add a broad SELECT policy,
+-- which would also expose object listing. Uploads remain restricted to each user's folder.
 drop policy if exists "Public can view celebration photos" on storage.objects;
-create policy "Public can view celebration photos" on storage.objects for select to public using (bucket_id='celebration-photos');
 drop policy if exists "Users update own celebration photos" on storage.objects;
-create policy "Users update own celebration photos" on storage.objects for update to authenticated using (bucket_id='celebration-photos' and (storage.foldername(name))[1]=auth.uid()::text) with check (bucket_id='celebration-photos' and (storage.foldername(name))[1]=auth.uid()::text);
+create policy "Users update own celebration photos" on storage.objects for update to authenticated using (bucket_id='celebration-photos' and (storage.foldername(name))[1]=(select auth.uid())::text) with check (bucket_id='celebration-photos' and (storage.foldername(name))[1]=(select auth.uid())::text);
 drop policy if exists "Users delete own celebration photos" on storage.objects;
-create policy "Users delete own celebration photos" on storage.objects for delete to authenticated using (bucket_id='celebration-photos' and (storage.foldername(name))[1]=auth.uid()::text);
+create policy "Users delete own celebration photos" on storage.objects for delete to authenticated using (bucket_id='celebration-photos' and (storage.foldername(name))[1]=(select auth.uid())::text);

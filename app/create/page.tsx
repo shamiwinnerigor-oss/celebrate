@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
 import { useRef, useState, useEffect } from "react";
-import { toPng } from "html-to-image";
 import { createClient } from "@/lib/supabase/client";
 import CelebrationExperience from "@/components/celebration-experience";
 import { ArrowLeft, Download, ImagePlus, Sparkles, Link2, Trash2, Check } from "lucide-react";
@@ -165,6 +164,7 @@ export default function CreatePage() {
     if (!preview.current) return;
     setBusy(true);
     try {
+      const { toPng } = await import("html-to-image");
       const data = await toPng(preview.current, { pixelRatio: 1, cacheBust: true });
       const a = document.createElement("a");
       a.download = "celebrate-preview.png";

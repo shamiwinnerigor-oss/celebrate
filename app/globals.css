@@ -289,3 +289,32 @@
 @keyframes photoEntrance{from{opacity:0;transform:translateY(55px) scale(.88) rotate(-5deg)}to{opacity:1}}
 @media(max-width:700px){.story-chapters{padding:78px 17px 85px}.chapter-grid{grid-template-columns:1fr;max-width:440px;gap:18px}.chapter-card:nth-child(2),.chapter-card:nth-child(3){margin-top:0}.chapter-card img,.chapter-placeholder{height:230px}.memory-capsule{padding:85px 18px 95px}.capsule-message{padding:28px 20px}}
 @media(prefers-reduced-motion:reduce){.celebrate-atmosphere i,.cover-kicker,.cover-overline,.celebrate-cover h1,.cover-recipient,.cover-rule,.cover-action,.cover-photo-fragment,.scattered-photo,.chapter-card,.capsule-orbit span{animation:none!important;transition:none!important}.scattered-photo{opacity:1}}
+
+
+/* User-designed celebration backdrops */
+.celebration-experience.has-custom-background{
+  background-repeat:repeat;
+  background-attachment:scroll;
+  background-position:center;
+  background-size:cover;
+}
+.celebration-experience.has-custom-background > section{
+  background:transparent!important;
+}
+.celebration-experience.has-custom-background .celebrate-cover{
+  background:transparent!important;
+  color:var(--celebrate-ink)!important;
+}
+.celebration-experience.has-custom-background .celebrate-ending{
+  background:transparent!important;
+  color:var(--celebrate-ink)!important;
+}
+.celebration-experience.has-custom-background .cover-glow{
+  border-color:color-mix(in srgb,var(--celebrate-accent) 32%,transparent);
+}
+.celebration-experience.has-custom-background .cover-kicker,
+.celebration-experience.has-custom-background .cover-emblem,
+.celebration-experience.has-custom-background .section-label,
+.celebration-experience.has-custom-background .section-ornament{
+  color:var(--celebrate-accent);
+}

@@ -28,7 +28,7 @@ export default function CelebrationExperience({ title, recipient, message, occas
   };
   const [letterOpen, setLetterOpen] = useState(false);
   const [activePhoto, setActivePhoto] = useState(0);
-  const [surpriseOpen, setSurpriseOpen] = useState(false);
+  const [surpriseOpen, setSurpriseOpen] = useState(false);\n  const [capsuleOpen, setCapsuleOpen] = useState(false);
   const [giftOpened, setGiftOpened] = useState(false);
   const safePhotos = photos.slice(0, 12);
   const isChristmas = occasion === "christmas" || templateId.startsWith("christmas-");
@@ -55,7 +55,7 @@ export default function CelebrationExperience({ title, recipient, message, occas
   const coverKicker = isChristmas ? "A little Christmas magic" : isBirthday ? "Today is all about you" : isFriendship ? "A celebration of us" : isGraduation ? "A new chapter begins" : isNewYear ? "A fresh page, a bright beginning" : `A little ${label} magic`;
   const ending = isChristmas ? "May your days be merry & bright." : isBirthday ? "Here's to another beautiful trip around the sun." : isFriendship ? "Some people turn ordinary days into favourite memories." : isGraduation ? "This is not the end. It is your beginning." : isNewYear ? "May the next chapter surprise you beautifully." : "The best moments are the ones we share.";
   return <div className={`celebration-experience ${isChristmas ? "christmas-experience" : ""} occasion-${occasion} template-${templateId}`} style={{ "--celebrate-bg": themeBg, "--celebrate-ink": themeInk, "--celebrate-accent": themeAccent } as React.CSSProperties}>
-    {isChristmas && <div className="snowfall" aria-hidden="true">{Array.from({ length: 28 }, (_, i) => <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i % 9) * -1.7}s`, animationDuration: `${9 + (i % 7)}s`, opacity: .35 + (i % 5) * .12 }} />)}</div>}
+    <div className="celebrate-atmosphere" aria-hidden="true">{Array.from({ length: 18 }, (_, i) => <i key={i} style={{ left: `${(i * 43) % 100}%`, top: `${(i * 31) % 100}%`, animationDelay: `${(i % 7) * -.8}s`, animationDuration: `${8 + (i % 6)}s` }} />)}</div>\n    {isChristmas && <div className="snowfall" aria-hidden="true">{Array.from({ length: 28 }, (_, i) => <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i % 9) * -1.7}s`, animationDuration: `${9 + (i % 7)}s`, opacity: .35 + (i % 5) * .12 }} />)}</div>}
     <section className="celebrate-cover">
       <div className="cover-glow" />
       {safePhotos[0] && <div className="cover-photo-fragment" style={elementStyle("cover-photo-1")}><img src={safePhotos[0]} alt="" /></div>}
@@ -97,6 +97,30 @@ export default function CelebrationExperience({ title, recipient, message, occas
         <p className="section-label">One more memory</p><div className="memory-feature">{activeImage && <img src={activeImage} alt="Selected memory" />}<div><span>MEMORY {String((activePhoto % safePhotos.length) + 1).padStart(2, "0")} / {String(safePhotos.length).padStart(2, "0")}</span><h3>{captions[activePhoto % captions.length]}</h3><p>Every photo is a little time capsule. Take a moment to revisit them.</p><button className="experience-button" onClick={() => setActivePhoto(i => (i + 1) % safePhotos.length)}>Show me another <span>→</span></button></div></div>
       </div>
     </section>}
+
+    <section className="story-chapters celebrate-reveal">
+      <div className="story-chapters-heading"><p className="section-label">A story told in moments</p><h2>Little chapters of a bigger story.</h2><p>Some memories deserve more than a quick scroll. Pick a chapter and take another look.</p></div>
+      <div className="chapter-grid">
+        {[
+          { title: "The beginning", note: "Every great story starts somewhere.", photo: safePhotos[0], index: 0 },
+          { title: "The moments", note: "The small things became the big things.", photo: safePhotos[Math.min(1, safePhotos.length - 1)], index: Math.min(1, safePhotos.length - 1) },
+          { title: "What comes next", note: "There are still so many memories to make.", photo: safePhotos[Math.min(2, safePhotos.length - 1)], index: Math.min(2, safePhotos.length - 1) }
+        ].map((chapter, i) => <button type="button" key={chapter.title} className={`chapter-card chapter-card-${i + 1}`} onClick={() => { if (safePhotos.length) { setActivePhoto(chapter.index); document.querySelector(".memory-interaction")?.scrollIntoView({ behavior: "smooth", block: "center" }); } }}>
+          <span className="chapter-number">0{i + 1} / CHAPTER</span>
+          {chapter.photo ? <img src={chapter.photo} alt={chapter.title} /> : <span className="chapter-placeholder">{ornaments[i]}</span>}
+          <span className="chapter-copy"><strong>{chapter.title}</strong><small>{chapter.note}</small><em>Revisit this moment ↗</em></span>
+        </button>)}
+      </div>
+    </section>
+
+    <section className="memory-capsule celebrate-reveal">
+      <div className="capsule-orbit" aria-hidden="true"><span>✦</span><span>✧</span><span>♡</span></div>
+      <p className="section-label">A message to keep</p>
+      <h2>There is one more thing...</h2>
+      <p className="capsule-intro">Not every surprise needs a big reveal. Some are just words worth keeping close.</p>
+      <button className="experience-button capsule-button" onClick={() => setCapsuleOpen(v => !v)}>{capsuleOpen ? "Close your message" : "Open the memory capsule"} <span>{capsuleOpen ? "−" : "✦"}</span></button>
+      {capsuleOpen && <div className="capsule-message"><span>✧ A LITTLE REMINDER ✧</span><p>{ending} {message.split(/[.!?]/).filter(Boolean)[0] || "You are appreciated more than you know."}</p><small>THIS MOMENT WAS MADE FOR YOU</small></div>}
+    </section>
 
     <section className="surprise-section celebrate-reveal"><span className="surprise-star">{isBirthday ? "✺" : isFriendship ? "♡" : isGraduation ? "✦" : "✧"}</span><p className="section-label">A little something extra</p><h2>{isBirthday ? "Ready for your birthday surprise?" : isFriendship ? "There's something I want you to know." : isGraduation ? "The world is waiting for you." : "One last little surprise."}</h2>
       <button className="experience-button surprise-button" onClick={() => setSurpriseOpen(v => !v)}>{surpriseOpen ? "Close surprise" : "Tap to reveal"} <span>{surpriseOpen ? "−" : "✦"}</span></button>

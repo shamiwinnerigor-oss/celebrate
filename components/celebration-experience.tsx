@@ -178,6 +178,7 @@ export default function CelebrationExperience({ title, recipient, message, occas
         design = <><header className="tpl-generic-cover"><small>{label.toUpperCase()}</small><h1>{title}</h1><p>Made especially for {recipient}</p>{image(0)}</header><section className="tpl-generic-gallery">{photoSet.map(({src,i})=><figure key={src+i}>{image(i)}<figcaption>{moments[i]?.title||captions[i%captions.length]}</figcaption></figure>)}</section><section className="tpl-generic-note">{message}</section></>;
     }
     let titleCustomizationApplied = false;
+    let emblemCustomizationApplied = false;
     const applyTemplateCustomization = (node: React.ReactNode): React.ReactNode => {
       if (!isValidElement(node)) return node;
       const element = node as React.ReactElement<any>;
@@ -188,7 +189,11 @@ export default function CelebrationExperience({ title, recipient, message, occas
         nextStyle = { ...nextStyle, ...elementStyle("title") };
         titleCustomizationApplied = true;
       }
-      if (recipient && childText.trim() === recipient.trim()) nextStyle = { ...nextStyle, ...elementStyle("recipient") };
+      if (recipient && childText.includes(recipient.trim())) nextStyle = { ...nextStyle, ...elementStyle("recipient") };
+      if (!emblemCustomizationApplied && typeof props.className === "string" && /cake|seal|rays|medal|flower|ring|stars|light-string|scrapbook-stack|journey-path/.test(props.className)) {
+        nextStyle = { ...nextStyle, ...elementStyle("emblem") };
+        emblemCustomizationApplied = true;
+      }
       const templateClass = typeof props.className === "string" ? props.className : "";
       if (typeof element.type === "string" && /^(header|section|footer)$/.test(element.type) && templateClass.includes("tpl-")) {
         nextStyle = { ...nextStyle, backgroundColor: "color-mix(in srgb, var(--celebrate-bg) 18%, transparent)" };

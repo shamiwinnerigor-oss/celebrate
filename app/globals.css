@@ -746,3 +746,109 @@ html.dark main:not(.celebration-experience) .auth-art{background:#211d31}
 .tpl-congrats-note>span,.tpl-congrats-note>b{font:800 10px Arial;letter-spacing:.2em}
 .tpl-congrats-note p{font:italic clamp(22px,4vw,35px)/1.6 Georgia;margin:28px auto;white-space:pre-line}
 @media(max-width:700px){.tpl-justbecause-reasons>div,.tpl-congrats-gallery>div{grid-template-columns:1fr 1fr}.tpl-congrats-feature{height:280px}}
+
+
+/* Celebrate dashboard — editorial product system */
+.dashboard-page{
+  position:relative;
+  isolation:isolate;
+  min-height:calc(100vh - 76px);
+  overflow:hidden;
+  padding-top:clamp(30px,4vw,58px);
+  padding-bottom:90px;
+  background:
+    radial-gradient(ellipse at 8% 4%,rgba(244,190,198,.24),transparent 28rem),
+    radial-gradient(ellipse at 96% 20%,rgba(198,188,231,.22),transparent 30rem),
+    #faf8f5;
+}
+.dashboard-page:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  opacity:.24;
+  background-image:radial-gradient(#b7a9a8 .65px,transparent .65px);
+  background-size:18px 18px;
+  mask-image:linear-gradient(to bottom,black,transparent 58%);
+}
+.dashboard-page>.container{position:relative;max-width:1240px}
+.dashboard-page .eyebrow{color:#b65e70;letter-spacing:.19em;font-size:10px}
+.dashboard-page h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(42px,5vw,62px);font-weight:500;letter-spacing:-.055em;line-height:1.02;color:#302a35}
+.dashboard-page h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.035em;color:#302a35}
+.dashboard-page .container>div:first-child>div:first-child>p:last-child{font-size:14px;color:#827a83}
+.dashboard-page .container>div:first-child>div:first-child{max-width:660px}
+.dashboard-page .container>div:first-child .btn-primary{
+  min-height:48px;padding-inline:21px;border-radius:14px;
+  background:#302a35;color:#fff9f6;box-shadow:0 8px 20px rgba(48,42,53,.12);
+}
+.dashboard-page .container>div:first-child .btn-primary:hover{background:#514253;transform:translateY(-2px)}
+.dashboard-page .container>div:nth-child(2){
+  position:relative;overflow:hidden;border:1px solid #eee5e4!important;
+  border-radius:18px!important;background:rgba(255,255,255,.76)!important;
+  box-shadow:0 8px 28px rgba(55,42,52,.035);backdrop-filter:blur(12px);
+}
+.dashboard-page .container>div:nth-child(2)>span:first-child{background:#f7e9eb!important;color:#b65e70!important}
+.dashboard-page .container>div:nth-child(2)>span:last-child{background:#edf5ed!important;color:#497451!important}
+.dashboard-page .container>div:nth-child(3){
+  gap:7px;border-color:#e9e2e4;padding-bottom:13px;
+}
+.dashboard-page .container>div:nth-child(3) button{
+  border:1px solid transparent;border-radius:12px;padding:11px 15px;
+}
+.dashboard-page .container>div:nth-child(3) button[aria-current="page"],
+.dashboard-page .container>div:nth-child(3) button:focus-visible{outline:none}
+.dashboard-page .container>div:nth-child(3) button:hover{background:#fff;color:#403643}
+.dashboard-page .container>div:nth-child(3) button.bg-\[\#292638\]{
+  background:#302a35;color:white;box-shadow:0 5px 14px rgba(48,42,53,.12)
+}
+.dashboard-page .soft-card{
+  position:relative;overflow:hidden;border:1px solid #eee7e6;border-radius:19px;
+  background:rgba(255,255,255,.86);box-shadow:0 8px 28px rgba(55,42,52,.035);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.dashboard-page .soft-card:hover{transform:translateY(-2px);border-color:#e3d4d7;box-shadow:0 14px 34px rgba(55,42,52,.07)}
+.dashboard-page .soft-card p:first-child{font-size:12px;font-weight:650;letter-spacing:.01em;color:#837983}
+.dashboard-page .soft-card p:nth-child(2){font-family:Georgia,"Times New Roman",serif;font-size:38px;font-weight:500;letter-spacing:-.04em;color:#302a35}
+.dashboard-page .container>div:nth-child(4){margin-top:34px}
+.dashboard-page .container>div:nth-child(4) h2{font-size:clamp(27px,3vw,36px)}
+.dashboard-page article.group{
+  border:1px solid #eee6e5;border-radius:19px;background:#fff;
+  box-shadow:0 8px 26px rgba(55,42,52,.045);transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease;
+}
+.dashboard-page article.group:hover{transform:translateY(-4px);border-color:#e6d6d8;box-shadow:0 18px 42px rgba(55,42,52,.10)}
+.dashboard-page article.group>div:first-child{border-bottom:1px solid rgba(48,42,53,.06)}
+.dashboard-page article.group>div:last-child{padding:17px}
+.dashboard-page article.group h3{font-family:Georgia,"Times New Roman",serif;font-size:18px;font-weight:600;letter-spacing:-.02em;color:#352e38}
+.dashboard-page article.group .mt-4.inline-flex{min-height:42px;border-radius:11px;background:#f5edef;color:#6d4652;transition:background .2s,color .2s}
+.dashboard-page article.group .mt-4.inline-flex:hover{background:#302a35;color:white}
+.dashboard-page .container>div:nth-child(5){
+  position:relative;overflow:hidden;border:1px solid #4a3e4b;
+  border-radius:24px;background:#302a35;
+  box-shadow:0 18px 45px rgba(48,42,53,.14);
+}
+.dashboard-page .container>div:nth-child(5):after{
+  content:"✳";position:absolute;right:8%;top:-48px;font-size:210px;line-height:1;
+  color:rgba(255,255,255,.045);pointer-events:none;transform:rotate(-12deg)
+}
+.dashboard-page .container>div:nth-child(5) h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.035em}
+.dashboard-page .container>div:nth-child(5) .btn-primary{background:#f3d8d8;color:#3d303b;border-radius:12px}
+.dashboard-page .container>div:nth-child(5) .btn-primary:hover{background:#fff}
+.dashboard-page section.pt-7>h2{font-size:clamp(34px,4vw,46px)}
+.dashboard-page section.pt-7>p:not(.eyebrow){max-width:650px}
+.dashboard-page section.pt-7 .grid{row-gap:22px}
+.dashboard-page .container>p.border-t{border-color:#e9e1e3;color:#8b8289}
+.dashboard-page button:focus-visible,.dashboard-page a:focus-visible{outline:3px solid #d68b9b;outline-offset:3px}
+@media(max-width:700px){
+ .dashboard-page{padding-top:28px;padding-bottom:60px}
+ .dashboard-page .container>div:first-child{align-items:flex-start}
+ .dashboard-page .container>div:first-child>div:last-child{width:100%;justify-content:space-between}
+ .dashboard-page .container>div:nth-child(2){align-items:flex-start}
+ .dashboard-page .container>div:nth-child(3){overflow-x:auto;flex-wrap:nowrap}
+ .dashboard-page .container>div:nth-child(3) button{white-space:nowrap;flex:none}
+ .dashboard-page .soft-card{padding:17px}
+ .dashboard-page article.group{min-width:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .dashboard-page *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}

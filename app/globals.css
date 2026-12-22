@@ -946,7 +946,7 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,
 .creator-page .create-step-link:hover{transform:translateY(-1px);border-color:#d9b9c0;background:#fff5f5}
 .creator-page aside section.soft-card{padding:20px!important;border-radius:18px}
 .creator-page aside section h2{font-family:Georgia,"Times New Roman",serif;font-size:23px;font-weight:500;letter-spacing:-.025em;color:#302a35}
-.creator-page aside input:not([type="file"]):not([type="color"]):not([type="range"]),
+.creator-page aside input:not([type="file"]):not([type="color"]):not([type="range"]):not([type="checkbox"]):not([type="hidden"]),
 .creator-page aside textarea,.creator-page aside select{
   min-height:43px;border-color:#e8dfe1;background:#fffdfa;border-radius:11px;
   transition:border-color .18s ease,box-shadow .18s ease;

@@ -1509,3 +1509,39 @@ html.dark .dashboard-page .container>p.border-t{border-color:#37443a!important;c
 .celebrate-brand-mark{display:grid;width:38px;height:38px;place-items:center;border-radius:3px;background:#334238;color:#f4eadd}
 .celebrate-brand-mark svg{width:30px;height:30px}
 html.dark .celebrate-brand-mark{background:#a16f56;color:#fff}
+
+
+/* Floating glass navigation with a continuously rotating edge light */
+.floating-site-header{position:fixed!important;z-index:1000!important;top:16px!important;left:50%!important;right:auto!important;transform:translateX(-50%);width:min(920px,calc(100% - 32px));height:auto!important;padding:1px;border:0!important;border-radius:999px;background:conic-gradient(from var(--nav-angle,0deg),#272a30 0deg,#272a30 245deg,#7b65ff 285deg,#55d8d0 315deg,#d88bc8 340deg,#272a30 360deg);box-shadow:0 12px 42px #080a1026;animation:celebrate-nav-rotate 8s linear infinite}
+.floating-site-header:before{content:"";position:absolute;inset:-1px;border-radius:inherit;background:inherit;filter:blur(13px);opacity:.38;z-index:-1;pointer-events:none}
+.floating-nav-shell{position:relative;display:flex;align-items:center;justify-content:space-between;gap:22px;min-height:62px;padding:8px 12px 8px 17px;border:1px solid #ffffff12;border-radius:inherit;background:rgba(17,19,23,.94);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);color:#f5f4f1}
+.floating-brand{display:flex;align-items:center;gap:9px;white-space:nowrap;font-size:18px;font-weight:760;letter-spacing:-.8px}
+.floating-brand .celebrate-brand-mark{width:34px;height:34px;background:#293a32;color:#f5eadd}
+.floating-brand .celebrate-brand-mark svg{width:27px;height:27px}
+.floating-brand-dot{color:#d89b83}
+.floating-nav-links{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.5vw,30px);min-width:0}
+.floating-nav-links a,.floating-nav-current{white-space:nowrap;color:#b7b8bd;font-size:12px;font-weight:600;transition:color .2s}
+.floating-nav-links a:hover,.floating-nav-current{color:#fff}
+.floating-nav-actions{display:flex;align-items:center;gap:10px}
+.floating-theme-toggle,.floating-menu-toggle{display:grid;place-items:center;width:35px;height:35px;border:1px solid #ffffff1b;border-radius:50%;background:#ffffff0a;color:#e7e7e9;cursor:pointer}
+.floating-nav-login{padding:0 7px;color:#d4d4d7;font-size:12px;font-weight:650;white-space:nowrap}
+.floating-nav-cta{display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border-radius:999px;background:#f1eee8;color:#20221f;font-size:11px;font-weight:750;white-space:nowrap;transition:background .2s,transform .2s}
+.floating-nav-cta:hover{background:#d9b69f;transform:translateY(-1px)}
+.floating-menu-toggle{display:none}
+.floating-mobile-menu{display:none}
+@property --nav-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes celebrate-nav-rotate{to{--nav-angle:360deg}}
+@media(max-width:760px){
+ .floating-site-header{top:10px!important;width:calc(100% - 20px)}
+ .floating-nav-shell{min-height:56px;padding:7px 9px 7px 12px;gap:8px}
+ .floating-brand{font-size:16px;gap:7px}
+ .floating-brand .celebrate-brand-mark{width:31px;height:31px}
+ .floating-nav-links{display:none}
+ .floating-nav-actions{gap:7px}
+ .floating-nav-login{display:none}
+ .floating-menu-toggle{display:grid}
+ .floating-mobile-menu{position:absolute;top:calc(100% + 10px);left:0;right:0;display:grid;gap:3px;padding:12px;border:1px solid #ffffff20;border-radius:20px;background:rgba(17,19,23,.97);backdrop-filter:blur(22px);box-shadow:0 18px 45px #0004}
+ .floating-mobile-menu a{padding:12px 13px;border-radius:11px;color:#e8e7e4;font-size:13px}
+ .floating-mobile-menu a:hover{background:#ffffff10}
+}
+@media(prefers-reduced-motion:reduce){.floating-site-header{animation:none!important}}

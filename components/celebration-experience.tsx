@@ -184,6 +184,16 @@ export default function CelebrationExperience({ title, recipient, message, occas
         titleCustomizationApplied = true;
       }
       if (recipient && childText.trim() === recipient.trim()) nextStyle = { ...nextStyle, ...elementStyle("recipient") };
+      if (node.type === "figure") {
+        const imageNode = Children.toArray(props.children).find(child => isValidElement(child) && child.type === "img") as React.ReactElement<{src?:string}> | undefined;
+        const momentIndex = imageNode?.props.src ? safePhotos.indexOf(imageNode.props.src) : -1;
+        const moment = momentIndex >= 0 ? moments[momentIndex] : undefined;
+        if (moment) {
+          nextStyle = { ...nextStyle, backgroundColor: moment.background || undefined, color: moment.textColor || undefined };
+          if (moment.layout === "polaroid") nextStyle = { ...nextStyle, padding: "12px 12px 28px", borderRadius: "4px", boxShadow: "0 14px 34px rgba(35,25,30,.18)" };
+          if (moment.layout === "cinematic") nextStyle = { ...nextStyle, padding: "0 0 12px", borderRadius: "14px", overflow: "hidden", boxShadow: "0 18px 40px rgba(35,25,30,.2)" };
+        }
+      }
       return cloneElement(node, { style: nextStyle, children: Children.map(props.children, applyTemplateCustomization) });
     };
     const customizedDesign = Children.map(design, applyTemplateCustomization);

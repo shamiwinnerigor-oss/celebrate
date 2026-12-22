@@ -342,7 +342,7 @@ export default function CreatePage() {
     } finally { setBusy(false); }
   }
 
-  return <main className="min-h-screen bg-[#f8f6f7] pb-16">
+  return <main className="creator-page min-h-screen bg-[#f8f6f7] pb-16">
     <div className="border-b bg-white"><div className="container flex h-[66px] items-center justify-between">
       <Link href="/dashboard" className="flex items-center gap-2 text-sm font-bold text-[#777386]"><ArrowLeft size={16}/> Back to Celebrate</Link>
       <span className="text-sm font-black">Celebration studio <span className="text-[#ff7185]">✦</span></span>

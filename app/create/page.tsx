@@ -68,7 +68,8 @@ const occasionTemplates: Record<string, { id: string; name: string; detail: stri
   ],
 };
 const giftTemplate = { id: "gift-explosion", name: "Open the gift", detail: "Tap a gift box, watch your photos burst out, then explore the full celebration website.", icon: "🎁" };
-const templateOptions = (occasion: string) => [...(occasionTemplates[occasion] || occasionTemplates["just-because"]), giftTemplate];
+const blankTemplate = { id: "blank", name: "Start blank", detail: "Begin with a clean page and build your own design from scratch. No preset layout or decorations.", icon: "＋" };
+const templateOptions = (occasion: string) => [blankTemplate, ...(occasionTemplates[occasion] || occasionTemplates["just-because"]), giftTemplate];
 const messageIdeas: Record<string, string[]> = {
   birthday: ["Today deserves to be as wonderful as you are. Thank you for bringing so much joy into the lives around you.", "Here are a few moments that remind me how special you are. I hope this next chapter is your best one yet.", "More laughter, new adventures, big dreams and little moments worth remembering. Happy birthday!"],
   friendship: ["Some friendships make ordinary days unforgettable. Thank you for all the laughs, conversations and memories.", "No matter how busy life gets, these moments will always mean a lot to me. Here is to many more.", "You have been part of so many of my favourite memories. I am grateful for every one of them."],
@@ -114,7 +115,7 @@ export default function CreatePage() {
   const [message, setMessage] = useState("Some people make the world brighter just by being in it. Today is all about celebrating you and all the wonderful memories still to come.");
   const [occasion, setOccasion] = useState("birthday");
   const [visibility, setVisibility] = useState<"public" | "unlisted" | "private">("public");
-  const [templateId, setTemplateId] = useState("gift-explosion");
+  const [templateId, setTemplateId] = useState("blank");
   const [theme, setTheme] = useState(themes[0]);
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [customization, setCustomization] = useState<Customization>({});
@@ -173,14 +174,14 @@ export default function CreatePage() {
     if (requestedOccasion) setOccasion(requestedOccasion);
     if (requestedTemplate && templateOptions(nextOccasion).some(template => template.id === requestedTemplate)) {
       setTemplateId(requestedTemplate);
-    } else if (requestedOccasion) {
-      setTemplateId("gift-explosion");
+    } else {
+      setTemplateId("blank");
     }
   }, []);
 
   function changeOccasion(value: string) {
     setOccasion(value);
-    setTemplateId("gift-explosion");
+    setTemplateId("blank");
     if (value === "christmas") setTheme(themes[3]);
   }
 
@@ -345,7 +346,7 @@ export default function CreatePage() {
   return <main className="creator-page min-h-screen bg-[#f8f6f7] pb-16">
     <div className="border-b bg-white"><div className="container flex h-[66px] items-center justify-between">
       <Link href="/dashboard" className="flex items-center gap-2 text-sm font-bold text-[#777386]"><ArrowLeft size={16}/> Back to Celebrate</Link>
-      <span className="text-sm font-black">Celebration studio <span className="text-[#ff7185]">✦</span></span>
+      <span className="text-sm font-black">Create your celebration</span>
       <Link href="/dashboard" className="text-sm font-bold text-[#777386]">My celebrations</Link>
     </div></div>
 
@@ -383,7 +384,7 @@ export default function CreatePage() {
           <p className="mt-1 text-xs leading-5 text-[#898493]">These are different page experiences, not just photo arrangements.</p>
           <div className="mt-4 space-y-2">
             {templates.map(t => <button key={t.id} type="button" onClick={() => setTemplateId(t.id)} className={`w-full rounded-2xl border p-3 text-left transition ${templateId === t.id ? "border-[#315d45] bg-[#f0f7f1] ring-1 ring-[#315d45]" : "border-[#eee9ed] bg-white hover:border-[#cfc5ce]"}`}>
-              <div className="flex items-start gap-3"><span className="text-2xl">{t.icon}</span><span className="min-w-0 flex-1"><span className="flex items-center justify-between gap-2 text-sm font-extrabold">{t.name}{templateId === t.id && <Check size={16} className="shrink-0 text-[#315d45]"/>}</span><span className="mt-1 block text-xs leading-5 text-[#817c8b]">{t.detail}</span></span></div>
+              <div className="flex items-start gap-3"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#f5f2f4] text-lg">{t.icon}</span><span className="min-w-0 flex-1"><span className="flex items-center justify-between gap-2 text-sm font-extrabold">{t.name}{templateId === t.id && <Check size={16} className="shrink-0 text-[#315d45]"/>}</span><span className="mt-1 block text-xs leading-5 text-[#817c8b]">{t.detail}</span></span></div>
             </button>)}
           </div>
         </section>

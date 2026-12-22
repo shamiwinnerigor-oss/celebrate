@@ -1158,3 +1158,108 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,
  .preview-copy strong{font-size:28px}
 }
 @media(prefers-reduced-motion:reduce){.template-card,.template-card-action{transition:none!important}}
+
+
+/* Celebrate premium art direction — photographic, editorial, occasion-specific */
+.template-card-preview .preview-shot{background-size:cover!important;background-position:center!important;border:0!important;box-shadow:0 12px 28px rgba(12,15,18,.18)!important}
+.template-card-preview .preview-shot:before{background:linear-gradient(180deg,rgba(8,10,12,.02) 20%,rgba(8,10,12,.44) 100%)!important}
+.template-card-preview .preview-shot:after{display:none}
+.pv-birthday .preview-shot,.pv-gift .preview-shot{background-image:url("https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=900&q=85")!important}
+.pv-memory .preview-shot,.pv-gallery .preview-shot,.pv-ordinary .preview-shot{background-image:url("https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=900&q=85")!important}
+.pv-reveal .preview-shot,.pv-envelope .preview-shot{background-image:url("https://images.unsplash.com/photo-1513151233558-d860c5398176?w=900&q=85")!important}
+.pv-friend-zine .preview-shot,.pv-photo-walk .preview-shot{background-image:url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900&q=85")!important}
+.pv-evergreen .preview-shot,.pv-lights .preview-shot{background-image:url("https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=900&q=85")!important}
+.pv-winter-glass .preview-shot{background-image:url("https://images.unsplash.com/photo-1513297887119-d46091b24bfa?w=900&q=85")!important}
+.pv-academic .preview-shot,.pv-achievement .preview-shot,.pv-award .preview-shot,.pv-progress .preview-shot{background-image:url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=900&q=85")!important}
+.pv-yearbook .preview-shot,.pv-midnight .preview-shot{background-image:url("https://images.unsplash.com/photo-1467810563316-b5476525c0f9?w=900&q=85")!important}
+.pv-timeline .preview-shot{background-image:url("https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=900&q=85")!important}
+.pv-gratitude .preview-shot,.pv-letter .preview-shot{background-image:url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=900&q=85")!important}
+.preview-canvas{padding:24px 25px 20px}
+.preview-copy small{font-size:8px;letter-spacing:.24em}
+.preview-copy strong{font-size:clamp(27px,3.3vw,42px);line-height:.94;letter-spacing:-.065em}
+.template-card-preview .pv-birthday{background:linear-gradient(110deg,rgba(18,20,22,.14),rgba(18,20,22,.04)),#d8c5b4}
+.template-card-preview .pv-memory{background:#e7e0d5}
+.template-card-preview .pv-friend-zine{background:#d9d0c4}
+.template-card-preview .pv-photo-walk{background:#e8e4dc}
+.template-card-preview .pv-evergreen{background:#152b25}
+.template-card-preview .pv-winter-glass{background:#dbe3e5}
+.template-card-preview .pv-lights{background:#18251f}
+.template-card-preview .pv-academic{background:#e2ded5}
+.template-card-preview .pv-achievement,.template-card-preview .pv-midnight{background:#111722}
+.template-card-preview .pv-yearbook{background:#d8d2c7}
+.template-card-preview .pv-timeline{background:#e6ddd4}
+.template-card-preview .pv-gallery{background:#e4ddd3}
+.template-card-preview .pv-gratitude{background:#e1e4d9}
+.template-card-preview .pv-letter{background:#e8ded4}
+.template-card-preview .pv-award{background:#e1d7c8}
+.template-card-preview .pv-progress{background:#dce4df}
+.template-card-preview .pv-ordinary{background:#e4ded3}
+.template-card-preview .pv-envelope{background:#ddd4c9}
+.template-card-preview .pv-gift{background:#d8cfc3}
+
+/* Shared full-page foundation: editorial typography, generous whitespace, real image-led covers */
+.celebration-experience.template-independent{font-family:Inter,ui-sans-serif,system-ui,sans-serif;overflow:hidden}
+.template-independent [class^="tpl-"] h1,.template-independent [class^="tpl-"] h2,.template-independent [class^="tpl-"] h3{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.055em;font-weight:500}
+.template-independent [class^="tpl-"] p{line-height:1.8}
+.template-independent [class^="tpl-"]>span,.template-independent [class^="tpl-"]>small,.template-independent [class^="tpl-"]>p:first-child{letter-spacing:.16em}
+.template-independent [class^="tpl-"] button,.template-independent [class^="tpl-"] a{border-radius:2px!important;letter-spacing:.14em!important;font-size:10px!important;font-weight:700!important;text-transform:uppercase;padding:15px 22px!important}
+.template-independent figure{box-shadow:0 18px 48px rgba(22,20,18,.13)!important}
+.template-independent figure img{filter:saturate(.88) contrast(1.02)}
+.template-independent .tpl-independent-footer{padding:75px 24px 50px;background:#151a19;color:#f4efe6;text-align:center}
+.template-independent .tpl-independent-footer>span{display:none}
+.template-independent .tpl-independent-footer p{font:italic clamp(24px,4vw,40px)/1.2 Georgia,serif;max-width:760px;margin:0 auto 24px}
+.template-independent .tpl-independent-footer small{font-size:9px;letter-spacing:.2em;opacity:.52}
+
+/* Each template gets its own cover art direction and image treatment */
+.template-birthday-confetti .tpl-confetti-hero{background:linear-gradient(90deg,rgba(18,16,17,.78),rgba(18,16,17,.2)),url("https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=2000&q=90") center/cover!important;color:#fff!important;min-height:90vh;padding:12vh 9vw!important;text-align:left!important}
+.template-birthday-confetti .tpl-confetti-hero h1{font-size:clamp(58px,10vw,130px)!important;max-width:900px;line-height:.9!important}
+.template-birthday-confetti .tpl-confetti-cake,.template-birthday-confetti .tpl-confetti-rain{display:none!important}
+.template-birthday-confetti .tpl-confetti-wall{background:#eee8df!important;padding:100px 6vw!important}
+.template-birthday-memory-trail .tpl-memory-hero{background:linear-gradient(90deg,rgba(17,19,18,.76),rgba(17,19,18,.15)),url("https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=2000&q=90") center/cover!important;color:white!important;min-height:92vh;padding:12vh 9vw!important;text-align:left!important}
+.template-birthday-memory-trail .tpl-memory-hero h1{font-size:clamp(56px,9vw,112px)!important}
+.template-birthday-memory-trail .tpl-memory-cover{max-width:460px;margin:45px 0 0!important}
+.template-birthday-surprise .tpl-reveal-hero{background:linear-gradient(90deg,rgba(10,12,13,.82),rgba(10,12,13,.2)),url("https://images.unsplash.com/photo-1513151233558-d860c5398176?w=2000&q=90") center/cover!important;color:#fff!important;min-height:90vh;padding:15vh 9vw!important;text-align:left!important}
+.template-birthday-surprise .tpl-reveal-hero h1{font-size:clamp(60px,10vw,120px)!important}
+.template-birthday-surprise .tpl-reveal-stamp{display:none}
+.template-friendship-scrapbook .tpl-scrapbook-cover{background:linear-gradient(90deg,rgba(20,18,17,.76),rgba(20,18,17,.15)),url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=2000&q=90") center/cover!important;color:#fff!important;min-height:90vh;padding:12vh 8vw!important;text-align:left!important}
+.template-friendship-scrapbook .tpl-scrapbook-cover h1{font-size:clamp(58px,9vw,110px)!important}
+.template-friendship-scrapbook .tpl-scrapbook-stack{display:none!important}
+.template-friendship-photo-walk .tpl-photowalk-cover{background:linear-gradient(90deg,rgba(15,19,18,.8),rgba(15,19,18,.12)),url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=2000&q=90") center/cover!important;color:#fff!important;min-height:88vh;padding:14vh 9vw!important;text-align:left!important}
+.template-friendship-photo-walk .tpl-photowalk-cover h1{font-size:clamp(58px,9vw,112px)!important}
+.template-christmas-tree-orbit .tpl-orbit-cover{background:linear-gradient(90deg,rgba(7,25,19,.82),rgba(7,25,19,.18)),url("https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=2000&q=90") center/cover!important;color:#f7f1e6!important;min-height:95vh;padding:12vh 8vw!important;text-align:left!important}
+.template-christmas-tree-orbit .tpl-orbit-cover h1{font-size:clamp(58px,9vw,112px)!important}
+.template-christmas-tree-orbit .tpl-orbit-cover .christmas-tree{display:none!important}
+.template-christmas-snow-globe .tpl-globe-cover{background:linear-gradient(90deg,rgba(16,27,30,.78),rgba(16,27,30,.1)),url("https://images.unsplash.com/photo-1513297887119-d46091b24bfa?w=2000&q=90") center/cover!important;color:#fff!important;min-height:90vh;padding:12vh 8vw!important;text-align:left!important}
+.template-christmas-snow-globe .tpl-globe{display:none!important}
+.template-christmas-memory-lights .tpl-lights-cover{background:linear-gradient(90deg,rgba(8,22,16,.82),rgba(8,22,16,.15)),url("https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=2000&q=90") center/cover!important;color:#fff!important;min-height:90vh;padding:14vh 8vw!important;text-align:left!important}
+.template-christmas-memory-lights .tpl-light-string{display:none!important}
+.template-graduation-chapters .tpl-grad-chapters{background:linear-gradient(90deg,rgba(12,17,24,.82),rgba(12,17,24,.18)),url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=2000&q=90") center/cover!important;color:#fff!important;min-height:90vh;padding:14vh 9vw!important;text-align:left!important}
+.template-graduation-chapters .tpl-grad-chapters h1{font-size:clamp(58px,9vw,112px)!important}
+.template-graduation-chapters .tpl-grad-seal{display:none!important}
+.template-graduation-spotlight .tpl-spotlight-cover{background:linear-gradient(90deg,rgba(8,12,18,.82),rgba(8,12,18,.2)),url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=2000&q=90") center/cover!important;color:#fff!important;min-height:95vh;padding:12vh 9vw!important;text-align:left!important}
+.template-graduation-spotlight .tpl-spotlight-cover h1{font-size:clamp(64px,10vw,128px)!important}
+.template-graduation-spotlight .tpl-spotlight-rays{display:none!important}
+.template-congrats-spotlight .tpl-congrats-podium{background:linear-gradient(90deg,rgba(15,17,20,.82),rgba(15,17,20,.16)),url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=2000&q=90") center/cover!important;color:#fff!important;min-height:92vh;padding:13vh 9vw!important;text-align:left!important}
+.template-congrats-spotlight .tpl-congrats-podium h1{font-size:clamp(58px,9vw,112px)!important}
+.template-congrats-spotlight .tpl-congrats-medal{display:none!important}
+.template-newyear-midnight .tpl-midnight-cover{background:linear-gradient(90deg,rgba(8,13,27,.85),rgba(8,13,27,.18)),url("https://images.unsplash.com/photo-1467810563316-b5476525c0f9?w=2000&q=90") center/cover!important;color:#fff!important;min-height:95vh;padding:13vh 9vw!important;text-align:left!important}
+.template-newyear-midnight .tpl-midnight-clock{font-size:clamp(78px,13vw,160px)!important;text-align:left!important}
+.template-newyear-midnight .tpl-midnight-stars{display:none!important}
+.template-newyear-yearbook .tpl-yearbook-cover{background:linear-gradient(90deg,rgba(13,16,20,.8),rgba(13,16,20,.16)),url("https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=2000&q=90") center/cover!important;color:#fff!important;min-height:88vh;padding:12vh 9vw!important;text-align:left!important}
+.template-newyear-yearbook .tpl-yearbook-cover h1{font-size:clamp(58px,9vw,110px)!important}
+.template-anniversary-timeline .tpl-anniversary-cover{background:linear-gradient(90deg,rgba(20,13,14,.8),rgba(20,13,14,.12)),url("https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=2000&q=90") center/cover!important;color:#fff!important;min-height:90vh;padding:14vh 9vw!important;text-align:left!important}
+.template-anniversary-timeline .tpl-anniversary-ring,.template-anniversary-timeline .tpl-anniversary-line{display:none!important}
+.template-anniversary-gallery .tpl-anniversary-cover{background:linear-gradient(90deg,rgba(20,13,14,.8),rgba(20,13,14,.12)),url("https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=2000&q=90") center/cover!important;color:#fff!important;min-height:90vh;padding:14vh 9vw!important;text-align:left!important}
+.template-thanks-bloom .tpl-bloom-cover{background:linear-gradient(90deg,rgba(18,26,19,.78),rgba(18,26,19,.12)),url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=2000&q=90") center/cover!important;color:#fff!important;min-height:90vh;padding:14vh 9vw!important;text-align:left!important}
+.template-thanks-bloom .tpl-bloom-flower{display:none!important}
+.template-thanks-story .tpl-thanks-letter{background:linear-gradient(90deg,rgba(18,17,16,.8),rgba(18,17,16,.16)),url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=2000&q=90") center/cover!important;color:#fff!important;min-height:90vh;padding:14vh 9vw!important;text-align:left!important}
+.template-thanks-story .tpl-letter-paper{max-width:560px;margin:50px 0 0!important}
+.template-congrats-journey .tpl-journey-cover{background:linear-gradient(90deg,rgba(12,19,19,.82),rgba(12,19,19,.14)),url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=2000&q=90") center/cover!important;color:#fff!important;min-height:90vh;padding:14vh 9vw!important;text-align:left!important}
+.template-justbecause-moments .tpl-moments-cover{background:linear-gradient(90deg,rgba(18,17,16,.78),rgba(18,17,16,.14)),url("https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=2000&q=90") center/cover!important;color:#fff!important;min-height:90vh;padding:14vh 9vw!important;text-align:left!important}
+.template-justbecause-surprise .tpl-justbecause-envelope{background:linear-gradient(90deg,rgba(18,17,16,.8),rgba(18,17,16,.15)),url("https://images.unsplash.com/photo-1513151233558-d860c5398176?w=2000&q=90") center/cover!important;color:#fff!important;min-height:90vh;padding:14vh 9vw!important;text-align:left!important}
+.template-justbecause-surprise .tpl-justbecause-letter{background:rgba(255,255,255,.94)!important;color:#292522!important}
+@media(max-width:700px){
+ .template-independent [class^="tpl-"]{padding:90px 24px!important}
+ .template-independent [class^="tpl-"] h1{font-size:clamp(44px,13vw,76px)!important}
+ .template-independent .tpl-independent-footer{padding:58px 20px 38px!important}
+}

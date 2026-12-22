@@ -1,38 +1,84 @@
 import Link from "next/link";
-import { ArrowRight, Heart, Image as ImageIcon, Link2, Sparkles, WandSparkles, Gift, Camera, PartyPopper, Flower2, GraduationCap, CalendarHeart } from "lucide-react";
-const occasions=[{name:"Birthday",desc:"Make their day feel unforgettable",emoji:"🎂",bg:"bg-[#fff0e9]",href:"/create?occasion=birthday"},{name:"Friendship",desc:"Celebrate the people who get you",emoji:"🫶",bg:"bg-[#eeeaff]",href:"/create?occasion=friendship"},{name:"Christmas",desc:"Share a little seasonal magic",emoji:"🎄",bg:"bg-[#e5f5ec]",href:"/create?occasion=christmas"},{name:"New Year",desc:"A fresh year, a fresh memory",emoji:"✨",bg:"bg-[#fff5d9]",href:"/create?occasion=new-year"},{name:"Graduation",desc:"Celebrate a big achievement",emoji:"🎓",bg:"bg-[#eaf2ff]",href:"/create?occasion=graduation"},{name:"Anniversary",desc:"Tell your story, beautifully",emoji:"💐",bg:"bg-[#ffeaf0]",href:"/create?occasion=anniversary"}];
-export default function Home(){
- return <main>
-  <section className="relative overflow-hidden pb-20 pt-16 md:pb-28 md:pt-24">
-   <div className="hero-orb right-[-130px] top-[-100px] h-[420px] w-[420px] bg-[#ffe9e7] opacity-70"/><div className="hero-orb bottom-[-180px] left-[-130px] h-[420px] w-[420px] bg-[#eeeaff] opacity-80"/>
-   <div className="container relative grid items-center gap-14 lg:grid-cols-[1.02fr_.98fr]">
-    <div><div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#f1e6e8] bg-white px-4 py-2 text-xs font-bold text-[#7a6871] shadow-sm"><Sparkles size={14} className="text-[#ed7185]"/> A little more personal. A lot more memorable.</div>
-     <h1 className="max-w-[650px] text-[48px] font-black leading-[1.04] tracking-[-3.4px] sm:text-[64px] lg:text-[72px]">Make someone’s day <span className="gradient-text">feel special.</span></h1>
-     <p className="mt-7 max-w-[510px] text-[17px] leading-8 text-[#777386]">Create a beautiful celebration website with your photos, your words and your memories. Share one link. Make it a moment they’ll want to revisit.</p>
-     <div className="mt-9 flex flex-wrap gap-3"><Link href="/create" className="btn-primary">Create your celebration <ArrowRight size={17}/></Link><a href="#how-it-works" className="btn-light">See how it works</a></div>
-     <div className="mt-9 flex items-center gap-3 text-sm text-[#777386]"><div className="flex -space-x-2"><span className="grid h-8 w-8 place-items-center rounded-full border-2 border-white bg-[#ffe0d6]">🎂</span><span className="grid h-8 w-8 place-items-center rounded-full border-2 border-white bg-[#e7e0ff]">💜</span><span className="grid h-8 w-8 place-items-center rounded-full border-2 border-white bg-[#dff3e8]">🎉</span></div><span>Made with memories. Shared with love.</span></div>
-    </div>
-    <div className="relative mx-auto w-full max-w-[540px]">
-     <div className="absolute -left-7 top-12 z-10 rotate-[-8deg] rounded-2xl bg-white p-3 shadow-soft"><div className="grid h-16 w-16 place-items-center rounded-xl bg-[#fff0e9] text-3xl">🎈</div><p className="mt-2 text-center text-[10px] font-bold">Your moment</p></div>
-     <div className="rotate-[2deg] rounded-[30px] border-[8px] border-white bg-[#f8e8e8] p-3 shadow-[0_30px_90px_rgba(71,51,79,.17)]">
-      <div className="overflow-hidden rounded-[20px] bg-[#fff8f2]">
-       <div className="relative h-[290px] overflow-hidden bg-[#f2d7d2] sm:h-[340px]"><img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1000&q=85" alt="Colorful birthday celebration" className="h-full w-full object-cover"/><div className="absolute inset-0 bg-gradient-to-t from-[#392a3a]/70 via-transparent to-transparent"/><div className="absolute bottom-6 left-6 text-white"><p className="text-xs font-bold uppercase tracking-[.22em]">A day just for you</p><h2 className="mt-2 text-4xl font-black tracking-tight">Happy Birthday!</h2></div></div>
-       <div className="p-6 text-center"><div className="text-2xl">✨ 💗 ✨</div><p className="mt-3 text-[19px] font-bold">You make life brighter.</p><p className="mx-auto mt-2 max-w-[290px] text-xs leading-6 text-[#8b8290]">A little collection of moments, smiles and memories — made just for you.</p><div className="mt-5 grid grid-cols-3 gap-2"><div className="h-20 rounded-xl bg-[#f6d9d5]"/><div className="h-20 rounded-xl bg-[#e5def7]"/><div className="h-20 rounded-xl bg-[#f8eac8]"/></div></div>
+import { ArrowRight, ArrowUpRight, Heart, Image as ImageIcon, Link2, Sparkles, WandSparkles, Gift, Camera, PartyPopper, Flower2, GraduationCap, CalendarHeart, Play, Star } from "lucide-react";
+
+const occasions = [
+  { name: "Birthday", note: "Make their day unforgettable", image: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=85", href: "/create?occasion=birthday", number: "01" },
+  { name: "Friendship", note: "For the people who feel like home", image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=85", href: "/create?occasion=friendship", number: "02" },
+  { name: "Anniversary", note: "A story worth celebrating", image: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=85", href: "/create?occasion=anniversary", number: "03" },
+  { name: "Graduation", note: "Mark the moment they earned", image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=85", href: "/create?occasion=graduation", number: "04" },
+  { name: "Christmas", note: "Gather the season's best moments", image: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=900&q=85", href: "/create?occasion=christmas", number: "05" },
+  { name: "Just because", note: "No occasion needed", image: "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=900&q=85", href: "/create?occasion=just-because", number: "06" },
+];
+
+const steps = [
+  { number: "01", icon: ImageIcon, title: "Choose a direction", body: "Start with a design that fits the person and the occasion, or open a completely blank canvas." },
+  { number: "02", icon: WandSparkles, title: "Make it yours", body: "Add your photos and words. Shape the colours, sections and details until it feels personal." },
+  { number: "03", icon: Link2, title: "Send one link", body: "Share a private celebration website that they can open, explore and revisit whenever they like." },
+];
+
+export default function Home() {
+  return <main className="public-home">
+    <section className="public-hero">
+      <div className="public-hero-grain" />
+      <div className="container relative z-10 grid items-center gap-14 py-16 md:py-24 lg:grid-cols-[.92fr_1.08fr]">
+        <div className="max-w-[620px]">
+          <p className="public-kicker"><span /> A more thoughtful way to celebrate</p>
+          <h1 className="public-display mt-7">Some moments deserve <em>more than a message.</em></h1>
+          <p className="public-lead mt-7">Create a beautiful little website filled with photos, stories and details that mean something. Then share it with one simple link.</p>
+          <div className="mt-9 flex flex-wrap items-center gap-3">
+            <Link href="/create" className="public-button">Create a celebration <ArrowUpRight size={17}/></Link>
+            <a href="#how-it-works" className="public-text-link">See how it works <ArrowRight size={16}/></a>
+          </div>
+          <div className="public-proof mt-12"><div className="flex -space-x-2"><span>✦</span><span>♡</span><span>✳</span></div><p>Personal by design. Made to be remembered.</p></div>
+        </div>
+        <div className="public-hero-art">
+          <div className="public-art-label"><span>THE LITTLE THINGS</span><span>VOL. 01 — A CELEBRATION</span></div>
+          <div className="public-art-main">
+            <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1400&q=90" alt="Friends celebrating a special moment"/>
+            <div className="public-art-shade"/>
+            <div className="public-art-copy"><span>A PAGE MADE FOR YOU</span><h2>Here’s to<br/><i>your story.</i></h2><p>All the little moments, in one place.</p></div>
+            <div className="public-art-index">01 <span> / </span> 04</div>
+          </div>
+          <div className="public-art-note"><Heart size={15} fill="currentColor"/> A thoughtful surprise, made personal.</div>
+          <div className="public-art-side">CELEBRATE THE EVERYDAY</div>
+        </div>
       </div>
-     </div>
-     <div className="absolute -bottom-5 -right-2 rotate-[7deg] rounded-2xl bg-white px-5 py-4 shadow-soft"><div className="flex items-center gap-2 text-sm font-bold"><Heart size={16} className="fill-[#ff7185] text-[#ff7185]"/> Made just for you</div><p className="mt-1 text-xs text-[#8c8794]">One link. A thousand feelings.</p></div>
-    </div>
-   </div>
-  </section>
-  <section id="occasions" className="section-pad bg-[#fff9f6]"><div className="container"><div className="mx-auto max-w-[600px] text-center"><p className="eyebrow">Every reason is a good reason</p><h2 className="mt-4 text-4xl font-black tracking-[-1.8px] sm:text-5xl">What are we celebrating?</h2><p className="mt-4 leading-7 text-[#777386]">Big milestones, little traditions and all the moments in between.</p></div>
-   <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{occasions.map((o)=><Link key={o.name} href={o.href} className="template-card soft-card flex items-center gap-5 p-6"><div className={`grid h-[66px] w-[66px] shrink-0 place-items-center rounded-[20px] text-3xl ${o.bg}`}>{o.emoji}</div><div className="min-w-0 flex-1"><h3 className="text-lg font-extrabold">{o.name}</h3><p className="mt-1 text-sm leading-5 text-[#898493]">{o.desc}</p></div><ArrowRight size={18} className="text-[#b2aebb]"/></Link>)}</div>
-   <p className="mt-7 text-center text-sm text-[#898493]">And more — thank yous, congratulations, new beginnings and just-because moments.</p>
-  </div></section>
-  <section id="how-it-works" className="section-pad"><div className="container"><div className="text-center"><p className="eyebrow">Simple to make. Lovely to receive.</p><h2 className="mt-4 text-4xl font-black tracking-[-1.8px] sm:text-5xl">Your story, in three steps.</h2></div><div className="mt-14 grid gap-6 md:grid-cols-3">
-   {[{n:"01",icon:ImageIcon,title:"Choose your look",desc:"Pick an occasion and a design that feels right. Start with a template and make it yours."},{n:"02",icon:WandSparkles,title:"Make it personal",desc:"Add photos, write your message, arrange your memories and bring your page to life."},{n:"03",icon:Link2,title:"Share the moment",desc:"Publish your celebration and send its unique link. They open it and enjoy every section."}].map(s=><div key={s.n} className="rounded-[26px] border border-[#f0edf0] p-8"><div className="flex items-center justify-between"><div className="grid h-14 w-14 place-items-center rounded-2xl bg-[#fff0e9] text-[#e56b7e]"><s.icon size={24}/></div><span className="text-sm font-black text-[#d7d1dc]">{s.n}</span></div><h3 className="mt-7 text-xl font-extrabold">{s.title}</h3><p className="mt-3 leading-7 text-[#817c8b]">{s.desc}</p></div>)}
-  </div></div></section>
-  <section id="inspiration" className="section-pad bg-[#f7f4ff]"><div className="container grid items-center gap-10 lg:grid-cols-2"><div><p className="eyebrow">Not just a card</p><h2 className="mt-4 text-4xl font-black leading-tight tracking-[-1.8px] sm:text-5xl">A little website, made for one special person.</h2><p className="mt-5 max-w-[500px] leading-8 text-[#777386]">Let them scroll through the photos, read your words and relive the moments. Your celebration lives at its own link, ready to open whenever they want.</p><Link href="/create" className="btn-primary mt-8">Make something meaningful <ArrowRight size={17}/></Link></div><div className="grid grid-cols-2 gap-4"><div className="space-y-4 pt-9"><div className="h-52 overflow-hidden rounded-[24px] bg-[#f2d7d2]"><img className="h-full w-full object-cover" src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=600&q=80" alt="Friends celebrating together"/></div><div className="rounded-[24px] bg-white p-6"><p className="text-2xl">💌</p><p className="mt-3 font-bold">Words from the heart</p><p className="mt-1 text-xs leading-5 text-[#898493]">The message only you could write.</p></div></div><div className="space-y-4"><div className="rounded-[24px] bg-[#292638] p-6 text-white"><p className="text-2xl">✦</p><p className="mt-3 font-bold">Every little detail</p><p className="mt-1 text-xs leading-5 text-white/60">Make the whole page feel like them.</p></div><div className="h-56 overflow-hidden rounded-[24px] bg-[#e5def7]"><img className="h-full w-full object-cover" src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=600&q=80" alt="Friends making memories"/></div></div></div></div></section>
-  <section className="px-5 py-20"><div className="container overflow-hidden rounded-[32px] bg-[#292638] px-7 py-16 text-center text-white sm:px-16"><div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-white/10"><PartyPopper size={25}/></div><h2 className="mx-auto mt-6 max-w-[650px] text-4xl font-black tracking-[-1.8px] sm:text-5xl">Someone deserves a moment that feels like them.</h2><p className="mx-auto mt-5 max-w-[480px] leading-7 text-white/65">Bring your photos and your words. We’ll help you turn them into something worth sharing.</p><Link href="/create" className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-4 font-bold text-[#292638]">Create your first celebration <ArrowRight size={17}/></Link></div></section>
-  <footer className="border-t border-[#f0edf0] py-9"><div className="container flex flex-col items-center justify-between gap-4 text-sm text-[#898493] sm:flex-row"><Link href="/" className="text-xl font-black tracking-tight text-[#292638]">celebrate<span className="text-[#ff7185]">.</span></Link><p>Made for the moments that matter. © {new Date().getFullYear()} Celebrate.</p><div className="flex gap-5"><Link href="/sign-in">Log in</Link><Link href="/create">Create</Link></div></div></footer>
- </main>;
+      <div className="public-hero-bottom"><span>CREATE SOMETHING THEY CAN KEEP</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
+
+    <section id="about" className="public-intro section-pad">
+      <div className="container grid gap-10 lg:grid-cols-[.7fr_1.3fr]">
+        <div><p className="public-kicker"><span/> A different kind of greeting</p><p className="public-side-note mt-6">Not another card.<br/>A whole experience.</p></div>
+        <div><h2 className="public-heading">A message is lovely.<br/><em>A world made for them is unforgettable.</em></h2><p className="public-body mt-7 max-w-[650px]">Celebrate turns your feelings into an interactive mini-website. It can be a photo journey, a letter, a timeline or a surprise waiting to be opened. You decide what belongs in it.</p></div>
+      </div>
+    </section>
+
+    <section id="occasions" className="public-occasions section-pad">
+      <div className="container">
+        <div className="public-section-head"><div><p className="public-kicker"><span/> FIND YOUR REASON</p><h2 className="public-heading mt-5">Every occasion has<br/><em>its own feeling.</em></h2></div><p className="public-body max-w-[330px]">Choose a starting point. Your celebration can be as simple or as detailed as you want it to be.</p></div>
+        <div className="public-occasion-grid mt-14">{occasions.map((item) => <Link key={item.name} href={item.href} className="public-occasion-card"><div className="public-occasion-photo"><img src={item.image} alt={item.name + " celebration"}/><span>{item.number}</span><div className="public-occasion-arrow"><ArrowUpRight size={19}/></div></div><div className="public-occasion-meta"><div><h3>{item.name}</h3><p>{item.note}</p></div><ArrowRight size={17}/></div></Link>)}</div>
+        <p className="public-more-occasions">Also made for New Year, thank-yous, congratulations and all the “just because” moments.</p>
+      </div>
+    </section>
+
+    <section id="how-it-works" className="public-process section-pad">
+      <div className="container">
+        <div className="max-w-[620px]"><p className="public-kicker"><span/> MADE TO FEEL EASY</p><h2 className="public-heading mt-5">From a thought<br/><em>to something they can open.</em></h2></div>
+        <div className="public-steps mt-14">{steps.map((step) => <article key={step.number} className="public-step"><div className="public-step-top"><span>{step.number}</span><step.icon size={23}/></div><h3>{step.title}</h3><p>{step.body}</p></article>)}</div>
+      </div>
+    </section>
+
+    <section id="inspiration" className="public-editorial section-pad">
+      <div className="container grid items-center gap-14 lg:grid-cols-2">
+        <div className="public-editorial-image"><img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=1200&q=90" alt="Friends sharing a meaningful moment"/><div className="public-image-caption">THE MEMORIES THAT MAKE US</div><div className="public-image-stamp">made<br/><i>with care</i></div></div>
+        <div><p className="public-kicker"><span/> YOUR SPACE, YOUR STORY</p><h2 className="public-heading mt-5">Every detail can<br/><em>feel like them.</em></h2><p className="public-body mt-7">Choose the look. Add your favourite photographs. Write something only you could say. Arrange the experience in your own way, then share it privately with the people who matter.</p><ul className="public-feature-list mt-8"><li><Camera size={17}/> Your photos and personal messages</li><li><Sparkles size={17}/> Distinct designs for different occasions</li><li><Gift size={17}/> Interactive moments and surprises</li></ul><Link href="/create" className="public-button mt-9">Explore the creator <ArrowUpRight size={17}/></Link></div>
+      </div>
+    </section>
+
+    <section className="public-quote-section"><div className="container"><span className="public-quote-mark">“</span><p>A little effort can turn an ordinary day into a memory someone keeps.</p><span className="public-quote-rule"/></div></section>
+
+    <section className="public-final-cta"><div className="container public-final-inner"><div><p className="public-kicker"><span/> START WITH A FEELING</p><h2 className="public-heading mt-5">Make it personal.<br/><em>Make it Celebrate.</em></h2><p className="public-body mt-5 max-w-[430px]">Your next thoughtful surprise can start right here.</p></div><Link href="/create" className="public-button public-button-light">Create your celebration <ArrowUpRight size={18}/></Link></div></section>
+
+    <footer className="public-footer"><div className="container"><div className="public-footer-top"><Link href="/" className="public-wordmark">celebrate<span>.</span></Link><p>For the moments that deserve a little more.</p><Link href="/create" className="public-footer-cta">Make something meaningful <ArrowUpRight size={16}/></Link></div><div className="public-footer-bottom"><span>© {new Date().getFullYear()} Celebrate. Made for moments that matter.</span><div><Link href="/sign-in">Log in</Link><Link href="/create">Start creating</Link><a href="#about">About</a><a href="#occasions">Occasions</a></div></div></div></footer>
+  </main>;
 }

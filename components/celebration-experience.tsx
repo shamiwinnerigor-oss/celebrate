@@ -177,7 +177,7 @@ export default function CelebrationExperience({ title, recipient, message, occas
     const applyTemplateCustomization = (node: React.ReactNode): React.ReactNode => {
       if (!isValidElement(node)) return node;
       const element = node as React.ReactElement<any>;
-      const props = element.props as { children?: React.ReactNode; style?: React.CSSProperties };
+      const props = element.props as { children?: React.ReactNode; style?: React.CSSProperties; className?: string };
       const childText = Children.toArray(props.children).filter((child): child is string => typeof child === "string").join(" ");
       let nextStyle: React.CSSProperties = { ...(props.style || {}) };
       if (element.type === "h1" && !titleCustomizationApplied) {

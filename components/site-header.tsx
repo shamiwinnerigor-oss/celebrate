@@ -60,7 +60,7 @@ export function SiteHeader() {
   return (
     <header className="site-header sticky top-0 z-50 border-b border-[#f1edf0]/90 bg-[#fffdfa]/90 backdrop-blur-xl">
       <div className="container flex h-[76px] items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 text-[23px] font-black tracking-[-1.2px]">
+        <Link href={signedIn ? "/dashboard" : "/"} className="flex items-center gap-2 text-[23px] font-black tracking-[-1.2px]">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#292638] text-white"><Sparkles size={19} /></span>
           celebrate<span className="text-[#ff7185]">.</span>
         </Link>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X, Sparkles, Moon, Sun, ArrowUpRight } from "lucide-react";
+import { Menu, X, Moon, Sun, ArrowUpRight } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 export function SiteHeader() {
@@ -48,7 +48,7 @@ export function SiteHeader() {
     <header className={`site-header public-site-header sticky top-0 z-50 ${isDashboard ? "workspace-site-header" : ""}`}>
       <div className="container flex h-[78px] items-center justify-between">
         <Link href={signedIn || isDashboard || isCreator ? "/dashboard" : "/"} className="flex items-center gap-2 text-[23px] font-black tracking-[-1.2px]">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#292638] text-white"><Sparkles size={18}/></span>
+          <span className="celebrate-brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M34.7 13.2a16.2 16.2 0 1 0 0 21.6" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round"/><path d="M25.8 15.4c-5.5 0-9.1 3.6-9.1 8.6s3.6 8.6 9.1 8.6c3.3 0 5.8-1.4 7.2-3.7" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round"/><path d="M36.8 5.5v8.1m-4-4h8" stroke="#d8ad8e" strokeWidth="2.4" strokeLinecap="round"/></svg></span>
           celebrate<span className="text-[#d77d80]">.</span>
         </Link>
         {isDashboard ? null : isCreator ? (

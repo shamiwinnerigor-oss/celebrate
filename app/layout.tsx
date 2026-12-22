@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./template-polish.css";
 import { SiteHeader } from "@/components/site-header";
 export const metadata: Metadata = {
   title: "Celebrate — Make every moment worth celebrating",

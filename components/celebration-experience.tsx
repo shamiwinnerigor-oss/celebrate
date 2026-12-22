@@ -185,6 +185,10 @@ export default function CelebrationExperience({ title, recipient, message, occas
         titleCustomizationApplied = true;
       }
       if (recipient && childText.trim() === recipient.trim()) nextStyle = { ...nextStyle, ...elementStyle("recipient") };
+      const templateClass = typeof props.className === "string" ? props.className : "";
+      if (typeof element.type === "string" && /^(header|section|footer)$/.test(element.type) && templateClass.includes("tpl-")) {
+        nextStyle = { ...nextStyle, backgroundColor: "color-mix(in srgb, var(--celebrate-bg) 18%, transparent)" };
+      }
       if (element.type === "figure") {
         const imageNode = Children.toArray(props.children).find(child => isValidElement(child) && child.type === "img") as React.ReactElement<{src?:string}> | undefined;
         const momentIndex = imageNode?.props.src ? safePhotos.indexOf(imageNode.props.src) : -1;

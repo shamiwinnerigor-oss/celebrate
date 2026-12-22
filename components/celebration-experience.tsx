@@ -176,15 +176,16 @@ export default function CelebrationExperience({ title, recipient, message, occas
     let titleCustomizationApplied = false;
     const applyTemplateCustomization = (node: React.ReactNode): React.ReactNode => {
       if (!isValidElement(node)) return node;
-      const props = node.props as { children?: React.ReactNode; style?: React.CSSProperties };
+      const element = node as React.ReactElement<any>;
+      const props = element.props as { children?: React.ReactNode; style?: React.CSSProperties };
       const childText = Children.toArray(props.children).filter((child): child is string => typeof child === "string").join(" ");
       let nextStyle: React.CSSProperties = { ...(props.style || {}) };
-      if (node.type === "h1" && !titleCustomizationApplied) {
+      if (element.type === "h1" && !titleCustomizationApplied) {
         nextStyle = { ...nextStyle, ...elementStyle("title") };
         titleCustomizationApplied = true;
       }
       if (recipient && childText.trim() === recipient.trim()) nextStyle = { ...nextStyle, ...elementStyle("recipient") };
-      if (node.type === "figure") {
+      if (element.type === "figure") {
         const imageNode = Children.toArray(props.children).find(child => isValidElement(child) && child.type === "img") as React.ReactElement<{src?:string}> | undefined;
         const momentIndex = imageNode?.props.src ? safePhotos.indexOf(imageNode.props.src) : -1;
         const moment = momentIndex >= 0 ? moments[momentIndex] : undefined;
@@ -195,8 +196,8 @@ export default function CelebrationExperience({ title, recipient, message, occas
         }
       }
       const nextChildren = Children.map(props.children, applyTemplateCustomization);
-      return typeof node.type === "string"
-        ? cloneElement(node, { style: nextStyle, children: nextChildren })
+      return typeof element.type === "string"
+        ? cloneElement(element, { style: nextStyle, children: nextChildren })
         : cloneElement(node, { children: nextChildren });
     };
     const customizedDesign = Children.map(design, applyTemplateCustomization);

@@ -707,3 +707,42 @@ html.dark main:not(.celebration-experience) .auth-art{background:#211d31}
 .template-independent.gallery-layout-masonry [class*="tpl-"] figure{transform:none!important}
 .template-independent.gallery-layout-polaroid [class*="tpl-"] figure{transform:rotate(-1.5deg)}
 .template-independent .tpl-memory-timeline article,.template-independent .tpl-photo-walk article,.template-independent .tpl-grad-book article,.template-independent .tpl-anniversary-line article,.template-independent .tpl-journey-steps article{min-width:0}
+
+
+/* Just-because surprise: a quiet, letter-first experience, distinct from the birthday reveal. */
+.tpl-justbecause-envelope{padding:100px 22px 110px;text-align:center;background:#f1e8dc;color:#4c433c}
+.tpl-justbecause-envelope>span,.tpl-justbecause-envelope>p:first-of-type{font:10px Arial,sans-serif;letter-spacing:.22em}
+.tpl-justbecause-envelope h1{font:italic clamp(55px,9vw,105px) Georgia,serif;margin:35px auto;max-width:900px}
+.tpl-justbecause-open{margin:35px auto 0;padding:17px 28px;border:1px solid #8c7764;background:transparent;color:#4c433c;font:800 10px Arial,sans-serif;letter-spacing:.18em;cursor:pointer;transition:background .25s,color .25s}
+.tpl-justbecause-open:hover{background:#4c433c;color:#f1e8dc}
+.tpl-justbecause-letter{max-width:680px;max-height:0;overflow:hidden;opacity:0;margin:0 auto;padding:0 38px;background:#fffdf7;color:#4c433c;text-align:left;box-shadow:0 18px 50px #44382b1a;transition:max-height .65s ease,opacity .45s ease,margin .45s ease,padding .45s ease}
+.tpl-justbecause-letter.is-open{max-height:600px;opacity:1;margin:35px auto 0;padding:42px 38px}
+.tpl-justbecause-letter>span{font:800 10px Arial;letter-spacing:.2em;color:#a17c62}
+.tpl-justbecause-letter p{font:italic clamp(20px,3vw,27px)/1.7 Georgia;white-space:pre-line;margin:20px 0}
+.tpl-justbecause-letter b{font:italic 16px Georgia}
+.tpl-justbecause-reasons{padding:85px 7vw;background:#e2e8df;color:#39473c}
+.tpl-justbecause-reasons h2{text-align:center;font:italic clamp(35px,5vw,55px) Georgia;margin-bottom:45px}
+.tpl-justbecause-reasons>div{max-width:1000px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tpl-justbecause-reasons figure{background:#fbfaf4;padding:10px 10px 20px;box-shadow:0 14px 35px #28372a18}
+.tpl-justbecause-reasons img{height:260px}.tpl-justbecause-reasons figcaption{padding:14px 4px 0;font:italic 16px Georgia;text-align:center}
+.tpl-justbecause-ending{padding:55px 20px;text-align:center;background:#39473c;color:#e9ecdf;font:10px Arial;letter-spacing:.2em}
+.tpl-justbecause-ending span{display:block;font:40px Georgia;color:#d2a7a1;margin-top:20px}
+
+/* Congratulations spotlight: a medal-and-podium visual system, not the graduation stage. */
+.tpl-congrats-podium{padding:90px 22px 100px;text-align:center;background:radial-gradient(ellipse at 50% 28%,#fff0bd,#d9a85b 58%,#8a603c);color:#39291f}
+.tpl-congrats-medal{width:150px;height:150px;margin:0 auto 45px;border:5px double #6c4b2c;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:54px;color:#6c4b2c;box-shadow:0 0 0 12px #fff5,0 20px 45px #50351f25}
+.tpl-congrats-medal span{font:800 9px/1.4 Arial;letter-spacing:.15em}
+.tpl-congrats-podium>small{font:800 10px Arial;letter-spacing:.23em}
+.tpl-congrats-podium h1{font:900 clamp(60px,10vw,125px)/.9 Arial;letter-spacing:-.07em;margin:32px auto 18px}
+.tpl-congrats-podium h2{font:italic clamp(25px,4vw,40px) Georgia;margin-bottom:35px}
+.tpl-congrats-feature{width:min(520px,85vw);height:380px;margin:0 auto;padding:12px;background:#fff9e9;box-shadow:0 25px 65px #50351f38;transform:rotate(-1deg)}
+.tpl-congrats-feature img{height:100%}.tpl-congrats-podium>p{font:italic 19px Georgia;margin:35px auto 0}
+.tpl-congrats-gallery{padding:85px 7vw;background:#f5efe2;color:#453629}
+.tpl-congrats-gallery h2{text-align:center;font:italic 45px Georgia;margin-bottom:45px}
+.tpl-congrats-gallery>div{max-width:1050px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tpl-congrats-gallery figure{padding:9px;background:white;box-shadow:0 14px 35px #4937211c}
+.tpl-congrats-gallery img{height:240px}.tpl-congrats-gallery figcaption{text-align:center;padding:12px 3px;font:italic 14px Georgia}
+.tpl-congrats-note{padding:90px 12%;text-align:center;background:#34271f;color:#f8e9c9}
+.tpl-congrats-note>span,.tpl-congrats-note>b{font:800 10px Arial;letter-spacing:.2em}
+.tpl-congrats-note p{font:italic clamp(22px,4vw,35px)/1.6 Georgia;margin:28px auto;white-space:pre-line}
+@media(max-width:700px){.tpl-justbecause-reasons>div,.tpl-congrats-gallery>div{grid-template-columns:1fr 1fr}.tpl-congrats-feature{height:280px}}

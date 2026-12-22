@@ -852,3 +852,25 @@ html.dark main:not(.celebration-experience) .auth-art{background:#211d31}
 @media(prefers-reduced-motion:reduce){
  .dashboard-page *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+/* Explicit dashboard component hooks */
+.dashboard-welcome{padding:8px 0 5px}
+.dashboard-account{min-height:70px;padding:13px 17px!important}
+.dashboard-tabs{margin-top:34px!important}
+.dashboard-tabs button{font-size:13px;letter-spacing:.005em}
+.dashboard-stats{margin-top:22px!important}
+.dashboard-stats .soft-card{min-height:118px;padding:20px 22px}
+.dashboard-section-heading{margin-top:39px!important}
+.dashboard-section-heading h2{font-size:clamp(28px,3vw,36px)!important}
+.dashboard-cta{margin-top:38px!important;padding:30px 32px!important}
+.dashboard-cta:after{content:"✳";position:absolute;right:8%;top:-48px;font-size:210px;line-height:1;color:rgba(255,255,255,.045);pointer-events:none;transform:rotate(-12deg)}
+.dashboard-cta h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(25px,3vw,32px);font-weight:500;letter-spacing:-.035em}
+.dashboard-cta .btn-primary{background:#f3d8d8;color:#3d303b;border-radius:12px}
+.dashboard-cta .btn-primary:hover{background:#fff}
+@media(max-width:700px){
+ .dashboard-welcome{gap:20px}
+ .dashboard-account{gap:10px}
+ .dashboard-stats .soft-card{min-height:100px}
+ .dashboard-cta{padding:24px!important}
+}

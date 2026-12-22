@@ -666,3 +666,38 @@ html.dark main:not(.celebration-experience) .auth-art{background:#211d31}
  .tpl-memory-cover{height:290px}.tpl-yearbook-feature img{height:290px}
 }
 @media(prefers-reduced-motion:reduce){.tpl-midnight-clock span{animation:none}}
+
+
+/* Shared customization layer for every independent mini-site template. */
+.template-independent{isolation:isolate;background-repeat:no-repeat;background-size:cover}
+.template-independent>.celebrate-decorations,.template-independent>.ambient-effect{position:absolute;inset:0;min-height:100%;height:100%;pointer-events:none}
+.template-independent>.celebrate-decorations{z-index:20}
+.template-independent>.ambient-effect{z-index:19}
+.template-independent>header,.template-independent>section,.template-independent>footer{position:relative;z-index:1}
+.template-independent .tpl-independent-footer{position:relative;z-index:2}
+.template-independent .tpl-confetti-hero button,.template-independent .tpl-reveal-hero button{cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+.template-independent .tpl-confetti-hero button:hover,.template-independent .tpl-reveal-hero button:hover{transform:translateY(-2px);box-shadow:0 12px 28px #0002}
+.template-independent .tpl-confetti-hero button:focus-visible,.template-independent .tpl-reveal-hero button:focus-visible{outline:3px solid var(--celebrate-accent);outline-offset:4px}
+.template-independent .tpl-independent-footer span{color:var(--celebrate-accent)}
+.template-independent .tpl-independent-footer p{color:inherit}
+.template-independent [class*="tpl-"] figure{transition:transform .28s ease,box-shadow .28s ease}
+.template-independent [class*="tpl-"] figure:hover{z-index:3;box-shadow:0 20px 42px #17131b24}
+.template-independent [class*="tpl-"] figure img{transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .55s}
+.template-independent [class*="tpl-"] figure:hover img{transform:scale(1.035)}
+.template-independent .tpl-confetti-note p,.template-independent .tpl-reveal-message,.template-independent .tpl-scrapbook-letter p,.template-independent .tpl-memory-end h2,.template-independent .tpl-walk-end,.template-independent .tpl-orbit-note p,.template-independent .tpl-globe-footer,.template-independent .tpl-lights-story>p,.template-independent .tpl-grad-end p,.template-independent .tpl-spotlight-message,.template-independent .tpl-midnight-wish p,.template-independent .tpl-yearbook-note,.template-independent .tpl-anniversary-note p,.template-independent .tpl-anniversary-quote p,.template-independent .tpl-journey-finish p,.template-independent .tpl-moments-note p{white-space:pre-line}
+.template-independent.gallery-layout-polaroid [class*="tpl-"] figure{padding:12px 12px 34px!important;border:1px solid #eee8dc;box-shadow:0 16px 36px #21162720}
+.template-independent.gallery-layout-polaroid [class*="tpl-"] figure figcaption{text-align:center;font:italic 15px Georgia,serif}
+.template-independent.gallery-layout-cinematic [class*="tpl-"] figure img{height:clamp(260px,34vw,440px)!important;max-height:none}
+.template-independent.gallery-layout-masonry .tpl-scrapbook-pages>div,.template-independent.gallery-layout-masonry .tpl-confetti-wall>div,.template-independent.gallery-layout-masonry .tpl-spotlight-gallery>div,.template-independent.gallery-layout-masonry .tpl-yearbook-grid>div,.template-independent.gallery-layout-masonry .tpl-thanks-proof>div,.template-independent.gallery-layout-masonry .tpl-globe-memories>div,.template-independent.gallery-layout-masonry .tpl-orbit-gallery>div,.template-independent.gallery-layout-masonry .tpl-bloom-garden>div{display:block;columns:3 220px;column-gap:22px}
+.template-independent.gallery-layout-masonry [class*="tpl-"] figure{display:inline-block;width:100%;margin:0 0 24px;break-inside:avoid}
+.template-independent.gallery-layout-masonry [class*="tpl-"] figure img{height:auto;max-height:420px;aspect-ratio:4/5}
+.template-independent.gallery-layout-cinematic .tpl-confetti-wall>div,.template-independent.gallery-layout-cinematic .tpl-scrapbook-pages>div,.template-independent.gallery-layout-cinematic .tpl-yearbook-grid>div,.template-independent.gallery-layout-cinematic .tpl-thanks-proof>div{grid-template-columns:1fr 1fr}
+.template-independent .tpl-memory-timeline article img,.template-independent .tpl-photo-walk article img,.template-independent .tpl-grad-book article img,.template-independent .tpl-anniversary-line article img,.template-independent .tpl-journey-steps article img{object-fit:cover}
+.template-independent .tpl-reveal-hero button{min-height:48px}
+.template-independent .tpl-globe{isolation:isolate}
+.template-independent .tpl-globe img{position:relative;z-index:2}
+@media(max-width:700px){
+ .template-independent.gallery-layout-masonry .tpl-scrapbook-pages>div,.template-independent.gallery-layout-masonry .tpl-confetti-wall>div,.template-independent.gallery-layout-masonry .tpl-spotlight-gallery>div,.template-independent.gallery-layout-masonry .tpl-yearbook-grid>div,.template-independent.gallery-layout-masonry .tpl-thanks-proof>div,.template-independent.gallery-layout-masonry .tpl-globe-memories>div,.template-independent.gallery-layout-masonry .tpl-orbit-gallery>div,.template-independent.gallery-layout-masonry .tpl-bloom-garden>div{columns:2 145px}
+ .template-independent.gallery-layout-cinematic .tpl-confetti-wall>div,.template-independent.gallery-layout-cinematic .tpl-scrapbook-pages>div,.template-independent.gallery-layout-cinematic .tpl-yearbook-grid>div,.template-independent.gallery-layout-cinematic .tpl-thanks-proof>div{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.template-independent [class*="tpl-"] figure,.template-independent [class*="tpl-"] figure img{transition:none!important}}

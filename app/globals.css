@@ -484,3 +484,185 @@ html.dark main:not(.celebration-experience) select{background:#171621;color:#f4f
 html.dark main:not(.celebration-experience) .create-step-link{background:#242231;color:#d9d3e1;border-color:#393446}
 html.dark main:not(.celebration-experience) .create-preview-window{background:#171621}
 html.dark main:not(.celebration-experience) .auth-art{background:#211d31}
+
+
+/* Independent visual systems for the individual celebration mini-sites. */
+.template-independent{min-height:100vh;overflow:hidden;font-family:Georgia,serif}
+.template-independent img{display:block;width:100%;height:100%;object-fit:cover}
+.template-independent figure{margin:0}.template-independent figure figcaption{padding:12px 4px;font-size:13px}
+.template-empty-photo{display:grid;place-items:center;min-height:180px;background:color-mix(in srgb,var(--celebrate-accent) 13%,var(--celebrate-bg));font-size:50px}
+.template-independent-footer{text-align:center;padding:70px 22px 50px;font:12px Arial,sans-serif;letter-spacing:.13em}
+.template-independent-footer span{display:block;font-size:28px;color:var(--celebrate-accent);margin-bottom:16px}
+.template-independent-footer p{font:italic clamp(20px,3vw,34px)/1.5 Georgia,serif;letter-spacing:0;max-width:760px;margin:0 auto 20px}
+.template-independent-footer small{font-size:9px;letter-spacing:.18em;opacity:.65}
+
+/* Confetti party poster */
+.tpl-confetti-hero{min-height:720px;padding:90px 24px;text-align:center;display:flex;align-items:center;flex-direction:column;justify-content:center;background:radial-gradient(circle at 50% 42%,#fff5b9,transparent 38%),linear-gradient(145deg,#ff6f7d,#ffb45f 55%,#ffda75);color:#5b2037}
+.tpl-confetti-rain{font:40px Arial;color:#fff9}.tpl-confetti-hero>p{font:800 11px Arial;letter-spacing:.28em}
+.tpl-confetti-hero h1{font:900 clamp(65px,12vw,150px)/.85 Arial;letter-spacing:-.09em;text-transform:uppercase;margin:35px 0}
+.tpl-confetti-hero h1 em{font:italic 400 clamp(60px,10vw,120px) Georgia;color:white;text-transform:none}
+.tpl-confetti-cake{font-size:80px}.tpl-confetti-hero button{margin-top:28px;border:0;border-radius:99px;background:#5b2037;color:white;padding:17px 28px;font:800 10px Arial;letter-spacing:.16em}
+.tpl-confetti-wall{padding:90px 5vw;background:#fff8e9;color:#542b3b}.tpl-confetti-wall h2{text-align:center;font:italic clamp(38px,6vw,70px) Georgia}
+.tpl-confetti-wall>div{max-width:1100px;margin:45px auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tpl-confetti-wall figure{background:white;padding:10px;box-shadow:0 12px 35px #7d34451c}.tpl-confetti-wall img{height:260px}
+.tpl-confetti-note{padding:95px 12%;text-align:center;background:#5b2037;color:white}.tpl-confetti-note span{font:800 10px Arial;letter-spacing:.2em;color:#ffd66d}.tpl-confetti-note p{font:italic clamp(24px,4vw,42px)/1.5 Georgia;max-width:850px;margin:30px auto}
+
+/* Birthday memory trail */
+.tpl-memory-hero{padding:110px 8vw 85px;background:#e8e2d5;color:#28251f}.tpl-memory-hero small,.tpl-memory-timeline article b{font:700 10px Arial;letter-spacing:.2em}
+.tpl-memory-hero h1{font:500 clamp(55px,10vw,120px)/.9 Georgia;max-width:900px;margin:38px 0}.tpl-memory-hero>p{font:italic 21px Georgia}
+.tpl-memory-cover{width:min(620px,85%);height:420px;margin:60px auto 0;transform:rotate(-2deg);padding:12px;background:white;box-shadow:0 25px 70px #30271e25}
+.tpl-memory-timeline{padding:95px 8vw;background:#f6f3ed;color:#2d2924}.tpl-memory-timeline h2{text-align:center;font:italic clamp(40px,6vw,70px) Georgia;margin-bottom:75px}
+.tpl-memory-timeline article{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:35px;max-width:1000px;margin:0 auto 70px}
+.tpl-memory-timeline article.right{direction:rtl}.tpl-memory-timeline article.right>*{direction:ltr}.tpl-memory-timeline article b{color:#a36c4f}.tpl-memory-timeline article img{height:290px}
+.tpl-memory-timeline article h3{font:italic 30px Georgia}.tpl-memory-timeline article p{font:14px/1.8 Arial}
+.tpl-memory-end{padding:100px 12%;background:#b8c3a7;text-align:center;color:#263528}.tpl-memory-end>p{font:800 10px Arial;letter-spacing:.22em}.tpl-memory-end h2{font:italic clamp(24px,4vw,42px)/1.5 Georgia}
+
+/* Surprise reveal */
+.tpl-reveal-hero{min-height:660px;padding:95px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle,#fff1c9,#f6b6a8 55%,#9f7db2);color:#482d48}
+.tpl-reveal-hero>span,.tpl-reveal-hero>p{font:800 10px Arial;letter-spacing:.22em}.tpl-reveal-hero h1{font:italic clamp(58px,10vw,120px) Georgia;margin:35px 0}
+.tpl-reveal-hero button{border:0;border-radius:8px;padding:18px 26px;background:#482d48;color:white;font:800 10px Arial;letter-spacing:.15em}
+.tpl-reveal-message{max-width:650px;margin:30px auto 0;padding:25px;background:#fff9;border:1px solid white;font:italic 23px/1.5 Georgia}
+.tpl-reveal-gallery{padding:95px 7vw;background:#f8f0e8;display:flex;flex-wrap:wrap;justify-content:center;gap:32px;color:#513c4c}
+.tpl-reveal-stamp{width:100%;text-align:center;font:800 10px Arial;letter-spacing:.2em}.tpl-reveal-gallery figure{width:min(260px,42%);padding:10px 10px 25px;background:white;box-shadow:0 16px 40px #33203922}
+.tpl-reveal-gallery img{height:240px}.tpl-reveal-gallery figcaption{text-align:center;font-style:italic}.tpl-reveal-footer{text-align:center;padding:48px;background:#482d48;color:white;font:800 10px Arial;letter-spacing:.2em}
+
+/* Friendship scrapbook */
+.tpl-scrapbook-cover{padding:95px 22px 75px;text-align:center;background:#e8dfc9;color:#51483b}.tpl-scrapbook-cover>span,.tpl-scrapbook-cover>p{font:italic 18px Georgia}
+.tpl-scrapbook-cover h1{font:italic clamp(60px,10vw,120px) Georgia;margin:30px 0}.tpl-scrapbook-stack{position:relative;width:min(430px,80vw);height:340px;margin:50px auto 0;padding:12px;background:white;box-shadow:10px 15px 0 #c6b99d;transform:rotate(-3deg)}
+.tpl-scrapbook-stack span{position:absolute;bottom:12px;left:0;right:0;font:800 10px Arial;letter-spacing:.2em}
+.tpl-scrapbook-pages{padding:85px 7vw;background:#d7e0d2;color:#3c4b3e}.tpl-scrapbook-pages h2{text-align:center;font:italic 50px Georgia}
+.tpl-scrapbook-pages>div{max-width:1050px;margin:50px auto;display:grid;grid-template-columns:repeat(3,1fr);gap:35px}
+.tpl-scrapbook-pages figure{position:relative;background:white;padding:12px 12px 38px;box-shadow:0 12px 30px #293c2b25;transform:rotate(2deg)}
+.tpl-scrapbook-pages figure:nth-child(even){transform:rotate(-3deg);margin-top:30px}.tpl-scrapbook-pages img{height:230px}.tpl-scrapbook-pages figcaption{text-align:center;font:italic 16px Georgia}
+.tpl-scrapbook-letter{padding:95px 12%;background:#f7f0df;color:#51483b;text-align:center}.tpl-scrapbook-letter span{font:800 10px Arial;letter-spacing:.2em}.tpl-scrapbook-letter p{font:italic clamp(22px,4vw,38px)/1.6 Georgia}.tpl-scrapbook-letter b{font:11px Arial}
+
+/* Friendship photo walk */
+.tpl-photowalk-cover{min-height:620px;padding:105px 8vw;display:flex;flex-direction:column;justify-content:center;background:#1f3435;color:#e9e5d7}
+.tpl-photowalk-cover small{letter-spacing:.25em;font:10px Arial}.tpl-photowalk-cover h1{font:500 clamp(60px,10vw,130px)/.9 Georgia;max-width:900px;margin:38px 0}
+.tpl-photowalk-cover p{font:italic 22px Georgia}.tpl-photowalk-cover a{margin-top:30px;color:#d5bd82;font:800 10px Arial;letter-spacing:.2em}
+.tpl-photo-walk{padding:70px 7vw;background:#e9e5d8;color:#273638}.tpl-photo-walk article{max-width:1100px;margin:0 auto 90px;display:grid;grid-template-columns:1.2fr .8fr;gap:7vw;align-items:center}
+.tpl-photo-walk article.walk-right{grid-template-columns:.8fr 1.2fr}.tpl-photo-walk article.walk-right img{order:2}.tpl-photo-walk img{height:480px}
+.tpl-photo-walk article small{font:800 10px Arial;letter-spacing:.2em;color:#9b7744}.tpl-photo-walk article h2{font:italic clamp(35px,5vw,60px) Georgia}.tpl-photo-walk article p{font:14px/1.8 Arial}
+.tpl-walk-end{padding:95px 12%;text-align:center;background:#1f3435;color:#e9e5d7;font:italic clamp(24px,4vw,40px)/1.5 Georgia}
+
+/* Christmas tree orbit */
+.tpl-orbit-cover{min-height:680px;padding:75px 20px;text-align:center;background:radial-gradient(ellipse at 50% 45%,#315b50,#102b2c 75%);color:#f5e7bb}
+.tpl-orbit-cover>span,.tpl-orbit-cover>a{font:800 10px Arial;letter-spacing:.2em}.tpl-orbit-cover h1{font:italic clamp(55px,9vw,105px) Georgia;margin:30px}
+.tpl-orbit-cover .christmas-tree{margin:40px auto;transform:scale(1.2)}.tpl-orbit-cover a{color:#f5e7bb}
+.tpl-orbit-gallery{padding:85px 6vw;background:#e8eee5;color:#183b34}.tpl-orbit-gallery h2{text-align:center;font:italic 45px Georgia}
+.tpl-orbit-gallery>div{display:flex;justify-content:center;flex-wrap:wrap;gap:22px;margin:40px auto;max-width:1100px}.tpl-orbit-gallery figure{width:220px;text-align:center}
+.tpl-orbit-gallery img{height:220px;border-radius:50%;border:8px solid white;box-shadow:0 12px 30px #123c3025}.tpl-orbit-note{padding:85px 12%;text-align:center;background:#143832;color:#f5e7bb}
+.tpl-orbit-note p{font:italic 28px/1.6 Georgia}.tpl-orbit-note span{font:10px Arial;letter-spacing:.2em}
+
+/* Christmas snow globe */
+.tpl-globe-cover{min-height:730px;padding:85px 20px;text-align:center;background:linear-gradient(#dcecf5,#7c9eb7);color:#173b52}
+.tpl-globe-cover>small{font:800 10px Arial;letter-spacing:.2em}.tpl-globe-cover h1{font:500 clamp(55px,9vw,105px) Georgia;margin:30px}
+.tpl-globe{width:min(440px,82vw);aspect-ratio:1;border-radius:50%;margin:35px auto 25px;border:12px solid #ffffff9c;box-shadow:inset 0 0 70px #fff9,0 35px 70px #234c6b55;background:radial-gradient(circle at 30% 20%,#fff9,transparent 30%),linear-gradient(#b9d6e7,#567f9a);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.tpl-globe img{width:55%;height:55%;border-radius:50%;border:6px solid white}.tpl-globe>span{position:absolute;bottom:14%;color:white;font:italic 20px Georgia}.tpl-globe-snow{position:absolute;top:12%;color:white;font-size:20px;z-index:1}
+.tpl-globe-memories{padding:80px 7vw;background:#f2f7f9;color:#25495d}.tpl-globe-memories h2{text-align:center;font:italic 45px Georgia}
+.tpl-globe-memories>div{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;max-width:1100px;margin:40px auto}.tpl-globe-memories img{height:220px;border-radius:120px 120px 8px 8px}
+.tpl-globe-footer{padding:85px 12%;text-align:center;background:#315d78;color:white;font:italic 26px/1.6 Georgia}
+
+/* Christmas memory lights */
+.tpl-lights-cover{min-height:620px;padding:120px 20px;text-align:center;background:#152b25;color:#f4e7bf}
+.tpl-light-string{font-size:clamp(24px,5vw,55px);color:#f4d78d;text-shadow:0 0 18px #ffe6a5;margin-bottom:70px}
+.tpl-lights-cover small{font:10px Arial;letter-spacing:.25em}.tpl-lights-cover h1{font:italic clamp(55px,9vw,110px) Georgia;margin:35px}
+.tpl-lights-story{padding:85px 7vw;background:#e8e5d8;color:#31463a}.tpl-lights-story>p{max-width:750px;margin:0 auto 55px;text-align:center;font:italic 28px/1.6 Georgia}
+.tpl-lights-story>div{max-width:1000px;margin:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:50px}.tpl-lights-story figure{position:relative}
+.tpl-lights-story img{height:330px;border-radius:4px}.tpl-bulb{position:absolute;z-index:1;top:-25px;left:50%;color:#e9b84e;text-shadow:0 0 18px #e9b84e;font-size:35px}
+.tpl-lights-footer{padding:55px;text-align:center;background:#152b25;color:#f4e7bf;font:10px Arial;letter-spacing:.2em}
+
+/* Graduation chapter book */
+.tpl-grad-chapters{padding:105px 8vw;text-align:center;background:#e9e3d6;color:#242a2c}.tpl-grad-chapters small{font:10px Arial;letter-spacing:.22em}
+.tpl-grad-chapters h1{font:500 clamp(55px,10vw,125px) Georgia;margin:35px}.tpl-grad-seal{width:180px;height:180px;border:2px solid #a88448;border-radius:50%;margin:50px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#a88448;font-size:40px}
+.tpl-grad-seal b{font:800 10px/1.5 Arial;letter-spacing:.1em}.tpl-grad-chapters>p{font:italic 22px Georgia}
+.tpl-grad-book{padding:85px 8vw;background:white;color:#242a2c}.tpl-grad-book>h2{text-align:center;font:italic 45px Georgia;margin-bottom:60px}
+.tpl-grad-book article{display:grid;grid-template-columns:60px 1fr 1fr;align-items:center;gap:35px;max-width:1000px;margin:0 auto 50px}.tpl-grad-book article>b{font:italic 40px Georgia;color:#b18b4c}
+.tpl-grad-book img{height:270px}.tpl-grad-book article small{font:10px Arial;letter-spacing:.2em}.tpl-grad-book article h3{font:italic 30px Georgia}
+.tpl-grad-end{padding:95px 12%;text-align:center;background:#27333a;color:#f4e9d5}.tpl-grad-end span{font:10px Arial;letter-spacing:.2em}.tpl-grad-end p{font:italic 25px/1.6 Georgia}
+
+/* Spotlight achievement stage */
+.tpl-spotlight-cover{min-height:730px;padding:95px 20px;text-align:center;background:radial-gradient(ellipse at 50% 40%,#8d6a3d,#211b27 65%);color:#fff0ca}
+.tpl-spotlight-rays{font-size:45px;color:#e6c477}.tpl-spotlight-cover small,.tpl-spotlight-cover>span{font:10px Arial;letter-spacing:.25em}
+.tpl-spotlight-cover h1{font:500 clamp(65px,12vw,145px) Georgia;margin:30px}.tpl-spotlight-photo{width:min(380px,75vw);height:370px;margin:30px auto;border:10px solid #e6c477;box-shadow:0 0 70px #e6c47766}
+.tpl-spotlight-cover h2{font:italic 30px Georgia}.tpl-spotlight-gallery{padding:85px 7vw;background:#f3eee4;color:#302a30}.tpl-spotlight-gallery h2{text-align:center;font:italic 42px Georgia}
+.tpl-spotlight-gallery>div{max-width:1000px;margin:40px auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.tpl-spotlight-gallery img{height:250px}
+.tpl-spotlight-message{padding:95px 12%;text-align:center;background:#211b27;color:#fff0ca;font:italic 27px/1.6 Georgia}
+
+/* New Year midnight */
+.tpl-midnight-cover{min-height:730px;padding:95px 20px;text-align:center;background:radial-gradient(ellipse at 50% 30%,#384a78,#11172d 70%);color:white}
+.tpl-midnight-stars{font-size:35px;color:#f5d78b;margin-bottom:65px}.tpl-midnight-cover small{font:10px Arial;letter-spacing:.2em}
+.tpl-midnight-clock{font:200 130px/1 Arial;letter-spacing:-.1em;color:#f6d88c;margin:40px}.tpl-midnight-clock span{animation:tplBlink 1s steps(2) infinite}
+@keyframes tplBlink{50%{opacity:.25}}.tpl-midnight-cover h1{font:italic clamp(50px,8vw,95px) Georgia}.tpl-midnight-cover a{display:inline-block;margin-top:30px;color:#f6d88c;font:10px Arial;letter-spacing:.2em}
+.tpl-midnight-recap{padding:85px 7vw;background:#e8e8ef;color:#202840}.tpl-midnight-recap h2{text-align:center;font:italic 45px Georgia}
+.tpl-midnight-recap>div{max-width:1000px;margin:40px auto;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.tpl-midnight-recap img{height:240px;border-radius:4px}
+.tpl-midnight-wish{padding:95px 12%;text-align:center;background:#11172d;color:#f6d88c}.tpl-midnight-wish span{font:10px Arial;letter-spacing:.2em}.tpl-midnight-wish p{font:italic 25px/1.6 Georgia}
+
+/* Yearbook publication */
+.tpl-yearbook-cover{padding:85px 8vw;background:#e9e2d5;color:#2b3434;text-align:center}.tpl-yearbook-cover small{font:10px Arial;letter-spacing:.25em}
+.tpl-yearbook-cover h1{font:900 clamp(60px,10vw,120px)/.9 Arial;letter-spacing:-.07em;margin:35px}.tpl-yearbook-cover>p{font:italic 20px Georgia}
+.tpl-yearbook-feature{width:min(520px,85vw);margin:50px auto 0;border:1px solid #333;padding:12px}.tpl-yearbook-feature img{height:380px}
+.tpl-yearbook-feature b{display:block;padding:15px;font:10px Arial;letter-spacing:.2em}
+.tpl-yearbook-grid{padding:85px 7vw;background:#f6f3ec;color:#303837}.tpl-yearbook-grid h2{text-align:center;font:italic 45px Georgia}
+.tpl-yearbook-grid>div{max-width:1100px;margin:45px auto;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.tpl-yearbook-grid article{border-top:1px solid #a9a69d;padding-top:14px}
+.tpl-yearbook-grid img{height:220px}.tpl-yearbook-grid article>b{font:10px Arial;color:#9d7047}.tpl-yearbook-grid h3{font:italic 23px Georgia}
+.tpl-yearbook-note{padding:85px 12%;background:#2b3434;color:#f6f3ec;text-align:center;font:italic 25px/1.6 Georgia}
+
+/* Anniversary timeline */
+.tpl-anniversary-cover{padding:110px 20px;text-align:center;background:#e9d9d1;color:#563e3d}.tpl-anniversary-cover small{font:10px Arial;letter-spacing:.22em}
+.tpl-anniversary-cover h1{font:italic clamp(55px,9vw,110px) Georgia;margin:35px}.tpl-anniversary-ring{font:110px/1 Georgia;color:#a77d6d}.tpl-anniversary-cover p{font:italic 20px Georgia}
+.tpl-anniversary-line{padding:85px 8vw;background:#f8f1e9;color:#563e3d}.tpl-anniversary-line h2{text-align:center;font:italic 45px Georgia;margin-bottom:60px}
+.tpl-anniversary-line article{max-width:900px;margin:0 auto 60px;display:grid;grid-template-columns:55px 1fr 1fr;gap:30px;align-items:center;border-bottom:1px solid #ddc9bd;padding-bottom:35px}
+.tpl-anniversary-line article>span{font:italic 28px Georgia;color:#b78376}.tpl-anniversary-line img{height:250px}.tpl-anniversary-line h3{font:italic 28px Georgia}
+.tpl-anniversary-note{padding:95px 12%;text-align:center;background:#563e3d;color:#f8e9dc}.tpl-anniversary-note p{font:italic 27px/1.6 Georgia}.tpl-anniversary-note b{font:10px Arial;letter-spacing:.2em}
+
+/* Anniversary editorial gallery */
+.tpl-anniversary-editorial{min-height:650px;padding:75px 8vw;display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center;background:#e7e0d6;color:#342d2b}
+.tpl-anniversary-editorial small{font:10px Arial;letter-spacing:.2em}.tpl-anniversary-editorial h1{font:italic clamp(55px,8vw,100px) Georgia}.tpl-anniversary-editorial p{font:italic 20px Georgia}.tpl-anniversary-editorial img{height:480px}
+.tpl-anniversary-mosaic{padding:85px 7vw;background:#f8f5ef;color:#342d2b}.tpl-anniversary-mosaic h2{text-align:center;font:italic 45px Georgia}
+.tpl-anniversary-mosaic>div{max-width:1100px;margin:45px auto;columns:3 220px;column-gap:18px}.tpl-anniversary-mosaic figure{break-inside:avoid;margin-bottom:18px}.tpl-anniversary-mosaic img{height:auto;max-height:400px}
+.tpl-anniversary-quote{padding:95px 12%;text-align:center;background:#342d2b;color:#f8f5ef}.tpl-anniversary-quote span{font:100px Georgia;color:#c59a82}.tpl-anniversary-quote p{font:italic clamp(25px,4vw,40px)/1.5 Georgia}
+
+/* Botanical gratitude */
+.tpl-bloom-cover{padding:95px 20px;text-align:center;background:#e8eee1;color:#465a46}.tpl-bloom-flower{font-size:110px;color:#c17f8d;line-height:1.2}.tpl-bloom-flower span{font-size:55px;vertical-align:top}
+.tpl-bloom-cover small{font:10px Arial;letter-spacing:.2em}.tpl-bloom-cover h1{font:italic clamp(55px,9vw,105px) Georgia;margin:35px}.tpl-bloom-cover p{font:italic 20px Georgia}
+.tpl-bloom-garden{padding:85px 7vw;background:#f4f1e7;color:#465a46;text-align:center}.tpl-bloom-garden>p{max-width:760px;margin:0 auto 50px;font:italic 25px/1.6 Georgia}
+.tpl-bloom-garden>div{display:flex;flex-wrap:wrap;justify-content:center;gap:25px}.tpl-bloom-garden figure{width:220px;padding:12px;background:white;border-radius:48% 48% 8px 8px;box-shadow:0 15px 35px #4c69401c}
+.tpl-bloom-garden img{height:210px;border-radius:50%}.tpl-bloom-end{padding:55px;text-align:center;background:#465a46;color:#f4f1e7;font:10px Arial;letter-spacing:.2em}.tpl-bloom-end span{font-size:30px;margin-left:10px}
+
+/* Thank-you letter */
+.tpl-thanks-letter{padding:105px 10vw;background:#e9e1d5;color:#493c35;text-align:center}.tpl-thanks-letter>span{font:10px Arial;letter-spacing:.25em}
+.tpl-thanks-letter h1{font:italic clamp(55px,9vw,105px) Georgia;margin:35px}.tpl-thanks-letter>p{font:italic 22px Georgia}
+.tpl-letter-paper{max-width:720px;margin:50px auto 0;padding:50px 8%;background:#fffdf7;box-shadow:0 20px 60px #42352a1c;text-align:left;white-space:pre-wrap;font:italic 21px/1.9 Georgia}
+.tpl-letter-paper b{display:block;margin-top:30px;font-size:15px}
+.tpl-thanks-proof{padding:85px 7vw;background:#f6f2e9;color:#493c35}.tpl-thanks-proof h2{text-align:center;font:italic 45px Georgia}
+.tpl-thanks-proof>div{max-width:1000px;margin:45px auto;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.tpl-thanks-proof img{height:250px}
+
+/* Achievement journey */
+.tpl-journey-cover{padding:105px 8vw;background:#e5e9f0;color:#273a55;text-align:center}.tpl-journey-cover small{font:10px Arial;letter-spacing:.2em}
+.tpl-journey-cover h1{font:900 clamp(55px,9vw,110px)/.95 Arial;letter-spacing:-.06em;margin:35px}.tpl-journey-path{display:flex;justify-content:center;align-items:center;gap:18px;font:800 12px Arial;letter-spacing:.2em;color:#b47c38;margin:45px 0}
+.tpl-journey-path span{font-size:25px}.tpl-journey-cover p{font:italic 20px Georgia}.tpl-journey-steps{padding:75px 8vw;background:#f7f8fa;color:#273a55}
+.tpl-journey-steps article{max-width:950px;margin:0 auto 60px;display:grid;grid-template-columns:65px 1fr 1fr;align-items:center;gap:30px}
+.tpl-journey-marker{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#273a55;color:white;font:20px Georgia}
+.tpl-journey-steps img{height:270px}.tpl-journey-steps small{font:10px Arial;letter-spacing:.18em;color:#b47c38}.tpl-journey-steps h2{font:italic 30px Georgia}
+.tpl-journey-finish{padding:95px 12%;background:#273a55;color:white;text-align:center}.tpl-journey-finish span{font:10px Arial;letter-spacing:.2em}.tpl-journey-finish p{font:italic 26px/1.6 Georgia}
+
+/* Spontaneous moments pinboard */
+.tpl-moments-cover{padding:95px 20px;text-align:center;background:#f6e7d7;color:#58433a}.tpl-moments-cover>span{font:10px Arial;letter-spacing:.2em}
+.tpl-moments-cover h1{font:italic clamp(55px,9vw,100px) Georgia;margin:30px}.tpl-moments-cover p{font:italic 20px Georgia}
+.tpl-moments-hero{width:min(470px,85vw);height:400px;margin:45px auto 0;padding:12px;background:white;box-shadow:0 15px 45px #65432c22;transform:rotate(2deg)}
+.tpl-moments-board{padding:85px 7vw;background:#e9e5da;color:#58433a}.tpl-moments-board h2{text-align:center;font:italic 45px Georgia}
+.tpl-moments-board>div{max-width:1100px;margin:45px auto;display:grid;grid-template-columns:repeat(4,1fr);gap:25px}
+.tpl-moments-board figure{background:white;padding:8px 8px 30px;box-shadow:0 10px 30px #4e38251c;transform:rotate(-2deg)}
+.tpl-moments-board figure:nth-child(3n){transform:rotate(3deg);margin-top:25px}.tpl-moments-board img{height:180px}.tpl-moments-board figcaption{text-align:center;font:italic 14px Georgia}
+.tpl-moments-note{padding:85px 12%;text-align:center;background:#f6e7d7;color:#58433a}.tpl-moments-note p{font:italic 27px/1.6 Georgia}.tpl-moments-note span{font:10px Arial;letter-spacing:.2em}
+
+@media(max-width:700px){
+ .tpl-confetti-wall>div,.tpl-scrapbook-pages>div,.tpl-spotlight-gallery>div,.tpl-midnight-recap>div,.tpl-yearbook-grid>div,.tpl-thanks-proof>div{grid-template-columns:1fr 1fr}
+ .tpl-memory-timeline article,.tpl-grad-book article,.tpl-anniversary-line article,.tpl-journey-steps article{grid-template-columns:1fr;gap:15px}
+ .tpl-memory-timeline article.right{direction:ltr}.tpl-photo-walk article,.tpl-photo-walk article.walk-right,.tpl-anniversary-editorial{grid-template-columns:1fr;gap:25px}
+ .tpl-photo-walk article.walk-right img{order:0}.tpl-photo-walk img,.tpl-anniversary-editorial img{height:330px}
+ .tpl-globe-memories>div{grid-template-columns:1fr 1fr}.tpl-lights-story>div{grid-template-columns:1fr}.tpl-moments-board>div{grid-template-columns:1fr 1fr}
+ .tpl-memory-cover{height:290px}.tpl-yearbook-feature img{height:290px}
+}
+@media(prefers-reduced-motion:reduce){.tpl-midnight-clock span{animation:none}}

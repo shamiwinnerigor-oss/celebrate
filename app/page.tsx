@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Heart, Image as ImageIcon, Link2, Sparkles, WandSparkles, Gift, Camera, PartyPopper, Flower2, GraduationCap, CalendarHeart, Play, Star } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Heart, Image as ImageIcon, Link2, Sparkles, WandSparkles, Gift, Camera } from "lucide-react";
 
 const occasions = [
   { name: "Birthday", note: "Make their day unforgettable", image: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=85", href: "/create?occasion=birthday", number: "01" },

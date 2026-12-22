@@ -194,7 +194,10 @@ export default function CelebrationExperience({ title, recipient, message, occas
           if (moment.layout === "cinematic") nextStyle = { ...nextStyle, padding: "0 0 12px", borderRadius: "14px", overflow: "hidden", boxShadow: "0 18px 40px rgba(35,25,30,.2)" };
         }
       }
-      return cloneElement(node, { style: nextStyle, children: Children.map(props.children, applyTemplateCustomization) });
+      const nextChildren = Children.map(props.children, applyTemplateCustomization);
+      return typeof node.type === "string"
+        ? cloneElement(node, { style: nextStyle, children: nextChildren })
+        : cloneElement(node, { children: nextChildren });
     };
     const customizedDesign = Children.map(design, applyTemplateCustomization);
     const independentDecorations = decorations.map((item: any) => <span key={item.id} className={"celebrate-decoration decoration-"+(item.motion||"none")} style={{left:item.x+"%",top:item.y+"%",color:item.color,fontSize:item.size+"px",opacity:(Number(item.opacity)||85)/100,transform:"translate(-50%,-50%) rotate("+(Number(item.rotate)||0)+"deg)"}}>{item.symbol}</span>);

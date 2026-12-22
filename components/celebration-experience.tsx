@@ -135,7 +135,7 @@ export default function CelebrationExperience({ title, recipient, message, occas
   if (templateId !== "gift-explosion") {
     const photo = (index: number) => safePhotos[index % Math.max(1, safePhotos.length)];
     const image = (index: number, className = "") => photo(index)
-      ? <img className={className} src={photo(index)} alt={moments[index]?.title || ("Celebration memory " + (index + 1))} style={elementStyle("gallery-"+(index+1))} loading="lazy" decoding="async" />
+      ? <img className={className} src={photo(index)} alt={moments[index]?.title || ("Celebration memory " + (index + 1))} style={customization["cover-photo-"+(index+1)] ? elementStyle("cover-photo-"+(index+1)) : elementStyle("gallery-"+(index+1))} loading="lazy" decoding="async" />
       : <div className={className + " template-empty-photo"}>{ornaments[index % ornaments.length]}</div>;
     const photoSet = safePhotos.map((src, i) => ({ src, i }));
     let design: React.ReactNode;
@@ -226,6 +226,9 @@ export default function CelebrationExperience({ title, recipient, message, occas
       }
       let momentDescription = "";
       if (element.type === "figure") {
+        if (galleryLayout === "polaroid") nextStyle = { ...nextStyle, padding: "12px 12px 28px", borderRadius: "4px", background: "#fffdf8", boxShadow: "0 14px 34px rgba(35,25,30,.18)" };
+        else if (galleryLayout === "cinematic") nextStyle = { ...nextStyle, padding: "0 0 12px", borderRadius: "14px", overflow: "hidden", boxShadow: "0 18px 40px rgba(35,25,30,.2)" };
+        else if (galleryLayout === "masonry") nextStyle = { ...nextStyle, breakInside: "avoid", alignSelf: "start" };
         const imageNode = Children.toArray(props.children).find(child => isValidElement(child) && child.type === "img") as React.ReactElement<{src?:string}> | undefined;
         const momentIndex = imageNode?.props.src ? safePhotos.indexOf(imageNode.props.src) : -1;
         const moment = momentIndex >= 0 ? moments[momentIndex] : undefined;
@@ -247,7 +250,7 @@ export default function CelebrationExperience({ title, recipient, message, occas
     const customizedDesign = Children.map(design, applyTemplateCustomization);
     const independentDecorations = decorations.map((item: any) => <span key={item.id} className={"celebrate-decoration decoration-"+(item.motion||"none")} style={{left:item.x+"%",top:item.y+"%",color:item.color,fontSize:item.size+"px",opacity:(Number(item.opacity)||85)/100,transform:"translate(-50%,-50%) rotate("+(Number(item.rotate)||0)+"deg)"}}>{item.symbol}</span>);
     const independentParticles = ambientEffect !== "none" ? Array.from({length:particleCount},(_,i)=><i key={i} style={{left:((i*47.73+11)%100)+"%",top:((i*31.17+7)%100)+"%",animationDelay:(-((i*1.73)%17))+"s",animationDuration:((ambientEffect==="snow"?[18,13,9][effectSpeed-1]:[24,16,10][effectSpeed-1])+(i%7)*.7)+"s"}}>{ambientEffect==="snow"?"❄":ambientEffect==="butterflies"?"🦋":ambientEffect==="petals"?(i%2===0?"✿":"❀"):""}</i>) : null;
-    return <div className={"celebration-experience template-" + templateId + " template-independent gallery-layout-"+galleryLayout} style={{"--celebrate-bg":themeBg,"--celebrate-ink":themeInk,"--celebrate-accent":themeAccent,...customBackgroundStyle,backgroundColor:background.mode==="solid"?(background.color||themeBg):themeBg,color:themeInk,position:"relative"} as React.CSSProperties}>
+    return <div className={"celebration-experience template-" + templateId + " template-independent gallery-layout-"+galleryLayout} style={{"--celebrate-bg":background.mode === "solid" ? (background.color || themeBg) : background.mode === "gradient" ? (background.from || themeBg) : themeBg,"--celebrate-ink":themeInk,"--celebrate-accent":themeAccent,...customBackgroundStyle,backgroundColor:background.mode==="solid"?(background.color||themeBg):themeBg,color:themeInk,position:"relative"} as React.CSSProperties}>
       {decorations.length>0&&<div className="celebrate-decorations" aria-hidden="true">{independentDecorations}</div>}
       {ambientEffect!=="none"&&<div className={"ambient-effect ambient-"+ambientEffect+" intensity-"+effectIntensity+" speed-"+effectSpeed} aria-hidden="true">{independentParticles}</div>}
       {music && <BackgroundMusicPlayer music={music} />}
@@ -255,7 +258,7 @@ export default function CelebrationExperience({ title, recipient, message, occas
       <footer className="tpl-independent-footer"><span>✦　♡　✦</span><p>{ending}</p><small>{creatorName ? "MADE FOR YOU BY "+creatorName.toUpperCase()+" · " : ""}MADE WITH CELEBRATE</small></footer>
     </div>;
   }
-  return <div className={`celebration-experience ${isChristmas ? "christmas-experience" : ""} ${hasCustomBackground ? "has-custom-background" : ""} occasion-${occasion} template-${templateId}`} style={{ "--celebrate-bg": themeBg, "--celebrate-ink": themeInk, "--celebrate-accent": themeAccent, ...customBackgroundStyle } as React.CSSProperties}>
+  return <div className={`celebration-experience ${isChristmas ? "christmas-experience" : ""} ${hasCustomBackground ? "has-custom-background" : ""} occasion-${occasion} template-${templateId}`} style={{ "--celebrate-bg": background.mode === "solid" ? (background.color || themeBg) : background.mode === "gradient" ? (background.from || themeBg) : themeBg, "--celebrate-ink": themeInk, "--celebrate-accent": themeAccent, ...customBackgroundStyle } as React.CSSProperties}>
     <div className="celebrate-decorations" aria-hidden="true">{decorations.map((item: any) => <span key={item.id} className={"celebrate-decoration decoration-"+(item.motion||"none")} style={{left:item.x+"%",top:item.y+"%",color:item.color,fontSize:item.size+"px",opacity:(Number(item.opacity)||85)/100,transform:"translate(-50%,-50%) rotate("+(Number(item.rotate)||0)+"deg)"}}>{item.symbol}</span>)}</div>
     {ambientEffect!=="none" && <div className={"ambient-effect ambient-"+ambientEffect+" intensity-"+effectIntensity+" speed-"+effectSpeed} aria-hidden="true">{Array.from({length:particleCount},(_,i)=><i key={i} style={{left:((i*47.73+11)%100)+"%",top:((i*31.17+7)%100)+"%",animationDelay:(-((i*1.73)%17))+"s",animationDuration:((ambientEffect==="snow"?[18,13,9][effectSpeed-1]:[24,16,10][effectSpeed-1])+(i%7)*.7)+"s",["--drift" as any]:(((i*37)%150)-75)+"px",["--sway" as any]:(((i*19)%80)-40)+"px"} as React.CSSProperties}>{ambientEffect==="snow"?"❄":ambientEffect==="butterflies"?"🦋":ambientEffect==="petals"?(i%2===0?"✿":"❀"):""}</i>)}</div>}<div className="celebrate-atmosphere" aria-hidden="true">{Array.from({ length: 18 }, (_, i) => <i key={i} style={{ left: `${(i * 43) % 100}%`, top: `${(i * 31) % 100}%`, animationDelay: `${(i % 7) * -.8}s`, animationDuration: `${8 + (i % 6)}s` }} />)}</div>\n    {isChristmas && <div className="snowfall" aria-hidden="true">{Array.from({ length: 28 }, (_, i) => <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i % 9) * -1.7}s`, animationDuration: `${9 + (i % 7)}s`, opacity: .35 + (i % 5) * .12 }} />)}</div>}
     {music && <BackgroundMusicPlayer music={music} />}

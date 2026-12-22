@@ -822,18 +822,14 @@ html.dark main:not(.celebration-experience) .auth-art{background:#211d31}
 .dashboard-page article.group h3{font-family:Georgia,"Times New Roman",serif;font-size:18px;font-weight:600;letter-spacing:-.02em;color:#352e38}
 .dashboard-page article.group .mt-4.inline-flex{min-height:42px;border-radius:11px;background:#f5edef;color:#6d4652;transition:background .2s,color .2s}
 .dashboard-page article.group .mt-4.inline-flex:hover{background:#302a35;color:white}
-.dashboard-page .container>div:nth-child(5){
+.dashboard-cta{
   position:relative;overflow:hidden;border:1px solid #4a3e4b;
   border-radius:24px;background:#302a35;
   box-shadow:0 18px 45px rgba(48,42,53,.14);
 }
-.dashboard-page .container>div:nth-child(5):after{
-  content:"✳";position:absolute;right:8%;top:-48px;font-size:210px;line-height:1;
-  color:rgba(255,255,255,.045);pointer-events:none;transform:rotate(-12deg)
-}
-.dashboard-page .container>div:nth-child(5) h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.035em}
-.dashboard-page .container>div:nth-child(5) .btn-primary{background:#f3d8d8;color:#3d303b;border-radius:12px}
-.dashboard-page .container>div:nth-child(5) .btn-primary:hover{background:#fff}
+.dashboard-cta h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.035em}
+.dashboard-cta .btn-primary{background:#f3d8d8;color:#3d303b;border-radius:12px}
+.dashboard-cta .btn-primary:hover{background:#fff}
 .dashboard-page section.pt-7>h2{font-size:clamp(34px,4vw,46px)}
 .dashboard-page section.pt-7>p:not(.eyebrow){max-width:650px}
 .dashboard-page section.pt-7 .grid{row-gap:22px}

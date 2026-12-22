@@ -189,20 +189,25 @@ export default function CelebrationExperience({ title, recipient, message, occas
       if (typeof element.type === "string" && /^(header|section|footer)$/.test(element.type) && templateClass.includes("tpl-")) {
         nextStyle = { ...nextStyle, backgroundColor: "color-mix(in srgb, var(--celebrate-bg) 18%, transparent)" };
       }
+      let momentDescription = "";
       if (element.type === "figure") {
         const imageNode = Children.toArray(props.children).find(child => isValidElement(child) && child.type === "img") as React.ReactElement<{src?:string}> | undefined;
         const momentIndex = imageNode?.props.src ? safePhotos.indexOf(imageNode.props.src) : -1;
         const moment = momentIndex >= 0 ? moments[momentIndex] : undefined;
         if (moment) {
           nextStyle = { ...nextStyle, backgroundColor: moment.background || undefined, color: moment.textColor || undefined };
+          momentDescription = typeof moment.description === "string" ? moment.description.trim() : "";
           if (moment.layout === "polaroid") nextStyle = { ...nextStyle, padding: "12px 12px 28px", borderRadius: "4px", boxShadow: "0 14px 34px rgba(35,25,30,.18)" };
           if (moment.layout === "cinematic") nextStyle = { ...nextStyle, padding: "0 0 12px", borderRadius: "14px", overflow: "hidden", boxShadow: "0 18px 40px rgba(35,25,30,.2)" };
         }
       }
-      const nextChildren = Children.map(props.children, applyTemplateCustomization);
+      const mappedChildren = Children.map(props.children, applyTemplateCustomization);
+      const nextChildren = momentDescription
+        ? [...(mappedChildren ? Children.toArray(mappedChildren) : []), <small key="moment-note" className="template-moment-description">{momentDescription}</small>]
+        : mappedChildren;
       return typeof element.type === "string"
         ? cloneElement(element, { style: nextStyle, children: nextChildren })
-        : cloneElement(node, { children: nextChildren });
+        : cloneElement(element, { children: nextChildren });
     };
     const customizedDesign = Children.map(design, applyTemplateCustomization);
     const independentDecorations = decorations.map((item: any) => <span key={item.id} className={"celebrate-decoration decoration-"+(item.motion||"none")} style={{left:item.x+"%",top:item.y+"%",color:item.color,fontSize:item.size+"px",opacity:(Number(item.opacity)||85)/100,transform:"translate(-50%,-50%) rotate("+(Number(item.rotate)||0)+"deg)"}}>{item.symbol}</span>);

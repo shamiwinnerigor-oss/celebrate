@@ -1,5 +1,5 @@
 "use client";
-import { Children, cloneElement, isValidElement, useEffect, useMemo, useState } from "react";
+import { Children, cloneElement, isValidElement, useEffect, useMemo, useRef, useState } from "react";
 
 type Props = {
   title: string; recipient: string; message: string; occasion: string; relationship?: string; creatorName?: string;
@@ -17,6 +17,32 @@ function Tree() {
     <span className="tree-garland garland-one" /><span className="tree-garland garland-two" /><span className="tree-garland garland-three" />
     {["#f7d77b", "#d96b65", "#e9eee2", "#d7b5d9", "#f7d77b", "#d96b65"].map((c, i) => <i key={i} className={`tree-bauble bauble-${i + 1}`} style={{ background: c }} />)}
     <span className="tree-present present-one" /><span className="tree-present present-two" />
+  </div>;
+}
+
+function BackgroundMusicPlayer({ music }: { music: { name?: string; artist?: string; provider?: "jamendo" | "youtube"; videoId?: string; audioUrl?: string; watchUrl?: string } }) {
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [error, setError] = useState("");
+  const [youtubeOpen, setYoutubeOpen] = useState(false);
+  useEffect(() => { setPlaying(false); setError(""); setYoutubeOpen(false); if (audioRef.current) { audioRef.current.pause(); audioRef.current.currentTime = 0; } }, [music.audioUrl, music.videoId]);
+  async function togglePlayback() {
+    setError("");
+    if (music.provider === "jamendo" && music.audioUrl && audioRef.current) {
+      if (audioRef.current.paused) { try { await audioRef.current.play(); setPlaying(true); } catch { setPlaying(false); setError("Playback was blocked. Tap play again or open the track on Jamendo."); } }
+      else { audioRef.current.pause(); setPlaying(false); }
+      return;
+    }
+    if (music.provider === "youtube" && music.videoId) { setYoutubeOpen(value => !value); setPlaying(value => !value); }
+  }
+  return <div className="celebrate-background-audio" style={{ position: "fixed", right: 18, bottom: 18, zIndex: 1000, display: "flex", alignItems: "center", gap: 10, maxWidth: "min(360px, calc(100vw - 28px))", padding: "10px 14px", borderRadius: 999, background: "rgba(25, 31, 29, .94)", color: "#fff", boxShadow: "0 12px 36px rgba(0,0,0,.24)", backdropFilter: "blur(14px)" }}>
+    {music.provider === "jamendo" && music.audioUrl && <audio ref={audioRef} src={music.audioUrl} preload="none" loop onEnded={() => setPlaying(false)} onPause={() => setPlaying(false)} onPlay={() => setPlaying(true)} />}
+    <span aria-hidden="true" style={{ color: "#d8c49b", fontSize: 18 }}>♫</span>
+    <span style={{ minWidth: 0, flex: 1 }}><strong style={{ display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontSize: 12 }}>{music.name || "Celebration soundtrack"}</strong><small style={{ display: "block", opacity: .72, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontSize: 10 }}>{music.artist || (music.provider === "jamendo" ? "Jamendo" : "YouTube")}{playing ? " · Playing" : " · Background music"}</small></span>
+    <button type="button" onClick={togglePlayback} aria-label={playing ? "Pause background music" : "Play background music"} style={{ flexShrink: 0, border: "1px solid rgba(255,255,255,.3)", borderRadius: 999, padding: "8px 13px", color: "#fff", fontSize: 11, fontWeight: 700 }}>{playing ? "Pause" : "Play"}</button>
+    {music.watchUrl && <a href={music.watchUrl} target="_blank" rel="noreferrer" style={{ color: "#e6d8b9", fontSize: 10, textDecoration: "underline" }}>Source</a>}
+    {error && <span role="status" style={{ position: "absolute", right: 0, bottom: "calc(100% + 8px)", width: 250, padding: 8, borderRadius: 8, background: "#fff", color: "#7a3540", fontSize: 11 }}>{error}</span>}
+    {music.provider === "youtube" && youtubeOpen && music.videoId && <div style={{ position: "fixed", right: 18, bottom: 76, width: "min(340px, calc(100vw - 36px))", aspectRatio: "16 / 9", overflow: "hidden", borderRadius: 12, background: "#000", boxShadow: "0 12px 36px rgba(0,0,0,.3)" }}><iframe title={music.name || "Celebration soundtrack"} src={"https://www.youtube-nocookie.com/embed/" + music.videoId + "?autoplay=1&controls=1"} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen style={{ width: "100%", height: "100%", border: 0 }} /></div>}
   </div>;
 }
 
@@ -224,7 +250,7 @@ export default function CelebrationExperience({ title, recipient, message, occas
     return <div className={"celebration-experience template-" + templateId + " template-independent gallery-layout-"+galleryLayout} style={{"--celebrate-bg":themeBg,"--celebrate-ink":themeInk,"--celebrate-accent":themeAccent,...customBackgroundStyle,backgroundColor:background.mode==="solid"?(background.color||themeBg):themeBg,color:themeInk,position:"relative"} as React.CSSProperties}>
       {decorations.length>0&&<div className="celebrate-decorations" aria-hidden="true">{independentDecorations}</div>}
       {ambientEffect!=="none"&&<div className={"ambient-effect ambient-"+ambientEffect+" intensity-"+effectIntensity+" speed-"+effectSpeed} aria-hidden="true">{independentParticles}</div>}
-      {music && <section className="celebrate-music"><div><span className="music-note">♫</span><div><strong>{music.name||"Celebration soundtrack"}</strong><small>{music.artist||"Music"}</small></div></div>{music.provider==="jamendo"&&music.audioUrl?<audio controls preload="none" src={music.audioUrl}/>:music.videoId?<iframe title={music.name||"Celebration music"} src={"https://www.youtube-nocookie.com/embed/"+music.videoId} allow="autoplay; encrypted-media" allowFullScreen/>:null}</section>}
+      {music && <BackgroundMusicPlayer music={music} />}
       {design}
       <footer className="tpl-independent-footer"><span>✦　♡　✦</span><p>{ending}</p><small>{creatorName ? "MADE FOR YOU BY "+creatorName.toUpperCase()+" · " : ""}MADE WITH CELEBRATE</small></footer>
     </div>;
@@ -232,7 +258,7 @@ export default function CelebrationExperience({ title, recipient, message, occas
   return <div className={`celebration-experience ${isChristmas ? "christmas-experience" : ""} ${hasCustomBackground ? "has-custom-background" : ""} occasion-${occasion} template-${templateId}`} style={{ "--celebrate-bg": themeBg, "--celebrate-ink": themeInk, "--celebrate-accent": themeAccent, ...customBackgroundStyle } as React.CSSProperties}>
     <div className="celebrate-decorations" aria-hidden="true">{decorations.map((item: any) => <span key={item.id} className={"celebrate-decoration decoration-"+(item.motion||"none")} style={{left:item.x+"%",top:item.y+"%",color:item.color,fontSize:item.size+"px",opacity:(Number(item.opacity)||85)/100,transform:"translate(-50%,-50%) rotate("+(Number(item.rotate)||0)+"deg)"}}>{item.symbol}</span>)}</div>
     {ambientEffect!=="none" && <div className={"ambient-effect ambient-"+ambientEffect+" intensity-"+effectIntensity+" speed-"+effectSpeed} aria-hidden="true">{Array.from({length:particleCount},(_,i)=><i key={i} style={{left:((i*47.73+11)%100)+"%",top:((i*31.17+7)%100)+"%",animationDelay:(-((i*1.73)%17))+"s",animationDuration:((ambientEffect==="snow"?[18,13,9][effectSpeed-1]:[24,16,10][effectSpeed-1])+(i%7)*.7)+"s",["--drift" as any]:(((i*37)%150)-75)+"px",["--sway" as any]:(((i*19)%80)-40)+"px"} as React.CSSProperties}>{ambientEffect==="snow"?"❄":ambientEffect==="butterflies"?"🦋":ambientEffect==="petals"?(i%2===0?"✿":"❀"):""}</i>)}</div>}<div className="celebrate-atmosphere" aria-hidden="true">{Array.from({ length: 18 }, (_, i) => <i key={i} style={{ left: `${(i * 43) % 100}%`, top: `${(i * 31) % 100}%`, animationDelay: `${(i % 7) * -.8}s`, animationDuration: `${8 + (i % 6)}s` }} />)}</div>\n    {isChristmas && <div className="snowfall" aria-hidden="true">{Array.from({ length: 28 }, (_, i) => <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i % 9) * -1.7}s`, animationDuration: `${9 + (i % 7)}s`, opacity: .35 + (i % 5) * .12 }} />)}</div>}
-    {music && <section className="celebrate-music" aria-label="Celebration soundtrack"><div><span className="music-note">♫</span><div><strong>{music.name || "Celebration soundtrack"}</strong><small>{music.artist || (music.provider === "jamendo" ? "Jamendo" : "YouTube")}</small></div></div>{music.provider === "jamendo" && music.audioUrl ? <audio className="mt-3 w-full" controls preload="none" src={music.audioUrl}>Your browser does not support audio playback.</audio> : music.videoId ? <div className="mt-3 aspect-video overflow-hidden rounded-xl bg-black"><iframe className="h-full w-full" src={`https://www.youtube-nocookie.com/embed/${music.videoId}`} title={`Play ${music.name || "celebration music"}`} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /></div> : null}<a className="mt-2 inline-block text-xs underline" href={music.watchUrl} target="_blank" rel="noreferrer">Open on {music.provider === "jamendo" ? "Jamendo" : "YouTube"}</a></section>}
+    {music && <BackgroundMusicPlayer music={music} />}
     <section className="celebrate-cover">
       <div className="cover-glow" />
       {safePhotos[0] && <div className="cover-photo-fragment" style={elementStyle("cover-photo-1")}><img src={safePhotos[0]} alt="" loading="lazy" decoding="async" /></div>}

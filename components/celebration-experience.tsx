@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { Children, cloneElement, isValidElement, useEffect, useMemo, useState } from "react";
 
 type Props = {
   title: string; recipient: string; message: string; occasion: string; relationship?: string; creatorName?: string;
@@ -109,7 +109,7 @@ export default function CelebrationExperience({ title, recipient, message, occas
   if (templateId !== "gift-explosion") {
     const photo = (index: number) => safePhotos[index % Math.max(1, safePhotos.length)];
     const image = (index: number, className = "") => photo(index)
-      ? <img className={className} src={photo(index)} alt={moments[index]?.title || ("Celebration memory " + (index + 1))} loading="lazy" decoding="async" />
+      ? <img className={className} src={photo(index)} alt={moments[index]?.title || ("Celebration memory " + (index + 1))} style={elementStyle("gallery-"+(index+1))} loading="lazy" decoding="async" />
       : <div className={className + " template-empty-photo"}>{ornaments[index % ornaments.length]}</div>;
     const photoSet = safePhotos.map((src, i) => ({ src, i }));
     let design: React.ReactNode;
@@ -173,6 +173,20 @@ export default function CelebrationExperience({ title, recipient, message, occas
       default:
         design = <><header className="tpl-generic-cover"><small>{label.toUpperCase()}</small><h1>{title}</h1><p>Made especially for {recipient}</p>{image(0)}</header><section className="tpl-generic-gallery">{photoSet.map(({src,i})=><figure key={src+i}>{image(i)}<figcaption>{moments[i]?.title||captions[i%captions.length]}</figcaption></figure>)}</section><section className="tpl-generic-note">{message}</section></>;
     }
+    let titleCustomizationApplied = false;
+    const applyTemplateCustomization = (node: React.ReactNode): React.ReactNode => {
+      if (!isValidElement(node)) return node;
+      const props = node.props as { children?: React.ReactNode; style?: React.CSSProperties };
+      const childText = Children.toArray(props.children).filter((child): child is string => typeof child === "string").join(" ");
+      let nextStyle: React.CSSProperties = { ...(props.style || {}) };
+      if (node.type === "h1" && !titleCustomizationApplied) {
+        nextStyle = { ...nextStyle, ...elementStyle("title") };
+        titleCustomizationApplied = true;
+      }
+      if (recipient && childText.trim() === recipient.trim()) nextStyle = { ...nextStyle, ...elementStyle("recipient") };
+      return cloneElement(node, { style: nextStyle, children: Children.map(props.children, applyTemplateCustomization) });
+    };
+    const customizedDesign = Children.map(design, applyTemplateCustomization);
     const independentDecorations = decorations.map((item: any) => <span key={item.id} className={"celebrate-decoration decoration-"+(item.motion||"none")} style={{left:item.x+"%",top:item.y+"%",color:item.color,fontSize:item.size+"px",opacity:(Number(item.opacity)||85)/100,transform:"translate(-50%,-50%) rotate("+(Number(item.rotate)||0)+"deg)"}}>{item.symbol}</span>);
     const independentParticles = ambientEffect !== "none" ? Array.from({length:particleCount},(_,i)=><i key={i} style={{left:((i*47.73+11)%100)+"%",top:((i*31.17+7)%100)+"%",animationDelay:(-((i*1.73)%17))+"s",animationDuration:((ambientEffect==="snow"?[18,13,9][effectSpeed-1]:[24,16,10][effectSpeed-1])+(i%7)*.7)+"s"}}>{ambientEffect==="snow"?"❄":ambientEffect==="butterflies"?"🦋":ambientEffect==="petals"?(i%2===0?"✿":"❀"):""}</i>) : null;
     return <div className={"celebration-experience template-" + templateId + " template-independent gallery-layout-"+galleryLayout} style={{"--celebrate-bg":themeBg,"--celebrate-ink":themeInk,"--celebrate-accent":themeAccent,...customBackgroundStyle,backgroundColor:background.mode==="solid"?(background.color||themeBg):themeBg,color:themeInk,position:"relative"} as React.CSSProperties}>

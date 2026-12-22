@@ -79,6 +79,6 @@ function TemplateCard({item,large=false}:{item:Template;large?:boolean}){
   <Link href={`/create?occasion=${encodeURIComponent(item.occasion)}&template=${encodeURIComponent(item.id)}`} aria-label={`Choose ${item.name} template`} className="block">
    <div className={`template-card-preview ${large?"is-large":""}`}>{visual}<span className="template-preview-tag">DESIGN PREVIEW</span></div>
   </Link>
-  <div className="template-card-body"><div className="template-card-meta"><span>{item.occasion.replaceAll("-"," ")}</span><span>01 / 21</span></div><h3>{item.name}</h3><p>{item.description}</p><Link href={`/create?occasion=${encodeURIComponent(item.occasion)}&template=${encodeURIComponent(item.id)}`} className="template-card-action">Customize this design <ArrowRight size={14}/></Link></div>
+  <div className="template-card-body"><div className="template-card-meta"><span>{item.occasion.replaceAll("-"," ")}</span><span>CELEBRATE STUDIO</span></div><h3>{item.name}</h3><p>{item.description}</p><Link href={`/create?occasion=${encodeURIComponent(item.occasion)}&template=${encodeURIComponent(item.id)}`} className="template-card-action">Customize this design <ArrowRight size={14}/></Link></div>
  </article>;
 }

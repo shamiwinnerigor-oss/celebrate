@@ -1298,3 +1298,16 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,
 @keyframes workspaceEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:900px){.workspace-layout{grid-template-columns:1fr;gap:18px}.workspace-sidebar{position:static;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:12px}.workspace-nav-label{grid-column:1/-1;padding:5px 8px}.workspace-nav-item{padding:11px 9px;font-size:12px}.workspace-create{grid-column:1/-1;margin:5px 0}.workspace-sidebar-note{display:none}}
 @media(max-width:520px){.workspace-sidebar{grid-template-columns:1fr 1fr}.workspace-nav-item{gap:8px;font-size:11px}.workspace-nav-item svg{width:15px}.workspace-content .dashboard-welcome h1{font-size:34px}.workspace-empty{min-height:230px}}
+
+
+/* Start blank: a quiet canvas that users can shape themselves */
+.tpl-blank-cover{min-height:72vh;padding:clamp(70px,12vw,150px) 8%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:transparent;color:var(--celebrate-ink)}
+.tpl-blank-cover>p{margin:0 0 28px;font:800 10px/1.4 Arial,sans-serif;letter-spacing:.24em;color:var(--celebrate-accent)}
+.tpl-blank-cover h1{max-width:1000px;margin:0;font:500 clamp(48px,9vw,112px)/.98 Georgia,serif;letter-spacing:-.055em}
+.tpl-blank-cover>span{display:block;margin-top:24px;font:italic clamp(17px,2.5vw,24px) Georgia,serif;opacity:.68}
+.tpl-blank-message{max-width:760px;margin:0 auto;padding:65px 28px 100px;text-align:center}
+.tpl-blank-message p{margin:0;font:400 clamp(19px,2.8vw,30px)/1.75 Georgia,serif;white-space:pre-wrap}
+.tpl-blank-gallery{width:min(100% - 48px,1100px);margin:0 auto;padding:20px 0 110px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px;align-items:start}
+.tpl-blank-gallery figure{margin:0;min-width:0}
+.tpl-blank-gallery img{display:block;width:100%;max-height:520px;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
+.tpl-blank-gallery figcaption{padding:12px 2px;font:italic 14px Georgia,serif;opacity:.7}

@@ -115,7 +115,11 @@ export default function SignIn() {
           </Link>
           <p className="eyebrow">{mode === "signup" ? "Start making memories" : "Welcome back"}</p>
           <h2 className="mt-3 text-3xl font-black tracking-tight">{mode === "signup" ? "Create your account" : "Log in to Celebrate"}</h2>
-          <p className="mt-3 text-sm leading-6 text-[#817c8b]">Your next meaningful moment starts here.</p>
+          <p className="mt-3 text-sm leading-6 text-[#817c8b]">{mode === "signup" ? "Create one account to save, edit and manage all your celebration websites." : "Sign in to return to your saved celebrations and continue creating."}</p>
+
+          <div className="mt-5 rounded-xl border border-[#eee8ee] bg-[#fffaf8] p-4 text-xs leading-5 text-[#756d7b]">
+            {mode === "signup" ? <><strong className="block text-[#443b49]">What happens next?</strong>Enter your email and create a password. If email confirmation is enabled, check your inbox and open the confirmation link. Then log in to reach your dashboard.</> : <><strong className="block text-[#443b49]">After you log in</strong>You will go to your dashboard, where you can find saved celebrations, explore mini website templates, create new pages and manage share links.</>}
+          </div>
 
           <form onSubmit={submit} className="mt-8 space-y-5">
             <label className="block text-sm font-bold">Email address

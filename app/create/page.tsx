@@ -167,9 +167,13 @@ export default function CreatePage() {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const o = params.get("occasion");
-    if (o) {
-      setOccasion(o);
+    const requestedOccasion = params.get("occasion");
+    const requestedTemplate = params.get("template");
+    const nextOccasion = requestedOccasion || "birthday";
+    if (requestedOccasion) setOccasion(requestedOccasion);
+    if (requestedTemplate && templateOptions(nextOccasion).some(template => template.id === requestedTemplate)) {
+      setTemplateId(requestedTemplate);
+    } else if (requestedOccasion) {
       setTemplateId("gift-explosion");
     }
   }, []);

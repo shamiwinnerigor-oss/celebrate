@@ -200,6 +200,9 @@ export default function CelebrationExperience({ title, recipient, message, occas
       case "justbecause-moments":
         design = <><header className="tpl-moments-cover"><span>NO OCCASION NEEDED</span><h1>{title}</h1><p>Just a little something for {recipient}.</p><div className="tpl-moments-hero">{image(0)}</div></header><section className="tpl-moments-board"><h2>Little things worth keeping</h2><div>{photoSet.slice(1).map(({src,i})=><figure key={src+i}>{image(i)}<figcaption>{moments[i]?.title||["a random Tuesday","that laugh","the little details","just because"][i%4]}</figcaption></figure>)}</div></section><section className="tpl-moments-note"><p>{message}</p><span>THOUGHT OF YOU ♡</span></section></>;
         break;
+      case "blank":
+        design = <><header className="tpl-blank-cover"><p>MADE WITH CARE</p><h1>{title}</h1><span>For {recipient}</span></header><section className="tpl-blank-message"><p>{message}</p></section>{photoSet.length > 0 && <section className="tpl-blank-gallery">{photoSet.map(({src,i})=><figure key={src+i}>{image(i)}{moments[i]?.title && <figcaption>{moments[i].title}</figcaption>}</figure>)}</section>}</>;
+        break;
       default:
         design = <><header className="tpl-generic-cover"><small>{label.toUpperCase()}</small><h1>{title}</h1><p>Made especially for {recipient}</p>{image(0)}</header><section className="tpl-generic-gallery">{photoSet.map(({src,i})=><figure key={src+i}>{image(i)}<figcaption>{moments[i]?.title||captions[i%captions.length]}</figcaption></figure>)}</section><section className="tpl-generic-note">{message}</section></>;
     }

@@ -623,10 +623,10 @@ export default function CreatePage() {
         </section>
 
                 <div id="section-publish" className="space-y-3 rounded-2xl border border-[#e8e2e9] bg-white p-4">
-          <p className="eyebrow">09 · Ready to share?</p><h2 className="font-extrabold">Share your celebration</h2><p className="text-xs leading-5 text-[#898493]">Choose who can open your celebration. Private celebrations keep their photos in protected storage.</p>
+          <p className="eyebrow">09 · Ready to share?</p><h2 className="font-extrabold">Share your celebration</h2><p className="text-xs leading-5 text-[#898493]">{editId ? "Visibility stays the same while editing so existing photo privacy and your share link remain intact." : "Choose who can open your celebration. Private celebrations keep their photos in protected storage."}</p>
           <div className="space-y-2">
             <label htmlFor="celebration-visibility" className="block text-xs font-bold text-[#625b69]">Who can see this celebration?</label>
-            <select id="celebration-visibility" value={visibility} onChange={e => setVisibility(e.target.value as "public" | "unlisted" | "private")} className="w-full rounded-xl border border-[#e9e5e9] bg-white px-3 py-3 text-sm outline-none focus:border-[#ff7185]">
+            <select id="celebration-visibility" value={visibility} disabled={!!editId} onChange={e => setVisibility(e.target.value as "public" | "unlisted" | "private")} className="w-full rounded-xl border border-[#e9e5e9] bg-white px-3 py-3 text-sm outline-none focus:border-[#ff7185]">
               <option value="public">Public · anyone can open it</option>
               <option value="unlisted">Unlisted · only people with the link</option>
               <option value="private">Private · only you can access it</option>

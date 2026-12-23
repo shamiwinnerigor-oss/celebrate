@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/client";
 import CelebrationExperience from "@/components/celebration-experience";
 import { ArrowLeft, Download, ImagePlus, Sparkles, Link2, Trash2, Check } from "lucide-react";
 
-type Photo = { url: string; file: File };
+type Photo = { url: string; file?: File; storedValue?: string };
 type Theme = { name: string; bg: string; ink: string; accent: string };
 type ElementTransform = { x: number; y: number; scale: number; rotate: number; color?: string; fontSize?: number; fontFamily?: string; opacity?: number; shadow?: boolean };
 type MomentCustomization = { title: string; description: string; layout: "classic" | "polaroid" | "cinematic"; background: string; textColor: string };
@@ -158,6 +158,9 @@ export default function CreatePage() {
   function resetElement() {
     setCustomization(current => { const next = { ...current }; delete next[selectedElement]; return next; });
   }
+  const [editId, setEditId] = useState<string | null>(null);
+  const [editSlug, setEditSlug] = useState<string | null>(null);
+  const [editLoading, setEditLoading] = useState(false);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [published, setPublished] = useState("");
@@ -167,16 +170,77 @@ export default function CreatePage() {
   const templates = templateOptions(occasion);
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const requestedOccasion = params.get("occasion");
-    const requestedTemplate = params.get("template");
-    const nextOccasion = requestedOccasion || "birthday";
-    if (requestedOccasion) setOccasion(requestedOccasion);
-    if (requestedTemplate && templateOptions(nextOccasion).some(template => template.id === requestedTemplate)) {
-      setTemplateId(requestedTemplate);
-    } else {
-      setTemplateId("blank");
-    }
+    let active = true;
+    const load = async () => {
+      const params = new URLSearchParams(window.location.search);
+      const requestedId = params.get("id");
+      const requestedOccasion = params.get("occasion");
+      const requestedTemplate = params.get("template");
+      if (!requestedId) {
+        const nextOccasion = requestedOccasion || "birthday";
+        if (requestedOccasion) setOccasion(requestedOccasion);
+        if (requestedTemplate && templateOptions(nextOccasion).some(template => template.id === requestedTemplate)) setTemplateId(requestedTemplate);
+        else setTemplateId("blank");
+        return;
+      }
+      setEditLoading(true);
+      setEditId(requestedId);
+      try {
+        const supabase = createClient();
+        const { data: { user }, error: authError } = await supabase.auth.getUser();
+        if (authError || !user) {
+          const next = window.location.pathname + window.location.search;
+          window.location.href = `/sign-in?next=${encodeURIComponent(next)}`;
+          return;
+        }
+        const { data: row, error } = await supabase.from("celebrations").select("*").eq("id", requestedId).eq("user_id", user.id).single();
+        if (error) throw error;
+        if (!active) return;
+        setEditSlug(row.slug || null);
+        setTitle(row.title || "");
+        setRecipient(row.recipient || "");
+        setMessage(row.message || "");
+        setOccasion(row.occasion || "birthday");
+        setVisibility(row.visibility || "public");
+        setTemplateId(row.template_id || "blank");
+        setTheme({ name: row.theme || "Custom", bg: row.theme_bg || themes[0].bg, ink: row.theme_ink || themes[0].ink, accent: row.theme_accent || themes[0].accent });
+        const saved = (row.customization || {}) as Customization;
+        setCustomization(saved);
+        setRelationship(typeof saved._relationship === "string" ? saved._relationship : "");
+        setCreatorName(typeof saved._creatorName === "string" ? saved._creatorName : "");
+        setDecorations(Array.isArray(saved._decorations) ? saved._decorations as Decoration[] : []);
+        setGalleryLayout((saved._galleryLayout as "editorial" | "masonry" | "polaroid" | "cinematic") || "editorial");
+        setMomentCustomizations((saved._moments as Record<number, MomentCustomization>) || {});
+        setAmbientEffect((saved._ambientEffect as any) || "none");
+        setEffectIntensity(Number(saved._effectIntensity) || 2);
+        setEffectSpeed(Number(saved._effectSpeed) || 2);
+        const savedBackground = (saved._background as BackgroundCustomization) || { mode: "gradient", color: row.theme_bg || themes[0].bg, from: row.theme_bg || themes[0].bg, to: row.theme_bg || themes[0].bg, angle: 135, overlay: 12, pattern: "none" };
+        const privateBgPath = typeof saved._privateBackgroundPath === "string" ? saved._privateBackgroundPath : null;
+        if (privateBgPath) {
+          const { data: signed } = await supabase.storage.from("private-celebration-photos").createSignedUrl(privateBgPath, 3600);
+          if (active) setBackground({ ...savedBackground, imageUrl: signed?.signedUrl });
+        } else setBackground(savedBackground);
+        const storedPhotos = Array.isArray(row.photos) ? row.photos as string[] : [];
+        const restored: Photo[] = await Promise.all(storedPhotos.map(async (value) => {
+          if (value.startsWith("http")) return { url: value, storedValue: value };
+          const { data: signed } = await supabase.storage.from("private-celebration-photos").createSignedUrl(value, 3600);
+          return { url: signed?.signedUrl || "", storedValue: value };
+        }));
+        if (active) setPhotos(restored.filter(photo => photo.url));
+        const savedMusic = saved._music as MusicTrack | null;
+        if (savedMusic && typeof savedMusic === "object") {
+          setMusicTrack(savedMusic);
+          setMusicProvider(savedMusic.provider || "jamendo");
+        } else setMusicTrack(null);
+        setNotice("Your saved celebration is loaded. Make your changes, then save them.");
+      } catch (error) {
+        if (active) setNotice(error instanceof Error ? error.message : "We couldn't load this saved celebration.");
+      } finally {
+        if (active) setEditLoading(false);
+      }
+    };
+    void load();
+    return () => { active = false; };
   }, []);
 
   function changeOccasion(value: string) {
@@ -197,7 +261,7 @@ export default function CreatePage() {
   }
   function removePhoto(index: number) {
     setPhotos(current => {
-      URL.revokeObjectURL(current[index].url);
+      if (current[index].file) URL.revokeObjectURL(current[index].url);
       return current.filter((_, i) => i !== index);
     });
   }
@@ -292,67 +356,80 @@ export default function CreatePage() {
       const supabase = createClient();
       const { data: { user }, error: authError } = await supabase.auth.getUser();
       if (authError || !user) { const next = window.location.pathname + window.location.search; window.location.href = `/sign-in?next=${encodeURIComponent(next)}`; return; }
-      const id = crypto.randomUUID();
+      const id = editId || crypto.randomUUID();
       const isPrivate = visibility === "private";
       const photoBucket = isPrivate ? "private-celebration-photos" : "celebration-photos";
       const uploaded: string[] = [];
       for (let i = 0; i < photos.length; i++) {
         const p = photos[i];
-        const ext = p.file.name.split(".").pop() || "jpg";
-        const path = user.id + "/" + id + "/" + i + "." + ext;
-        const { error } = await supabase.storage.from(photoBucket).upload(path, p.file, { upsert: false, contentType: p.file.type });
-        if (error) throw error;
-        if (isPrivate) {
-          uploaded.push(path);
-        } else {
-          const { data } = supabase.storage.from(photoBucket).getPublicUrl(path);
-          uploaded.push(data.publicUrl);
+        if (p.file) {
+          const ext = p.file.name.split(".").pop() || "jpg";
+          const path = user.id + "/" + id + "/" + crypto.randomUUID() + "." + ext;
+          const { error } = await supabase.storage.from(photoBucket).upload(path, p.file, { upsert: false, contentType: p.file.type });
+          if (error) throw error;
+          if (isPrivate) uploaded.push(path);
+          else {
+            const { data } = supabase.storage.from(photoBucket).getPublicUrl(path);
+            uploaded.push(data.publicUrl);
+          }
+        } else if (p.storedValue) {
+          uploaded.push(p.storedValue);
         }
       }
       let savedBackground = background;
-      let privateBackgroundPath: string | null = null;
+      let privateBackgroundPath = typeof customization._privateBackgroundPath === "string" ? customization._privateBackgroundPath : null;
       if (backgroundFile) {
         const ext = backgroundFile.name.split(".").pop() || "jpg";
-        const path = user.id + "/" + id + "/background." + ext;
+        const path = user.id + "/" + id + "/background-" + crypto.randomUUID() + "." + ext;
         const { error } = await supabase.storage.from(photoBucket).upload(path, backgroundFile, { upsert: false, contentType: backgroundFile.type });
         if (error) throw error;
         if (isPrivate) {
           privateBackgroundPath = path;
           savedBackground = { ...background, imageUrl: undefined };
         } else {
+          privateBackgroundPath = null;
           const { data } = supabase.storage.from(photoBucket).getPublicUrl(path);
           savedBackground = { ...background, imageUrl: data.publicUrl };
         }
       }
       const savedCustomization: Customization = { ...customization, _background: savedBackground, _privateBackgroundPath: privateBackgroundPath, _decorations: decorations, _galleryLayout: galleryLayout, _moments: momentCustomizations, _ambientEffect: ambientEffect, _effectIntensity: effectIntensity, _effectSpeed: effectSpeed, _relationship: relationship.trim(), _creatorName: creatorName.trim(), _music: musicTrack ? { id: musicTrack.id, provider: musicTrack.provider, name: musicTrack.name, artist: musicTrack.artist, albumImage: musicTrack.albumImage, duration: musicTrack.duration, videoId: musicTrack.videoId, audioUrl: musicTrack.audioUrl, watchUrl: musicTrack.watchUrl } : null };
-      const slug = `${title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 35) || "celebration"}-${id.slice(0, 6)}`;
-      const { error } = await supabase.from("celebrations").insert({
-        id, user_id: user.id, slug, title, recipient, message, occasion, template_id: templateId,
+      const slug = editId ? undefined : `${title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 35) || "celebration"}-${id.slice(0, 6)}`;
+      const values = {
+        title, recipient, message, occasion, template_id: templateId,
         theme: theme.name, theme_bg: theme.bg, theme_ink: theme.ink, theme_accent: theme.accent,
-        photos: uploaded, customization: savedCustomization, visibility, published: !isPrivate,
-      });
-      if (error) throw error;
-      if (isPrivate) {
-        setNotice("Saved privately to your account. It has no public share link.");
-        return;
+        photos: uploaded, customization: savedCustomization, visibility,
+        published: !isPrivate,
+      };
+      if (editId) {
+        const { error } = await supabase.from("celebrations").update(values).eq("id", editId).eq("user_id", user.id);
+        if (error) throw error;
+        setNotice(isPrivate ? "Your changes have been saved privately." : "Your changes have been saved. Your existing celebration link is unchanged.");
+        if (!isPrivate) setPublished(`${window.location.origin}/c/${editSlug || ""}`);
+      } else {
+        const { error } = await supabase.from("celebrations").insert({ id, user_id: user.id, slug, ...values });
+        if (error) throw error;
+        if (isPrivate) {
+          setNotice("Saved privately to your account. It has no public share link.");
+          return;
+        }
+        const url = `${window.location.origin}/c/${slug}`;
+        setPublished(url); setNotice("Your celebration is ready to share!");
       }
-      const url = `${window.location.origin}/c/${slug}`;
-      setPublished(url); setNotice("Your celebration is ready to share!");
     } catch (error) {
-      setNotice(error instanceof Error ? error.message : "We couldn't create your celebration link. Please try again.");
+      setNotice(error instanceof Error ? error.message : "We couldn't save your celebration. Please try again.");
     } finally { setBusy(false); }
   }
 
   return <main className="creator-page min-h-screen bg-[#f8f6f7] pb-16">
     <div className="border-b bg-white"><div className="container flex h-[66px] items-center justify-between">
       <Link href="/dashboard" className="flex items-center gap-2 text-sm font-bold text-[#777386]"><ArrowLeft size={16}/> Back to Celebrate</Link>
-      <span className="text-sm font-black">Create your celebration</span>
+      <span className="text-sm font-black">{editId ? "Edit celebration" : "Create your celebration"}</span>
       <Link href="/dashboard" className="text-sm font-bold text-[#777386]">My celebrations</Link>
     </div></div>
 
     <div className="container grid gap-6 py-6 xl:grid-cols-[430px_minmax(0,1fr)]">
       <aside className="space-y-5">
-        <div><p className="eyebrow">Make it yours</p><h1 className="mt-2 text-3xl font-black tracking-tight">Create a moment.</h1>
+        <div><p className="eyebrow">Make it yours</p><h1 className="mt-2 text-3xl font-black tracking-tight">{editId ? "Edit your moment." : "Create a moment."}</h1>
           <p className="mt-2 text-sm leading-6 text-[#817c8b]">Follow the steps below. Add your message and photos first, then choose a look. The preview on the right updates as you make changes. You can skip any optional step.</p></div>
 
         <div className="rounded-xl border border-[#e9e5e9] bg-white p-3 text-xs leading-5 text-[#817c8b]"><strong className="text-[#494252]">Quick guide:</strong> 1. Tell us who it is for. 2. Pick a design. 3. Add photos and your message. 4. Adjust the look if you want. 5. Press <strong className="text-[#494252]">Share celebration</strong> to get a link.</div>
@@ -557,7 +634,7 @@ export default function CreatePage() {
             <p className="text-[11px] leading-5 text-[#898493]">{visibility === "public" ? "Your published page is accessible to anyone. A public discovery directory is not available yet." : visibility === "unlisted" ? "The page is accessible by its unique link, but Celebrate does not currently list it in a public directory." : "This saves the celebration to your account without publishing a public website or share link. Its photos are stored in a private bucket."}</p>
           </div>
           <button onClick={download} disabled={busy} className="btn-light w-full"><Download size={17}/> Download preview as PNG</button>
-          <button onClick={publish} disabled={busy} className="btn-primary w-full"><Sparkles size={17}/>{busy ? (visibility === "private" ? "Saving privately…" : "Creating your link…") : visibility === "private" ? "Save privately" : "Share celebration"}</button>
+          <button onClick={publish} disabled={busy || editLoading} className="btn-primary w-full"><Sparkles size={17}/>{editLoading ? "Loading saved celebration…" : busy ? "Saving changes…" : editId ? "Save changes" : visibility === "private" ? "Save privately" : "Share celebration"}</button>
           {notice && <p className="rounded-xl bg-white p-3 text-sm leading-6 text-[#6d6575]">{notice}</p>}
           {published && <div className="space-y-3 rounded-xl border border-[#cce8d5] bg-[#effaf2] p-4 text-sm"><div><p className="font-bold text-[#286344]">Your celebration is ready!</p><p className="mt-1 text-xs leading-5 text-[#527260]">Your website has been published. Anyone with this link can open it.</p><a className="mt-2 block break-all underline" href={published} target="_blank" rel="noreferrer">{published}</a></div><div className="grid grid-cols-2 gap-2"><button type="button" onClick={copyShareLink} className="rounded-xl bg-white px-3 py-2.5 text-xs font-bold text-[#286344] shadow-sm"><Link2 size={14} className="mr-1 inline"/> Copy link</button><a href={published} target="_blank" rel="noreferrer" className="rounded-xl bg-white px-3 py-2.5 text-center text-xs font-bold text-[#286344] shadow-sm">Open website ↗</a></div><button type="button" onClick={shareNative} className="w-full rounded-xl bg-[#286344] px-3 py-3 text-xs font-bold text-white">Share using your device</button><div className="grid grid-cols-2 gap-2"><a href={`https://wa.me/?text=${encodeURIComponent(title + " — " + published)}`} target="_blank" rel="noreferrer" className="rounded-lg border border-[#cce8d5] bg-white px-3 py-2 text-center text-xs font-bold text-[#286344]">WhatsApp</a><a href={`https://t.me/share/url?url=${encodeURIComponent(published)}&text=${encodeURIComponent(title)}`} target="_blank" rel="noreferrer" className="rounded-lg border border-[#cce8d5] bg-white px-3 py-2 text-center text-xs font-bold text-[#286344]">Telegram</a><a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(published)}`} target="_blank" rel="noreferrer" className="rounded-lg border border-[#cce8d5] bg-white px-3 py-2 text-center text-xs font-bold text-[#286344]">Facebook</a><a href={`mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent("I made this celebration for you: " + published)}`} className="rounded-lg border border-[#cce8d5] bg-white px-3 py-2 text-center text-xs font-bold text-[#286344]">Email</a></div>{shareNotice && <p role="status" className="text-xs leading-5 text-[#527260]">{shareNotice}</p>}</div>}
         </div>

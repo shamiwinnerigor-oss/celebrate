@@ -1576,3 +1576,16 @@ html.dark .celebrate-brand-mark{background:#a16f56;color:#fff}
  .floating-theme-toggle{display:none}
 }
 @media(prefers-reduced-motion:reduce){.floating-site-header,.floating-nav-shell,.floating-site-header *{transition:none!important}}
+
+
+/* Dashboard uses the global top navigation only — no second sidebar. */
+.dashboard-page .workspace-layout{display:block!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;margin-top:28px!important}
+.dashboard-page .workspace-sidebar{display:none!important}
+.dashboard-page .workspace-content{width:100%;min-width:0;padding:0 0 40px}
+.floating-site-header{width:min(1180px,calc(100% - 32px))}
+.floating-nav-links{gap:clamp(10px,1.5vw,21px)}
+.floating-nav-links a{font-size:11px}
+@media(max-width:760px){
+ .floating-site-header{width:calc(100% - 20px)}
+ .floating-mobile-menu{max-height:calc(100vh - 90px);overflow-y:auto}
+}

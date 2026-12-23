@@ -14,6 +14,14 @@ export function SiteHeader() {
   const [signedIn, setSignedIn] = useState(false);
   const [accountEmail, setAccountEmail] = useState("");
   const [dark, setDark] = useState(false);
+  const [activeWorkspaceTab, setActiveWorkspaceTab] = useState("overview");
+
+  useEffect(() => {
+    const syncActiveTab = () => setActiveWorkspaceTab(new URLSearchParams(window.location.search).get("tab") || "overview");
+    syncActiveTab();
+    window.addEventListener("popstate", syncActiveTab);
+    return () => window.removeEventListener("popstate", syncActiveTab);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -56,7 +64,7 @@ export function SiteHeader() {
         </Link>
 
         <nav className="floating-nav-links" aria-label="Main navigation">
-          {isDashboard ? workspaceLinks.map(link => <a key={link.href} href={link.href} aria-current={(new URLSearchParams(typeof window !== "undefined" ? window.location.search : "").get("tab") || "overview") === (link.href.split("tab=")[1] || "overview") ? "page" : undefined}>{link.label}</a>) :
+          {isDashboard ? workspaceLinks.map(link => <a key={link.href} href={link.href} aria-current={activeWorkspaceTab === (link.href.split("tab=")[1] || "overview") ? "page" : undefined}>{link.label}</a>) :
             isCreator ? <><Link href="/dashboard">My celebrations</Link><span className="floating-nav-current">Create</span></> :
             <>{publicLinks.map(link => <Link key={link.href} href={link.href}>{link.label}</Link>)}</>}
         </nav>

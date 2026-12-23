@@ -77,7 +77,7 @@ export default function CelebrationExperience({ title, recipient, message, occas
       const fallback = String(node);
       const value = typeof templateText[key] === "string" ? templateText[key] : fallback;
       return editableText
-NaN
+        ? <span key={key} className="template-editable-text" data-template-text-id={key} contentEditable suppressContentEditableWarning onBlur={event => onTextChange?.(key, event.currentTarget.textContent || "")}>{value}</span>
         : value;
     }
     if (!isValidElement(node)) return node;
@@ -232,7 +232,7 @@ NaN
         const fallback = String(node);
         const value = typeof templateText[key] === "string" ? templateText[key] : fallback;
         return editableText
-NaN
+          ? <span key={key} className="template-editable-text" data-template-text-id={key} contentEditable suppressContentEditableWarning onBlur={event => onTextChange?.(key, event.currentTarget.textContent || "")}>{value}</span>
           : value;
       }
       if (!isValidElement(node)) return node;

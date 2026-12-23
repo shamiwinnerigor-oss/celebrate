@@ -73,14 +73,15 @@ const templatePreviewPhotos = [
 function TemplateCard({item,large=false}:{item:Template;large?:boolean}){
  const href=`/create?occasion=${encodeURIComponent(item.occasion)}&template=${encodeURIComponent(item.id)}`;
  return <article className="template-card group">
-  <Link href={href} aria-label={`Choose ${item.name} template`} className="block">
+  <div className="block">
    <div className={`template-card-preview actual-template-preview ${large?"is-large":""}`}>
     <div className="actual-template-preview-stage">
      <CelebrationExperience title="A little celebration for you" recipient="Someone special" message="Some people make the world brighter just by being in it. Today is all about celebrating you and all the wonderful memories still to come." occasion={item.occasion} templateId={item.id} photos={templatePreviewPhotos} themeBg="#fff0ed" themeInk="#49333b" themeAccent="#e87989" customization={{_background:{mode:"gradient",color:"#fff0ed",from:"#fff0ed",to:"#f0edff",angle:135,overlay:12,pattern:"glow"},_galleryLayout:"editorial",_decorations:[],_ambientEffect:"none",_moments:{}}}/>
     </div>
     <span className="template-preview-tag">LIVE TEMPLATE PREVIEW</span>
+    <Link href={href} aria-label={`Choose ${item.name} template`} className="template-preview-link"/>
    </div>
-  </Link>
+  </div>
   <div className="template-card-body"><div className="template-card-meta"><span>{item.occasion.replaceAll("-"," ")}</span><span>CELEBRATE STUDIO</span></div><h3>{item.name}</h3><p>{item.description}</p><Link href={href} className="template-card-action">Customize this design <ArrowRight size={14}/></Link></div>
  </article>;
 }

@@ -5,6 +5,8 @@ type Props = {
   title: string; recipient: string; message: string; occasion: string; relationship?: string; creatorName?: string;
   photos: string[]; templateId: string; themeBg?: string; themeInk?: string; themeAccent?: string;
   customization?: Record<string, any>;
+  editableText?: boolean;
+  onTextChange?: (key: string, value: string) => void;
 };
 
 const captions = ["The day we laughed", "One for the memory book", "A moment worth keeping", "The good old days", "Little things, big memories", "A story worth telling"];
@@ -46,7 +48,7 @@ function BackgroundMusicPlayer({ music }: { music: { name?: string; artist?: str
   </div>;
 }
 
-export default function CelebrationExperience({ title, recipient, message, occasion, relationship = "", creatorName = "", photos, templateId, themeBg = "#fff0ed", themeInk = "#49333b", themeAccent = "#e87989", customization = {} }: Props) {
+export default function CelebrationExperience({ title, recipient, message, occasion, relationship = "", creatorName = "", photos, templateId, themeBg = "#fff0ed", themeInk = "#49333b", themeAccent = "#e87989", customization = {}, editableText = false, onTextChange }: Props) {
   const elementStyle = (key: string): React.CSSProperties => {
     const item = customization[key];
     if (!item) return {};
@@ -68,6 +70,7 @@ export default function CelebrationExperience({ title, recipient, message, occas
   const particleCount = ambientEffect === "snow" ? [0, 34, 58, 86][effectIntensity] : [0, 12, 20, 30][effectIntensity];
   const galleryLayout = customization._galleryLayout || "editorial";
   const moments = customization._moments && typeof customization._moments === "object" ? customization._moments : {};
+  const templateText = customization._templateText && typeof customization._templateText === "object" ? customization._templateText as Record<string, string> : {};
   const patternLayers = background.pattern === "dots"
     ? "radial-gradient(rgba(255,255,255,.24) 1.2px, transparent 1.4px)"
     : background.pattern === "grid"
@@ -208,7 +211,15 @@ export default function CelebrationExperience({ title, recipient, message, occas
     }
     let titleCustomizationApplied = false;
     let emblemCustomizationApplied = false;
-    const applyTemplateCustomization = (node: React.ReactNode): React.ReactNode => {
+    const applyTemplateCustomization = (node: React.ReactNode, path = "root"): React.ReactNode => {
+      if (typeof node === "string" || typeof node === "number") {
+        const key = `${templateId}:${path}`;
+        const fallback = String(node);
+        const value = typeof templateText[key] === "string" ? templateText[key] : fallback;
+        return editableText
+NaN
+          : value;
+      }
       if (!isValidElement(node)) return node;
       const element = node as React.ReactElement<any>;
       const props = element.props as { children?: React.ReactNode; style?: React.CSSProperties; className?: string };
@@ -242,7 +253,7 @@ export default function CelebrationExperience({ title, recipient, message, occas
           if (moment.layout === "cinematic") nextStyle = { ...nextStyle, padding: "0 0 12px", borderRadius: "14px", overflow: "hidden", boxShadow: "0 18px 40px rgba(35,25,30,.2)" };
         }
       }
-      const mappedChildren = Children.map(props.children, applyTemplateCustomization);
+      const mappedChildren = Children.map(props.children, (child, index) => applyTemplateCustomization(child, `${path}.${index}`));
       const nextChildren = momentDescription
         ? [...(mappedChildren ? Children.toArray(mappedChildren) : []), <small key="moment-note" className="template-moment-description">{momentDescription}</small>]
         : mappedChildren;
@@ -250,7 +261,7 @@ export default function CelebrationExperience({ title, recipient, message, occas
         ? cloneElement(element, { style: nextStyle, children: nextChildren })
         : cloneElement(element, { children: nextChildren });
     };
-    const customizedDesign = Children.map(design, applyTemplateCustomization);
+    const customizedDesign = Children.map(design, (child, index) => applyTemplateCustomization(child, `design.${index}`));
     const independentDecorations = decorations.map((item: any) => <span key={item.id} className={"celebrate-decoration decoration-"+(item.motion||"none")} style={{left:item.x+"%",top:item.y+"%",color:item.color,fontSize:item.size+"px",opacity:(Number(item.opacity)||85)/100,transform:"translate(-50%,-50%) rotate("+(Number(item.rotate)||0)+"deg)"}}>{item.symbol}</span>);
     const independentParticles = ambientEffect !== "none" ? Array.from({length:particleCount},(_,i)=><i key={i} style={{left:((i*47.73+11)%100)+"%",top:((i*31.17+7)%100)+"%",animationDelay:(-((i*1.73)%17))+"s",animationDuration:((ambientEffect==="snow"?[18,13,9][effectSpeed-1]:[24,16,10][effectSpeed-1])+(i%7)*.7)+"s"}}>{ambientEffect==="snow"?"❄":ambientEffect==="butterflies"?"🦋":ambientEffect==="petals"?(i%2===0?"✿":"❀"):""}</i>) : null;
     return <div className={"celebration-experience template-" + templateId + " template-independent gallery-layout-"+galleryLayout} style={{"--celebrate-bg":background.mode === "solid" ? (background.color || themeBg) : background.mode === "gradient" ? (background.from || themeBg) : themeBg,"--celebrate-ink":themeInk,"--celebrate-accent":themeAccent,...customBackgroundStyle,backgroundColor:background.mode==="solid"?(background.color||themeBg):themeBg,color:themeInk,position:"relative"} as React.CSSProperties}>

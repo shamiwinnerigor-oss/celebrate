@@ -1698,3 +1698,120 @@ html.dark .overview-action small { color:#a9ada2; }
 @media(max-width:700px) {
   .floating-mobile-menu a { min-height:44px; display:flex; align-items:center; }
 }
+
+
+/* Celebrate workspace — richer midnight theme */
+html.dark body{background:#10131d!important;color:#edf0f8!important}
+html.dark .dashboard-page{
+  color:#edf0f8!important;
+  background:
+    radial-gradient(ellipse at 8% 5%,rgba(115,91,180,.24),transparent 34rem),
+    radial-gradient(ellipse at 92% 16%,rgba(46,155,151,.15),transparent 32rem),
+    radial-gradient(ellipse at 52% 100%,rgba(172,99,119,.10),transparent 38rem),
+    #10131d!important;
+}
+html.dark .dashboard-page:before{
+  opacity:.2!important;
+  background-image:radial-gradient(rgba(188,197,220,.35) .7px,transparent .7px)!important;
+  background-size:22px 22px!important;
+  mask-image:linear-gradient(to bottom,black,transparent 75%)!important;
+}
+html.dark .dashboard-page .eyebrow,
+html.dark .workspace-panel .eyebrow{color:#c49be9!important}
+html.dark .dashboard-welcome h1{
+  color:#f4f1fb!important;
+  text-shadow:0 8px 36px rgba(157,125,218,.13);
+}
+html.dark .dashboard-welcome p:last-child,
+html.dark .workspace-content .dashboard-section-heading p:not(.eyebrow),
+html.dark .workspace-panel>p:not(.eyebrow){color:#aeb8cc!important}
+html.dark .dashboard-page .btn-primary,
+html.dark .workspace-content .dashboard-cta .btn-primary{
+  color:#151725!important;
+  background:linear-gradient(115deg,#c5a4f2,#8ed8d0)!important;
+  box-shadow:0 9px 28px rgba(137,125,210,.18)!important;
+}
+html.dark .dashboard-page .btn-primary:hover{filter:brightness(1.08);box-shadow:0 14px 34px rgba(137,125,210,.28)!important}
+html.dark .dashboard-page .btn-light{
+  color:#e9eaf4!important;background:#242a3b!important;border-color:#414a61!important;
+}
+html.dark .dashboard-page .soft-card,
+html.dark .workspace-content .dashboard-stats>div,
+html.dark .workspace-panel .soft-card,
+html.dark .workspace-content article.soft-card,
+html.dark .workspace-empty{
+  color:#edf0f8!important;
+  background:linear-gradient(145deg,rgba(35,42,60,.97),rgba(25,31,46,.98))!important;
+  border:1px solid #3b4560!important;
+  border-radius:17px!important;
+  box-shadow:0 16px 44px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035)!important;
+}
+html.dark .workspace-content .dashboard-stats>div{
+  position:relative;overflow:hidden;
+}
+html.dark .workspace-content .dashboard-stats>div:before{
+  content:"";position:absolute;left:0;top:0;width:100%;height:3px;
+  background:linear-gradient(90deg,#b18be8,#79cfc4,#d99bb2);opacity:.9;
+}
+html.dark .workspace-content .dashboard-stats>div p:first-child,
+html.dark .dashboard-page .template-card-body p,
+html.dark .workspace-empty p{color:#aeb8cc!important}
+html.dark .workspace-content .dashboard-stats>div p:nth-child(2),
+html.dark .workspace-empty h3,
+html.dark .dashboard-page .template-card-body h3{color:#f2effa!important}
+html.dark .workspace-content .dashboard-cta{
+  position:relative;overflow:hidden;
+  background:linear-gradient(115deg,#292846 0%,#243c43 100%)!important;
+  border:1px solid #555071!important;
+  border-radius:18px!important;
+  box-shadow:0 20px 50px rgba(0,0,0,.22)!important;
+}
+html.dark .workspace-content .dashboard-cta:after{
+  content:"";position:absolute;width:260px;height:260px;right:-80px;top:-150px;
+  border:1px solid rgba(203,176,244,.25);border-radius:50%;
+  box-shadow:0 0 0 28px rgba(203,176,244,.035),0 0 0 58px rgba(203,176,244,.025);
+  pointer-events:none;
+}
+html.dark .workspace-content .dashboard-cta h2{color:#f7f3ff!important}
+html.dark .workspace-content .dashboard-cta p{color:#c1c5d8!important}
+html.dark .workspace-panel h2,
+html.dark .workspace-content .dashboard-section-heading h2{color:#f1eff9!important}
+html.dark .workspace-panel .soft-card,
+html.dark .workspace-content article.soft-card{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease!important}
+html.dark .workspace-panel .soft-card:hover,
+html.dark .workspace-content article.soft-card:hover{
+  transform:translateY(-3px);
+  border-color:#77709e!important;
+  box-shadow:0 20px 48px rgba(0,0,0,.28)!important;
+}
+html.dark .dashboard-page .template-card{
+  background:#1c2232!important;border:1px solid #3b4560!important;
+  border-radius:16px!important;box-shadow:0 15px 42px rgba(0,0,0,.22)!important;
+}
+html.dark .dashboard-page .template-card-body{background:linear-gradient(180deg,#20263a,#191f2e)!important}
+html.dark .dashboard-page .template-card-body h3{color:#f3effb!important}
+html.dark .dashboard-page .template-card-body p{color:#adb7ca!important}
+html.dark .dashboard-page .template-card-action{color:#d3b5f4!important}
+html.dark .dashboard-page .template-card-action:hover{color:#9ce0d7!important}
+html.dark .template-search{background:#20263a!important;border-color:#46516b!important}
+html.dark .template-search input{color:#f1eff9!important}
+html.dark .template-search input::placeholder{color:#8792a8!important}
+html.dark .workspace-status{background:#3a354c!important;color:#e0c8fa!important}
+html.dark .workspace-status.shared{background:#203e40!important;color:#a6e5d9!important}
+html.dark .overview-recent-row{border-color:#3a455d!important}
+html.dark .overview-edit-link{color:#d8baf7!important;border-color:#59617b!important;background:#242a3b!important}
+html.dark .overview-action{
+  color:#edf0f8!important;background:linear-gradient(120deg,#252b3d,#202b37)!important;
+  border-color:#414c65!important;border-radius:12px!important;
+}
+html.dark .overview-action:hover{background:#30334a!important;border-color:#8b79b3!important}
+html.dark .overview-action small{color:#aeb8cc!important}
+html.dark .dashboard-page .container>p.border-t{border-color:#3a455d!important;color:#9faac0!important}
+html.dark .dashboard-page .workspace-panel .rounded-full.border{background:#232a3c!important;border-color:#414c65!important;color:#e8e7f2!important}
+html.dark .dashboard-page .workspace-panel .rounded-full.border.bg-\\[\\#292638\\]{background:#51456f!important;border-color:#8874b3!important;color:#fff!important}
+html.dark .dashboard-page .text-red-600{color:#ff9ba8!important}
+@media(max-width:700px){
+  html.dark .dashboard-page .soft-card,
+  html.dark .workspace-panel .soft-card,
+  html.dark .workspace-content article.soft-card{border-radius:14px!important}
+}

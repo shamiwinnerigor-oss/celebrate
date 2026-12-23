@@ -1969,3 +1969,5 @@ html.dark .dashboard-page [class*="border-[#d"] { border-color:#343d4b!important
   outline-offset:3px;
   border-radius:3px;
 }
+
+.template-card-preview.actual-template-preview .template-preview-link { position:absolute; inset:0; z-index:3; display:block; }

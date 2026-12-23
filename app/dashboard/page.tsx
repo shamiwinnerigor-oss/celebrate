@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect,useMemo,useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import CelebrationExperience from "@/components/celebration-experience";
 import { Plus,ExternalLink,Globe,Lock,EyeOff,ArrowRight,FileClock,Share2,Heart,Search,Trash2 } from "lucide-react";
 
 type Celebration={id:string;slug:string;title:string;occasion:string;created_at:string;published:boolean;visibility:"public"|"unlisted"|"private"};
@@ -63,44 +64,26 @@ export default function Dashboard(){
   <p className="mt-12 border-t border-[#ebe6eb] pt-5 text-xs leading-6 text-[#96909e]">Account help: logging in returns you to your dashboard. New accounts may need to confirm their email first. Your celebrations are saved to this account and are not visible to other users unless you publish them with public or unlisted visibility.</p>
  </div></div></div></main>;
 }
+const templatePreviewPhotos = [
+ "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=900&q=80",
+ "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=900&q=80",
+ "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=80",
+ "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80",
+];
 function TemplateCard({item,large=false}:{item:Template;large?:boolean}){
- const id=item.id;
- const shot=(n:string,cls="")=><div className={`preview-shot ${cls}`}><span>{n}</span></div>;
- const word=(kicker:string,title:string,sub:string)=><div className="preview-copy"><small>{kicker}</small><strong>{title}</strong><span>{sub}</span></div>;
- const visual=(()=>{
-  switch(id){
-   case "birthday-confetti": return <div className="preview-canvas pv-birthday"><div className="pv-birthday-top">{word("A PERSONAL EDITION","A day\nfor you.","THE BIRTHDAY ISSUE · 01")}{shot("01","pv-photo-tall")}</div><div className="pv-rule"/><div className="pv-foot"><span>CELEBRATE THE MOMENT</span><b>01 / 08</b></div></div>;
-   case "birthday-memory-trail": return <div className="preview-canvas pv-memory"><div className="pv-memory-head">{word("THE YEAR IN REVIEW","Collected\nmoments.","A few things worth remembering.")}</div><div className="pv-memory-grid">{shot("01","pv-photo-wide")}{shot("02")}{shot("03")}</div><span className="pv-side-note">A LIFE IN PICTURES</span></div>;
-   case "birthday-surprise": return <div className="preview-canvas pv-reveal">{word("A PRIVATE VIEWING","For your\neyes only.","A birthday note, made just for you.")}<div className="pv-reveal-window">{shot("A MOMENT","pv-photo-wide")}</div><span className="pv-outline-link">OPEN THE STORY&nbsp; ↗</span></div>;
-   case "friendship-scrapbook": return <div className="preview-canvas pv-friend-zine"><div className="pv-zine-head"><small>THE PEOPLE EDITION · VOL. 01</small><strong>Some stories<br/>stay with us.</strong></div><div className="pv-zine-grid">{shot("01")}{shot("02","pv-photo-tall")}{shot("03")}</div><span className="pv-zine-foot">NOTES ON A FRIENDSHIP</span></div>;
-   case "friendship-photo-walk": return <div className="preview-canvas pv-photo-walk"><div>{word("A SHARED HISTORY","Along the\nway.","A collection of ordinary, extraordinary days.")}</div><div className="pv-walk-track">{shot("01","pv-photo-tall")}{shot("02")}{shot("03","pv-photo-tall")}</div></div>;
-   case "christmas-tree-orbit": return <div className="preview-canvas pv-evergreen"><div className="pv-evergreen-title">{word("DECEMBER JOURNAL","A season\nto remember.","CHRISTMAS · AN EDITION FOR YOU")}</div><div className="pv-tree-mark"><i/><i/><i/><b/></div><div className="pv-evergreen-photos">{shot("01")}{shot("02")}{shot("03")}</div></div>;
-   case "christmas-snow-globe": return <div className="preview-canvas pv-winter-glass">{word("WINTER COLLECTION","A world\nof our own.","A small collection of seasonal memories.")}<div className="pv-glass-orb">{shot("01")}{shot("02")}</div><span className="pv-glass-base">DECEMBER · 2026</span></div>;
-   case "christmas-memory-lights": return <div className="preview-canvas pv-lights">{word("THE DECEMBER LETTER","Warmth in\nthe details.","A seasonal story in photographs.")}<div className="pv-light-line"/><div className="pv-light-photos">{shot("01")}{shot("02")}{shot("03")}</div><span className="pv-lights-caption">A CHRISTMAS STORY</span></div>;
-   case "graduation-chapters": return <div className="preview-canvas pv-academic">{word("THE COMMENCEMENT EDITION","The next\nchapter.","A record of the work, the people and the progress.")}<div className="pv-academic-bottom"><span>CHAPTER 01 — 05</span>{shot("THE CLASS","pv-photo-wide")}</div></div>;
-   case "graduation-spotlight": return <div className="preview-canvas pv-achievement">{word("A MILESTONE","Earned,\nnot given.","A tribute to everything it took to get here.")}<div className="pv-achievement-seal">CLASS<br/><b>2026</b></div><span className="pv-achievement-foot">THE GRADUATION EDITION</span></div>;
-   case "newyear-midnight": return <div className="preview-canvas pv-midnight"><div className="pv-midnight-time">00<span>:</span>00</div>{word("THE YEAR AHEAD","A new\nbeginning.","A moment between what was and what comes next.")}<div className="pv-midnight-stars">2026&nbsp; — &nbsp;2027</div></div>;
-   case "newyear-yearbook": return <div className="preview-canvas pv-yearbook">{word("AN ANNUAL REVIEW","The year,\nremembered.","TWELVE MONTHS · COUNTLESS MOMENTS")}<div className="pv-year-grid">{shot("JAN")}{shot("APR")}{shot("JUL")}{shot("OCT")}</div><span className="pv-year-foot">THE YEARBOOK · NO. 01</span></div>;
-   case "anniversary-timeline": return <div className="preview-canvas pv-timeline">{word("A SHARED HISTORY","Our story,\nso far.","The dates, places and moments that brought us here.")}<div className="pv-timeline-track"><div><b>01</b>{shot("THEN")}</div><div><b>02</b>{shot("THEN")}</div><div><b>03</b>{shot("NOW")}</div></div><span className="pv-timeline-foot">STILL UNFOLDING</span></div>;
-   case "anniversary-gallery": return <div className="preview-canvas pv-gallery">{word("THE ARCHIVE","A life in\nphotographs.","A considered collection of favourite moments.")}<div className="pv-gallery-grid">{shot("01","pv-photo-tall")}{shot("02")}{shot("03")}{shot("04","pv-photo-tall")}</div></div>;
-   case "thanks-bloom": return <div className="preview-canvas pv-gratitude">{word("A NOTE OF GRATITUDE","With\nappreciation.","For the thoughtfulness that made a difference.")}<div className="pv-botanical"><i/><i/><i/><i/><b/></div><span className="pv-gratitude-foot">A PERSONAL THANK-YOU</span></div>;
-   case "thanks-story": return <div className="preview-canvas pv-letter">{word("A LETTER FOR YOU","A few words\nof thanks.","Some things deserve to be said properly.")}<div className="pv-letter-paper"><span>Dear you,</span><i/><i/><i/><i/><b>With gratitude</b></div></div>;
-   case "congrats-spotlight": return <div className="preview-canvas pv-award">{word("RECOGNITION","This is\nyour moment.","A record of the focus, effort and achievement.")}<div className="pv-award-mark"><b>EXCELLENCE</b><strong>2026</strong><small>WELL EARNED</small></div></div>;
-   case "congrats-journey": return <div className="preview-canvas pv-progress">{word("THE JOURNEY","Look how\nfar you've come.","Progress is made one considered step at a time.")}<div className="pv-progress-steps"><span>01</span><i/><span>02</span><i/><span>03</span><i/><span>04</span></div><div className="pv-progress-photo">{shot("THE RESULT","pv-photo-wide")}</div></div>;
-   case "justbecause-moments": return <div className="preview-canvas pv-ordinary">{word("NO OCCASION REQUIRED","The art of\nordinary days.","A small archive of things worth keeping.")}<div className="pv-ordinary-row">{shot("01")}{shot("02","pv-photo-tall")}{shot("03")}</div><span className="pv-ordinary-foot">JUST BECAUSE</span></div>;
-   case "justbecause-surprise": return <div className="preview-canvas pv-envelope">{word("A NOTE, JUST BECAUSE","Something\nfor you.","No occasion. No reason. Just because.")}<div className="pv-envelope-card"><span>OPEN WHEN READY</span><b>For you.</b><i>──────────</i></div><span className="pv-envelope-foot">A SMALL SURPRISE</span></div>;
-   case "gift-explosion": return <div className="preview-canvas pv-gift">{word("THE GIFT EDITION","A moment\nwrapped up.","An opening sequence followed by the photographs inside.")}<div className="pv-gift-burst">{shot("01")}{shot("02")}{shot("03")}{shot("04")}</div><span className="pv-gift-foot">UNWRAP THE MEMORIES&nbsp; ↗</span></div>;
-   default:return <div className="preview-canvas pv-default">{word("A CELEBRATE EDITION",item.name,item.description)}{shot("01","pv-photo-wide")}</div>;
-  }
- })();
+ const href=`/create?occasion=${encodeURIComponent(item.occasion)}&template=${encodeURIComponent(item.id)}`;
  return <article className="template-card group">
-  <Link href={`/create?occasion=${encodeURIComponent(item.occasion)}&template=${encodeURIComponent(item.id)}`} aria-label={`Choose ${item.name} template`} className="block">
-   <div className={`template-card-preview ${large?"is-large":""}`}>{visual}<span className="template-preview-tag">DESIGN PREVIEW</span></div>
+  <Link href={href} aria-label={`Choose ${item.name} template`} className="block">
+   <div className={`template-card-preview actual-template-preview ${large?"is-large":""}`}>
+    <div className="actual-template-preview-stage">
+     <CelebrationExperience title="A little celebration for you" recipient="Someone special" message="Some moments deserve their own little place in the world. Here is a collection of memories, kind words and things worth celebrating." occasion={item.occasion} templateId={item.id} photos={templatePreviewPhotos} themeBg="#fff0ed" themeInk="#49333b" themeAccent="#e87989" customization={{_galleryLayout:"editorial"}}/>
+    </div>
+    <span className="template-preview-tag">LIVE TEMPLATE PREVIEW</span>
+   </div>
   </Link>
-  <div className="template-card-body"><div className="template-card-meta"><span>{item.occasion.replaceAll("-"," ")}</span><span>CELEBRATE STUDIO</span></div><h3>{item.name}</h3><p>{item.description}</p><Link href={`/create?occasion=${encodeURIComponent(item.occasion)}&template=${encodeURIComponent(item.id)}`} className="template-card-action">Customize this design <ArrowRight size={14}/></Link></div>
+  <div className="template-card-body"><div className="template-card-meta"><span>{item.occasion.replaceAll("-"," ")}</span><span>CELEBRATE STUDIO</span></div><h3>{item.name}</h3><p>{item.description}</p><Link href={href} className="template-card-action">Customize this design <ArrowRight size={14}/></Link></div>
  </article>;
 }
-
 function CelebrateMark({className=""}:{className?:string}){
  return <svg className={className} viewBox="0 0 48 48" fill="none" aria-hidden="true">
   <path d="M34.7 13.2a16.2 16.2 0 1 0 0 21.6" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round"/>

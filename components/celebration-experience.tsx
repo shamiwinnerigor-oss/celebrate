@@ -117,6 +117,7 @@ NaN
     backgroundAttachment: background.mode === "image" ? "fixed" : "scroll",
   } as React.CSSProperties;
   const hasCustomBackground = Boolean(background.mode);
+  const experienceRoot = useRef<HTMLDivElement>(null);
   const [letterOpen, setLetterOpen] = useState(false);
   const [activePhoto, setActivePhoto] = useState(0);
   const [surpriseOpen, setSurpriseOpen] = useState(false);
@@ -137,7 +138,7 @@ NaN
   const activeImage = safePhotos.length ? safePhotos[activePhoto % safePhotos.length] : "";
   const orderedPhotos = useMemo(() => safePhotos.map((photo, i) => ({ photo, i })).sort((a, b) => ((a.i * 7) % 11) - ((b.i * 7) % 11)), [safePhotos]);
   useEffect(() => {
-    const nodes = document.querySelectorAll<HTMLElement>(".celebrate-reveal");
+    const nodes = experienceRoot.current?.querySelectorAll<HTMLElement>(".celebrate-reveal") || [];
     if (!("IntersectionObserver" in window)) { nodes.forEach(n => n.classList.add("is-visible")); return; }
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); }
@@ -278,15 +279,15 @@ NaN
     const customizedDesign = Children.map(design, (child, index) => applyTemplateCustomization(child, `design.${index}`));
     const independentDecorations = decorations.map((item: any) => <span key={item.id} className={"celebrate-decoration decoration-"+(item.motion||"none")} style={{left:item.x+"%",top:item.y+"%",color:item.color,fontSize:item.size+"px",opacity:(Number(item.opacity)||85)/100,transform:"translate(-50%,-50%) rotate("+(Number(item.rotate)||0)+"deg)"}}>{item.symbol}</span>);
     const independentParticles = ambientEffect !== "none" ? Array.from({length:particleCount},(_,i)=><i key={i} style={{left:((i*47.73+11)%100)+"%",top:((i*31.17+7)%100)+"%",animationDelay:(-((i*1.73)%17))+"s",animationDuration:((ambientEffect==="snow"?[18,13,9][effectSpeed-1]:[24,16,10][effectSpeed-1])+(i%7)*.7)+"s"}}>{ambientEffect==="snow"?"❄":ambientEffect==="butterflies"?"🦋":ambientEffect==="petals"?(i%2===0?"✿":"❀"):""}</i>) : null;
-    return <div className={"celebration-experience template-" + templateId + " template-independent gallery-layout-"+galleryLayout} style={{"--celebrate-bg":background.mode === "solid" ? (background.color || themeBg) : background.mode === "gradient" ? (background.from || themeBg) : themeBg,"--celebrate-ink":themeInk,"--celebrate-accent":themeAccent,...customBackgroundStyle,backgroundColor:background.mode==="solid"?(background.color||themeBg):themeBg,color:themeInk,position:"relative"} as React.CSSProperties}>
+    return <div ref={experienceRoot} className={"celebration-experience template-" + templateId + " template-independent gallery-layout-"+galleryLayout} style={{"--celebrate-bg":background.mode === "solid" ? (background.color || themeBg) : background.mode === "gradient" ? (background.from || themeBg) : themeBg,"--celebrate-ink":themeInk,"--celebrate-accent":themeAccent,...customBackgroundStyle,backgroundColor:background.mode==="solid"?(background.color||themeBg):themeBg,color:themeInk,position:"relative"} as React.CSSProperties}>
       {decorations.length>0&&<div className="celebrate-decorations" aria-hidden="true">{independentDecorations}</div>}
       {ambientEffect!=="none"&&<div className={"ambient-effect ambient-"+ambientEffect+" intensity-"+effectIntensity+" speed-"+effectSpeed} aria-hidden="true">{independentParticles}</div>}
       {music && <BackgroundMusicPlayer music={music} />}
       {design}
-      <footer className="tpl-independent-footer"><span>✦　♡　✦</span><p>{ending}</p><small>{creatorName ? "MADE FOR YOU BY "+creatorName.toUpperCase()+" · " : ""}MADE WITH CELEBRATE</small></footer>
+      {makeEditableTextTree(<footer className="tpl-independent-footer"><span>✦　♡　✦</span><p>{ending}</p><small>{creatorName ? "MADE FOR YOU BY "+creatorName.toUpperCase()+" · " : ""}MADE WITH CELEBRATE</small></footer>, "independent-footer")}
     </div>;
   }
-  const giftExperience = <div className={`celebration-experience ${isChristmas ? "christmas-experience" : ""} ${hasCustomBackground ? "has-custom-background" : ""} occasion-${occasion} template-${templateId}`} style={{ "--celebrate-bg": background.mode === "solid" ? (background.color || themeBg) : background.mode === "gradient" ? (background.from || themeBg) : themeBg, "--celebrate-ink": themeInk, "--celebrate-accent": themeAccent, ...customBackgroundStyle } as React.CSSProperties}>
+  const giftExperience = <div ref={experienceRoot} className={`celebration-experience ${isChristmas ? "christmas-experience" : ""} ${hasCustomBackground ? "has-custom-background" : ""} occasion-${occasion} template-${templateId}`} style={{ "--celebrate-bg": background.mode === "solid" ? (background.color || themeBg) : background.mode === "gradient" ? (background.from || themeBg) : themeBg, "--celebrate-ink": themeInk, "--celebrate-accent": themeAccent, ...customBackgroundStyle } as React.CSSProperties}>
     <div className="celebrate-decorations" aria-hidden="true">{decorations.map((item: any) => <span key={item.id} className={"celebrate-decoration decoration-"+(item.motion||"none")} style={{left:item.x+"%",top:item.y+"%",color:item.color,fontSize:item.size+"px",opacity:(Number(item.opacity)||85)/100,transform:"translate(-50%,-50%) rotate("+(Number(item.rotate)||0)+"deg)"}}>{item.symbol}</span>)}</div>
     {ambientEffect!=="none" && <div className={"ambient-effect ambient-"+ambientEffect+" intensity-"+effectIntensity+" speed-"+effectSpeed} aria-hidden="true">{Array.from({length:particleCount},(_,i)=><i key={i} style={{left:((i*47.73+11)%100)+"%",top:((i*31.17+7)%100)+"%",animationDelay:(-((i*1.73)%17))+"s",animationDuration:((ambientEffect==="snow"?[18,13,9][effectSpeed-1]:[24,16,10][effectSpeed-1])+(i%7)*.7)+"s",["--drift" as any]:(((i*37)%150)-75)+"px",["--sway" as any]:(((i*19)%80)-40)+"px"} as React.CSSProperties}>{ambientEffect==="snow"?"❄":ambientEffect==="butterflies"?"🦋":ambientEffect==="petals"?(i%2===0?"✿":"❀"):""}</i>)}</div>}<div className="celebrate-atmosphere" aria-hidden="true">{Array.from({ length: 18 }, (_, i) => <i key={i} style={{ left: `${(i * 43) % 100}%`, top: `${(i * 31) % 100}%`, animationDelay: `${(i % 7) * -.8}s`, animationDuration: `${8 + (i % 6)}s` }} />)}</div>\n    {isChristmas && <div className="snowfall" aria-hidden="true">{Array.from({ length: 28 }, (_, i) => <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i % 9) * -1.7}s`, animationDuration: `${9 + (i % 7)}s`, opacity: .35 + (i % 5) * .12 }} />)}</div>}
     {music && <BackgroundMusicPlayer music={music} />}

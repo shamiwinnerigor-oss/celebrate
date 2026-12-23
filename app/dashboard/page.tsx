@@ -76,7 +76,7 @@ function TemplateCard({item,large=false}:{item:Template;large?:boolean}){
   <Link href={href} aria-label={`Choose ${item.name} template`} className="block">
    <div className={`template-card-preview actual-template-preview ${large?"is-large":""}`}>
     <div className="actual-template-preview-stage">
-     <CelebrationExperience title="A little celebration for you" recipient="Someone special" message="Some moments deserve their own little place in the world. Here is a collection of memories, kind words and things worth celebrating." occasion={item.occasion} templateId={item.id} photos={templatePreviewPhotos} themeBg="#fff0ed" themeInk="#49333b" themeAccent="#e87989" customization={{_galleryLayout:"editorial"}}/>
+     <CelebrationExperience title="A little celebration for you" recipient="Someone special" message="Some people make the world brighter just by being in it. Today is all about celebrating you and all the wonderful memories still to come." occasion={item.occasion} templateId={item.id} photos={templatePreviewPhotos} themeBg="#fff0ed" themeInk="#49333b" themeAccent="#e87989" customization={{_background:{mode:"gradient",color:"#fff0ed",from:"#fff0ed",to:"#f0edff",angle:135,overlay:12,pattern:"glow"},_galleryLayout:"editorial",_decorations:[],_ambientEffect:"none",_moments:{}}}/>
     </div>
     <span className="template-preview-tag">LIVE TEMPLATE PREVIEW</span>
    </div>

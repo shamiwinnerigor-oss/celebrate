@@ -2092,3 +2092,19 @@ html.dark .settings-theme-toggle{background:#202630;border-color:#394352;color:#
 html.dark .settings-notice.success{color:#8ed8b5}
 html.dark .settings-notice.error{color:#ff9b9b}
 @media(max-width:600px){.settings-card{padding:18px}.settings-theme-row{align-items:flex-start;flex-direction:column}.settings-theme-toggle{width:100%}}
+
+
+/* Quiet creator credit shared across Celebrate pages */
+.site-credit-footer{width:100%;min-height:76px;padding:22px 28px;display:flex;align-items:center;justify-content:center;gap:9px;border-top:1px solid #29263812;background:#fffdfa;color:#817c8b;font:500 12px/1.5 Arial,Helvetica,sans-serif;letter-spacing:.01em;text-align:center}
+.site-credit-divider{color:#c4bdc3}
+.site-credit-footer a{color:#494456;font-weight:700;text-decoration:none;transition:color .2s ease}
+.site-credit-footer a:hover{color:#d36d83}
+.site-credit-footer a:focus-visible{outline:2px solid #d36d83;outline-offset:4px;border-radius:3px}
+.dark .site-credit-footer{background:#0f1117;color:#9b9eaa;border-top-color:#ffffff14}
+.dark .site-credit-footer a{color:#e6e2ed}
+.dark .site-credit-footer a:hover{color:#f0a0b0}
+@media(max-width:480px){.site-credit-footer{min-height:68px;padding:18px 14px;font-size:11px}}
+
+.celebrate-creator-link{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:3px;transition:color .2s ease}
+.celebrate-creator-link:hover{color:var(--celebrate-accent)}
+.celebrate-creator-link:focus-visible{outline:2px solid var(--celebrate-accent);outline-offset:3px}

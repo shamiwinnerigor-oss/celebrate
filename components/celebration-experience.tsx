@@ -284,7 +284,7 @@ export default function CelebrationExperience({ title, recipient, message, occas
       {ambientEffect!=="none"&&<div className={"ambient-effect ambient-"+ambientEffect+" intensity-"+effectIntensity+" speed-"+effectSpeed} aria-hidden="true">{independentParticles}</div>}
       {music && <BackgroundMusicPlayer music={music} />}
       {design}
-      {makeEditableTextTree(<footer className="tpl-independent-footer"><span>✦　♡　✦</span><p>{ending}</p><small>{creatorName ? "MADE FOR YOU BY "+creatorName.toUpperCase()+" · " : ""}MADE WITH CELEBRATE</small></footer>, "independent-footer")}
+      {makeEditableTextTree(<footer className="tpl-independent-footer"><span>✦　♡　✦</span><p>{ending}</p><small>{creatorName ? "MADE FOR YOU BY "+creatorName.toUpperCase()+" · " : ""}MADE WITH CELEBRATE · BUILT BY <a href="https://igorwinner.vercel.app/" target="_blank" rel="noopener noreferrer" className="celebrate-creator-link">IGOR WINNER ↗</a></small></footer>, "independent-footer")}
     </div>;
   }
   const giftExperience = <div ref={experienceRoot} className={`celebration-experience ${isChristmas ? "christmas-experience" : ""} ${hasCustomBackground ? "has-custom-background" : ""} occasion-${occasion} template-${templateId}`} style={{ "--celebrate-bg": background.mode === "solid" ? (background.color || themeBg) : background.mode === "gradient" ? (background.from || themeBg) : themeBg, "--celebrate-ink": themeInk, "--celebrate-accent": themeAccent, ...customBackgroundStyle } as React.CSSProperties}>
@@ -362,7 +362,7 @@ export default function CelebrationExperience({ title, recipient, message, occas
       {surpriseOpen && <div className="surprise-reveal"><p>{isBirthday ? "May this year bring new adventures, kind people and countless reasons to smile." : isFriendship ? "Thank you for every laugh, every conversation and every ordinary day you made unforgettable." : isGraduation ? "Be proud of how far you have come, and stay curious about how far you can go." : isNewYear ? "Here is to fresh beginnings, brave ideas and moments worth remembering." : "You matter more than this little website can ever say."}</p></div>}
     </section>
 
-    <footer className="celebrate-ending celebrate-reveal"><span>{isChristmas ? "✧ ❄ ✧" : isBirthday ? "✺ ♡ ✺" : "✧ ♡ ✧"}</span><h2>{ending}</h2><p>Keep this little corner of the internet close. Come back whenever you want to relive this moment.</p><small>{creatorName ? `BUILT FOR YOU BY ${creatorName.toUpperCase()} · MADE WITH CELEBRATE` : "MADE WITH LOVE ON CELEBRATE"}</small></footer>
+    <footer className="celebrate-ending celebrate-reveal"><span>{isChristmas ? "✧ ❄ ✧" : isBirthday ? "✺ ♡ ✺" : "✧ ♡ ✧"}</span><h2>{ending}</h2><p>Keep this little corner of the internet close. Come back whenever you want to relive this moment.</p><small>{creatorName ? `BUILT FOR YOU BY ${creatorName.toUpperCase()} · MADE WITH CELEBRATE · BUILT BY IGOR WINNER` : "MADE WITH LOVE ON CELEBRATE · BUILT BY IGOR WINNER"}</small></footer>
   </div>;
   return <>{makeEditableTextTree(giftExperience)}</>;
 }

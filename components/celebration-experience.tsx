@@ -83,7 +83,7 @@ export default function CelebrationExperience({ title, recipient, message, occas
     if (!isValidElement(node)) return node;
     const props = node.props as { children?: React.ReactNode };
     const children = Children.map(props.children, (child, index) => makeEditableTextTree(child, `${path}.${index}`));
-    return cloneElement(node, { children });
+    return cloneElement(node as React.ReactElement<any>, { children });
   };
   const patternLayers = background.pattern === "dots"
     ? "radial-gradient(rgba(255,255,255,.24) 1.2px, transparent 1.4px)"

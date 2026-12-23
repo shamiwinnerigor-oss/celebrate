@@ -68,7 +68,7 @@ export function SiteHeader() {
         </div>
       </div>
       {open && <div className="floating-mobile-menu">
-        {(isDashboard ? workspaceLinks : publicLinks).map(link => <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}</Link>)}
+        {(isDashboard ? workspaceLinks : publicLinks).map(link => <a key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}</a>)}
         {isCreator && <Link href="/dashboard" onClick={() => setOpen(false)}>My celebrations</Link>}
         {signedIn ? <><Link href="/create" onClick={() => setOpen(false)}>Create a celebration</Link><Link href="/dashboard?tab=settings" onClick={() => setOpen(false)}>Account settings</Link><button type="button" onClick={signOut} className="floating-mobile-signout">Sign out</button></> : <Link href="/sign-in" onClick={() => setOpen(false)}>Log in</Link>}
       </div>}

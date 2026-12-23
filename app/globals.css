@@ -1971,3 +1971,80 @@ html.dark .dashboard-page [class*="border-[#d"] { border-color:#343d4b!important
 }
 
 .template-card-preview.actual-template-preview .template-preview-link { position:absolute; inset:0; z-index:3; display:block; }
+
+
+/* Restore the desktop navigation's compact-to-expanded hover interaction.
+   All workspace links remain available in the expanded state and on keyboard focus. */
+@media (min-width: 761px) {
+  .floating-site-header,
+  .floating-site-header:not(:hover):not(:focus-within) {
+    width: 245px !important;
+    max-width: calc(100% - 32px) !important;
+    transition: width .42s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease !important;
+  }
+  .floating-site-header:hover,
+  .floating-site-header:focus-within {
+    width: min(1180px, calc(100% - 32px)) !important;
+    max-width: calc(100% - 32px) !important;
+  }
+  .floating-site-header:not(:hover):not(:focus-within) .floating-nav-shell {
+    min-height: 58px !important;
+    gap: 8px !important;
+    padding: 8px 12px !important;
+  }
+  .floating-site-header:not(:hover):not(:focus-within) .floating-brand-word,
+  .floating-site-header:not(:hover):not(:focus-within) .floating-nav-links,
+  .floating-site-header:not(:hover):not(:focus-within) .floating-nav-cta,
+  .floating-site-header:not(:hover):not(:focus-within) .floating-account-email,
+  .floating-site-header:not(:hover):not(:focus-within) .floating-signout {
+    opacity: 0 !important;
+    max-width: 0 !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+  }
+  .floating-site-header:not(:hover):not(:focus-within) .floating-brand-word {
+    transform: translateX(-8px) !important;
+  }
+  .floating-site-header:not(:hover):not(:focus-within) .floating-nav-links {
+    flex: 0 1 0 !important;
+    gap: 0 !important;
+  }
+  .floating-site-header:not(:hover):not(:focus-within) .floating-nav-cta {
+    padding-inline: 0 !important;
+    transform: scale(.85) !important;
+  }
+  .floating-site-header:not(:hover):not(:focus-within) .floating-account-chip {
+    max-width: 30px !important;
+  }
+  .floating-site-header:not(:hover):not(:focus-within) .floating-theme-toggle {
+    opacity: .85 !important;
+  }
+  .floating-site-header:hover .floating-nav-links,
+  .floating-site-header:focus-within .floating-nav-links {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    opacity: 1 !important;
+    overflow: visible !important;
+    gap: clamp(7px, 1vw, 15px) !important;
+  }
+  .floating-site-header:hover .floating-brand-word,
+  .floating-site-header:focus-within .floating-brand-word,
+  .floating-site-header:hover .floating-nav-cta,
+  .floating-site-header:focus-within .floating-nav-cta,
+  .floating-site-header:hover .floating-account-email,
+  .floating-site-header:focus-within .floating-account-email,
+  .floating-site-header:hover .floating-signout,
+  .floating-site-header:focus-within .floating-signout {
+    opacity: 1 !important;
+    max-width: initial !important;
+    overflow: visible !important;
+    transform: none !important;
+    pointer-events: auto !important;
+  }
+  .floating-site-header:hover .floating-account-chip,
+  .floating-site-header:focus-within .floating-account-chip {
+    max-width: 190px !important;
+  }
+}

@@ -1663,3 +1663,38 @@ html.dark .celebrate-brand-mark{background:#a16f56;color:#fff}
   .dashboard-page .dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   .dashboard-page .workspace-content .mt-5.grid{grid-template-columns:1fr!important}
 }
+
+/* Workspace navigation: keep desktop destinations visible and make them easy to activate. */
+@media (min-width: 701px) {
+  .floating-site-header:not(:hover):not(:focus-within) .floating-nav-links {
+    opacity: 1 !important;
+    max-width: none !important;
+    overflow: visible !important;
+    gap: clamp(9px, 1.15vw, 17px) !important;
+  }
+  .floating-site-header:not(:hover):not(:focus-within) .floating-nav-cta,
+  .floating-site-header:not(:hover):not(:focus-within) .floating-account-email,
+  .floating-site-header:not(:hover):not(:focus-within) .floating-signout {
+    opacity: 1 !important;
+    max-width: none !important;
+    padding-inline: initial;
+    overflow: visible !important;
+    transform: none !important;
+  }
+  .floating-nav-links a { position: relative; z-index: 2; padding: 10px 2px; }
+  .floating-nav-links a[aria-current="page"] { color: #fff; }
+}
+.overview-recent,.overview-quick { min-width: 0; }
+.overview-recent-row { border-color: #e9e2d9; }
+.overview-edit-link { padding: 8px 12px; border: 1px solid #e4ddd3; color: #80634f; font-size: 11px; font-weight: 750; }
+.overview-action { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; padding:14px 13px; border:1px solid #e8e1d8; background:#fff; text-align:left; color:#30352e; transition:background .2s,border-color .2s,transform .2s; }
+.overview-action:hover { background:#f5f1ea; border-color:#cdbba9; transform:translateX(2px); }
+.overview-action span { display:grid; gap:4px; }
+.overview-action b { font-size:12px; }
+.overview-action small { color:#827d73; font-size:10px; }
+html.dark .overview-recent-row { border-color:#3b473d; }
+html.dark .overview-edit-link,.dark .overview-action { border-color:#414b40; color:#e8e5d9; background:#202922; }
+html.dark .overview-action small { color:#a9ada2; }
+@media(max-width:700px) {
+  .floating-mobile-menu a { min-height:44px; display:flex; align-items:center; }
+}

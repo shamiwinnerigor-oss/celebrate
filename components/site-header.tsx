@@ -55,6 +55,9 @@ export function SiteHeader() {
   const publicLinks = [{ href: "/#occasions", label: "Occasions" }, { href: "/#how-it-works", label: "How it works" }, { href: "/#inspiration", label: "Inspiration" }];
   const workspaceLinks = [{ href: "/dashboard", label: "Overview" }, { href: "/dashboard?tab=templates", label: "Templates" }, { href: "/dashboard?tab=celebrations", label: "Celebrations" }, { href: "/dashboard?tab=drafts", label: "Drafts" }, { href: "/dashboard?tab=shared", label: "Shared" }, { href: "/dashboard?tab=favorites", label: "Favorites" }, { href: "/dashboard?tab=settings", label: "Settings" }];
 
+  // Shared celebration pages are standalone experiences, without platform navigation.
+  if (pathname.startsWith("/c/")) return null;
+
   return (
     <header className="site-header floating-site-header">
       <div className="floating-nav-shell">

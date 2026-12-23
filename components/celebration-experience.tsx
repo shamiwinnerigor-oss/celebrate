@@ -71,6 +71,20 @@ export default function CelebrationExperience({ title, recipient, message, occas
   const galleryLayout = customization._galleryLayout || "editorial";
   const moments = customization._moments && typeof customization._moments === "object" ? customization._moments : {};
   const templateText = customization._templateText && typeof customization._templateText === "object" ? customization._templateText as Record<string, string> : {};
+  const makeEditableTextTree = (node: React.ReactNode, path = "gift"): React.ReactNode => {
+    if (typeof node === "string" || typeof node === "number") {
+      const key = `${templateId}:${path}`;
+      const fallback = String(node);
+      const value = typeof templateText[key] === "string" ? templateText[key] : fallback;
+      return editableText
+NaN
+        : value;
+    }
+    if (!isValidElement(node)) return node;
+    const props = node.props as { children?: React.ReactNode };
+    const children = Children.map(props.children, (child, index) => makeEditableTextTree(child, `${path}.${index}`));
+    return cloneElement(node, { children });
+  };
   const patternLayers = background.pattern === "dots"
     ? "radial-gradient(rgba(255,255,255,.24) 1.2px, transparent 1.4px)"
     : background.pattern === "grid"
@@ -272,7 +286,7 @@ NaN
       <footer className="tpl-independent-footer"><span>✦　♡　✦</span><p>{ending}</p><small>{creatorName ? "MADE FOR YOU BY "+creatorName.toUpperCase()+" · " : ""}MADE WITH CELEBRATE</small></footer>
     </div>;
   }
-  return <div className={`celebration-experience ${isChristmas ? "christmas-experience" : ""} ${hasCustomBackground ? "has-custom-background" : ""} occasion-${occasion} template-${templateId}`} style={{ "--celebrate-bg": background.mode === "solid" ? (background.color || themeBg) : background.mode === "gradient" ? (background.from || themeBg) : themeBg, "--celebrate-ink": themeInk, "--celebrate-accent": themeAccent, ...customBackgroundStyle } as React.CSSProperties}>
+  const giftExperience = <div className={`celebration-experience ${isChristmas ? "christmas-experience" : ""} ${hasCustomBackground ? "has-custom-background" : ""} occasion-${occasion} template-${templateId}`} style={{ "--celebrate-bg": background.mode === "solid" ? (background.color || themeBg) : background.mode === "gradient" ? (background.from || themeBg) : themeBg, "--celebrate-ink": themeInk, "--celebrate-accent": themeAccent, ...customBackgroundStyle } as React.CSSProperties}>
     <div className="celebrate-decorations" aria-hidden="true">{decorations.map((item: any) => <span key={item.id} className={"celebrate-decoration decoration-"+(item.motion||"none")} style={{left:item.x+"%",top:item.y+"%",color:item.color,fontSize:item.size+"px",opacity:(Number(item.opacity)||85)/100,transform:"translate(-50%,-50%) rotate("+(Number(item.rotate)||0)+"deg)"}}>{item.symbol}</span>)}</div>
     {ambientEffect!=="none" && <div className={"ambient-effect ambient-"+ambientEffect+" intensity-"+effectIntensity+" speed-"+effectSpeed} aria-hidden="true">{Array.from({length:particleCount},(_,i)=><i key={i} style={{left:((i*47.73+11)%100)+"%",top:((i*31.17+7)%100)+"%",animationDelay:(-((i*1.73)%17))+"s",animationDuration:((ambientEffect==="snow"?[18,13,9][effectSpeed-1]:[24,16,10][effectSpeed-1])+(i%7)*.7)+"s",["--drift" as any]:(((i*37)%150)-75)+"px",["--sway" as any]:(((i*19)%80)-40)+"px"} as React.CSSProperties}>{ambientEffect==="snow"?"❄":ambientEffect==="butterflies"?"🦋":ambientEffect==="petals"?(i%2===0?"✿":"❀"):""}</i>)}</div>}<div className="celebrate-atmosphere" aria-hidden="true">{Array.from({ length: 18 }, (_, i) => <i key={i} style={{ left: `${(i * 43) % 100}%`, top: `${(i * 31) % 100}%`, animationDelay: `${(i % 7) * -.8}s`, animationDuration: `${8 + (i % 6)}s` }} />)}</div>\n    {isChristmas && <div className="snowfall" aria-hidden="true">{Array.from({ length: 28 }, (_, i) => <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i % 9) * -1.7}s`, animationDuration: `${9 + (i % 7)}s`, opacity: .35 + (i % 5) * .12 }} />)}</div>}
     {music && <BackgroundMusicPlayer music={music} />}
@@ -349,4 +363,5 @@ NaN
 
     <footer className="celebrate-ending celebrate-reveal"><span>{isChristmas ? "✧ ❄ ✧" : isBirthday ? "✺ ♡ ✺" : "✧ ♡ ✧"}</span><h2>{ending}</h2><p>Keep this little corner of the internet close. Come back whenever you want to relive this moment.</p><small>{creatorName ? `BUILT FOR YOU BY ${creatorName.toUpperCase()} · MADE WITH CELEBRATE` : "MADE WITH LOVE ON CELEBRATE"}</small></footer>
   </div>;
+  return <>{makeEditableTextTree(giftExperience)}</>;
 }

@@ -1,6 +1,5 @@
 "use client";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { useEffect,useMemo,useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { Plus,LogOut,ExternalLink,Globe,Lock,EyeOff,LayoutTemplate,Images,ArrowRight,UserRound,ShieldCheck,ChevronDown,Home,FileClock,Share2,Heart,Settings,Search,FolderOpen } from "lucide-react";
@@ -32,10 +31,9 @@ const templates:Template[]=[
 ];
 const categories=["All","Birthday","Friendship","Christmas","Graduation","New Year","Anniversary","Thank-you","Congratulations","Just because"];
 export default function Dashboard(){
- const searchParams=useSearchParams();
  const [email,setEmail]=useState(""),[items,setItems]=useState<Celebration[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState(""),[tab,setTab]=useState<"overview"|"templates"|"celebrations"|"drafts"|"shared"|"favorites"|"settings">("overview"),[category,setCategory]=useState("All"),[favorites,setFavorites]=useState<string[]>([]),[templateSearch,setTemplateSearch]=useState("");
  useEffect(()=>{let alive=true;(async()=>{try{const s=createClient();const {data:{user},error:authError}=await s.auth.getUser();if(authError)throw authError;if(!user){window.location.replace("/sign-in?next=%2Fdashboard");return;}if(!alive)return;setEmail(user.email||"");const {data,error:queryError}=await s.from("celebrations").select("id,slug,title,occasion,created_at,published,visibility").eq("user_id",user.id).order("created_at",{ascending:false});if(queryError)throw queryError;if(alive)setItems(data||[]);}catch(err){if(alive)setError(err instanceof Error?err.message:"We couldn't load your celebrations.");}finally{if(alive)setLoading(false);}})();return()=>{alive=false};},[]);
- useEffect(()=>{const requested=searchParams.get("tab");if(requested&&["overview","templates","celebrations","drafts","shared","favorites","settings"].includes(requested))setTab(requested as "overview"|"templates"|"celebrations"|"drafts"|"shared"|"favorites"|"settings");},[searchParams]);
+ useEffect(()=>{const requested=new URLSearchParams(window.location.search).get("tab");if(requested&&["overview","templates","celebrations","drafts","shared","favorites","settings"].includes(requested))setTab(requested as "overview"|"templates"|"celebrations"|"drafts"|"shared"|"favorites"|"settings");},[]);
  const filtered=useMemo(()=>templates.filter(t=>(category==="All"||t.occasion.toLowerCase()===category.toLowerCase().replaceAll(" ","-"))&&(`${t.name} ${t.description} ${t.occasion}`).toLowerCase().includes(templateSearch.toLowerCase())),[category,templateSearch]);
  useEffect(()=>{try{setFavorites(JSON.parse(localStorage.getItem("celebrate:favorites")||"[]"));}catch{setFavorites([]);}},[]);
  function toggleFavorite(id:string){setFavorites(current=>{const next=current.includes(id)?current.filter(x=>x!==id):[...current,id];localStorage.setItem("celebrate:favorites",JSON.stringify(next));return next;});}

@@ -1545,3 +1545,34 @@ html.dark .celebrate-brand-mark{background:#a16f56;color:#fff}
  .floating-mobile-menu a:hover{background:#ffffff10}
 }
 @media(prefers-reduced-motion:reduce){.floating-site-header{animation:none!important}}
+
+
+/* Compact-to-expanded navigation interaction */
+.floating-site-header{width:max-content;max-width:calc(100% - 28px);transition:width .48s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,filter .35s ease}
+.floating-nav-shell{min-height:58px;transition:padding .45s ease,min-height .45s ease,gap .45s ease}
+.floating-brand-word,.floating-nav-links,.floating-nav-cta,.floating-account-email,.floating-signout,.floating-nav-login{transition:opacity .25s ease,transform .4s ease,max-width .4s ease}
+.floating-site-header:not(:hover):not(:focus-within){width:245px}
+.floating-site-header:not(:hover):not(:focus-within) .floating-nav-shell{gap:8px;padding-inline:12px}
+.floating-site-header:not(:hover):not(:focus-within) .floating-brand-word{opacity:0;max-width:0;overflow:hidden;transform:translateX(-8px)}
+.floating-site-header:not(:hover):not(:focus-within) .floating-nav-links{opacity:0;max-width:0;overflow:hidden;gap:0}
+.floating-site-header:not(:hover):not(:focus-within) .floating-nav-cta{opacity:0;max-width:0;padding-inline:0;overflow:hidden;transform:scale(.8)}
+.floating-site-header:not(:hover):not(:focus-within) .floating-account-email{opacity:0;max-width:0;overflow:hidden}
+.floating-site-header:not(:hover):not(:focus-within) .floating-signout{opacity:0;width:0;padding:0;border:0;overflow:hidden}
+.floating-site-header:not(:hover):not(:focus-within) .floating-theme-toggle{opacity:.7}
+.floating-account-chip{display:flex;align-items:center;gap:8px;max-width:190px;min-width:0;color:#f2f0ec;font-size:11px;font-weight:650}
+.floating-account-email{display:block;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.floating-account-avatar{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:#d7b49d;color:#24231f;font-size:10px;font-weight:850}
+.floating-signout{display:grid;place-items:center;width:32px;height:32px;border:1px solid #ffffff1b;border-radius:50%;background:#ffffff0a;color:#d8d5d0;cursor:pointer}
+.floating-menu-toggle{display:grid;flex:0 0 35px}
+.floating-mobile-signout{padding:12px 13px;border:0;border-radius:11px;background:transparent;text-align:left;color:#e8e7e4;font-size:13px;cursor:pointer}
+.floating-mobile-signout:hover{background:#ffffff10}
+@media(max-width:760px){
+ .floating-site-header,.floating-site-header:not(:hover):not(:focus-within){width:calc(100% - 20px);max-width:none}
+ .floating-brand-word{opacity:1!important;max-width:130px!important;transform:none!important}
+ .floating-nav-links{display:none!important}
+ .floating-nav-cta{opacity:1!important;max-width:130px!important;padding:10px 12px!important;transform:none!important}
+ .floating-account-email{display:none}
+ .floating-signout{display:none}
+ .floating-theme-toggle{display:none}
+}
+@media(prefers-reduced-motion:reduce){.floating-site-header,.floating-nav-shell,.floating-site-header *{transition:none!important}}

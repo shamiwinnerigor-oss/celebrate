@@ -56,7 +56,7 @@ export function SiteHeader() {
         </Link>
 
         <nav className="floating-nav-links" aria-label="Main navigation">
-          {isDashboard ? workspaceLinks.map(link => <Link key={link.href} href={link.href}>{link.label}</Link>) :
+          {isDashboard ? workspaceLinks.map(link => <a key={link.href} href={link.href} aria-current={new URLSearchParams(typeof window !== "undefined" ? window.location.search : "").get("tab") === (link.href.split("tab=")[1] || "overview") ? "page" : undefined}>{link.label}</a>) :
             isCreator ? <><Link href="/dashboard">My celebrations</Link><span className="floating-nav-current">Create</span></> :
             <>{publicLinks.map(link => <Link key={link.href} href={link.href}>{link.label}</Link>)}</>}
         </nav>

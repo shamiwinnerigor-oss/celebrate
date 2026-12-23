@@ -2119,3 +2119,19 @@ body{padding-bottom:0}
 .dark .make-yours-cta{background:linear-gradient(135deg,#171b22,#20232b);color:#f1edf0;border-color:rgba(255,255,255,.1)}
 .dark .make-yours-cta .section-label{color:#c39ba6}.dark .make-yours-cta>p:not(.section-label){color:#b4b0b9}.dark .make-yours-button{background:#eee5e8;color:#29232a;border-color:rgba(255,255,255,.25)}
 @media(max-width:600px){.make-yours-cta{padding:48px 20px}.make-yours-cta>p:not(.section-label){font-size:13px}}
+
+
+/* Dark mode: keep the entire dashboard canvas dark, including legacy decorative layers. */
+html.dark body:has(.dashboard-page) {
+  background:#0f1117!important;
+}
+html.dark .dashboard-page,
+html.dark main.dashboard-page {
+  background:#0f1117!important;
+  background-color:#0f1117!important;
+}
+html.dark .dashboard-page:before,
+html.dark main.dashboard-page:before {
+  background:#0f1117!important;
+  background-image:none!important;
+}

@@ -51,8 +51,8 @@ const occasionTemplates: Record<string, { id: string; name: string; detail: stri
     { id: "newyear-yearbook", name: "The year in review", detail: "A visual recap of favourite moments and new hopes.", icon: "🥂" },
   ],
   anniversary: [
-    { id: "anniversary-timeline", name: "Our story so far", detail: "A chapter-like journey through meaningful moments.", icon: "💫" },
-    { id: "anniversary-gallery", name: "A gallery of us", detail: "An editorial photo experience with a personal message.", icon: "♡" },
+    { id: "anniversary-timeline", name: "The years between us", detail: "A cinematic anniversary experience built around dates, milestones and intimate memory chapters.", icon: "💫" },
+    { id: "anniversary-gallery", name: "The keepsake edition", detail: "A magazine-inspired anniversary feature with a dramatic cover, oversized portraits and a closing letter.", icon: "♡" },
   ],
   "thank-you": [
     { id: "thanks-bloom", name: "A little gratitude garden", detail: "A gentle reveal experience with photos and thoughtful words.", icon: "🌷" },
@@ -380,8 +380,8 @@ export default function CreatePage() {
         </section>
 
         <section id="section-experience" className="soft-card p-5">
-          <div className="flex items-center justify-between"><div><p className="eyebrow">02 · Choose a story format</p><h2 className="font-extrabold">Choose your experience</h2></div><span className="text-xs text-[#96909e]">{templates.length} designs</span></div>
-          <p className="mt-1 text-xs leading-5 text-[#898493]">These are different page experiences, not just photo arrangements.</p>
+          <div className="flex items-center justify-between"><div><p className="eyebrow">02 · Select a design</p><h2 className="font-extrabold">Choose your template</h2></div><span className="text-xs text-[#96909e]">{templates.length} designs</span></div>
+          <p className="mt-1 text-xs leading-5 text-[#898493]">Every template is its own visual concept, with a distinct composition, atmosphere and way of presenting your memories. Choose the design you want—not a generic page format.</p>
           <div className="mt-4 space-y-2">
             {templates.map(t => <button key={t.id} type="button" onClick={() => setTemplateId(t.id)} className={`w-full rounded-2xl border p-3 text-left transition ${templateId === t.id ? "border-[#315d45] bg-[#f0f7f1] ring-1 ring-[#315d45]" : "border-[#eee9ed] bg-white hover:border-[#cfc5ce]"}`}>
               <div className="flex items-start gap-3"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#f5f2f4] text-lg">{t.icon}</span><span className="min-w-0 flex-1"><span className="flex items-center justify-between gap-2 text-sm font-extrabold">{t.name}{templateId === t.id && <Check size={16} className="shrink-0 text-[#315d45]"/>}</span><span className="mt-1 block text-xs leading-5 text-[#817c8b]">{t.detail}</span></span></div>

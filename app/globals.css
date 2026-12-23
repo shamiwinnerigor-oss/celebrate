@@ -1953,14 +1953,16 @@ html.dark .dashboard-page [class*="border-[#d"] { border-color:#343d4b!important
 .template-card-preview.actual-template-preview { height:236px; overflow:hidden; position:relative; background:#eee8e1; }
 .template-card-preview.actual-template-preview.is-large { height:286px; }
 .actual-template-preview-stage {
-  width:384.62%;
-  height:900px;
-  transform:scale(.26);
+  width:500%;
+  height:1180px;
+  transform:scale(.2);
   transform-origin:top left;
   overflow:hidden;
   pointer-events:none;
 }
-.actual-template-preview-stage .celebration-experience { width:100%; min-height:900px; }
+.actual-template-preview-stage .celebration-experience { width:100%; min-height:1180px; }
+.template-card-preview.actual-template-preview.is-large .actual-template-preview-stage { height:1430px; }
+.template-card-preview.actual-template-preview.is-large .celebration-experience { min-height:1430px; }
 .template-editable-text { cursor:text; }
 .template-editable-text:focus {
   outline:2px solid color-mix(in srgb,var(--celebrate-accent) 70%,transparent);

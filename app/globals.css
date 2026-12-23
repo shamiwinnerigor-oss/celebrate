@@ -1947,3 +1947,23 @@ html.dark .dashboard-page [class*="border-[#d"] { border-color:#343d4b!important
   .floating-theme-toggle { display:grid!important; }
   .floating-nav-shell { gap:8px!important; }
 }
+
+
+/* Template previews use the exact same experience component as the creator and shared page. */
+.template-card-preview.actual-template-preview { height:236px; overflow:hidden; position:relative; background:#eee8e1; }
+.template-card-preview.actual-template-preview.is-large { height:286px; }
+.actual-template-preview-stage {
+  width:384.62%;
+  height:900px;
+  transform:scale(.26);
+  transform-origin:top left;
+  overflow:hidden;
+  pointer-events:none;
+}
+.actual-template-preview-stage .celebration-experience { width:100%; min-height:900px; }
+.template-editable-text { cursor:text; }
+.template-editable-text:focus {
+  outline:2px solid color-mix(in srgb,var(--celebrate-accent) 70%,transparent);
+  outline-offset:3px;
+  border-radius:3px;
+}

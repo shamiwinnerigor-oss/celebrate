@@ -2094,17 +2094,18 @@ html.dark .settings-notice.error{color:#ff9b9b}
 @media(max-width:600px){.settings-card{padding:18px}.settings-theme-row{align-items:flex-start;flex-direction:column}.settings-theme-toggle{width:100%}}
 
 
-/* Quiet creator credit shared across Celebrate pages */
-.site-credit-footer{width:100%;min-height:76px;padding:22px 28px;display:flex;align-items:center;justify-content:center;gap:9px;border-top:1px solid #29263812;background:#fffdfa;color:#817c8b;font:500 12px/1.5 Arial,Helvetica,sans-serif;letter-spacing:.01em;text-align:center}
-.site-credit-divider{color:#c4bdc3}
-.site-credit-footer a{color:#494456;font-weight:700;text-decoration:none;transition:color .2s ease}
-.site-credit-footer a:hover{color:#d36d83}
-.site-credit-footer a:focus-visible{outline:2px solid #d36d83;outline-offset:4px;border-radius:3px}
-.dark .site-credit-footer{background:#0f1117;color:#9b9eaa;border-top-color:#ffffff14}
-.dark .site-credit-footer a{color:#e6e2ed}
+/* Persistent creator credit: always visible while browsing */
+body{padding-bottom:62px}
+.site-credit-footer{position:fixed;z-index:1200;left:0;right:0;bottom:0;width:100%;min-height:62px;padding:11px 20px;display:flex;align-items:center;justify-content:center;gap:12px;background:#292638;color:#d8d3df;border-top:1px solid #ffffff22;box-shadow:0 -8px 28px #17132120;font:600 11px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.12em;text-align:center}
+.site-credit-label{font-size:9px;font-weight:700;letter-spacing:.18em;color:#c7bdce}
+.site-credit-footer a{display:inline-flex;align-items:center;gap:7px;color:#fffaf5;font-size:13px;font-weight:800;letter-spacing:.1em;text-decoration:none;transition:color .2s ease,transform .2s ease}
+.site-credit-footer a:hover{color:#f0b2bf;transform:translateY(-1px)}
+.site-credit-footer a:focus-visible{outline:2px solid #f0b2bf;outline-offset:5px;border-radius:3px}
+.dark .site-credit-footer{background:#080a0f;color:#d4d8e1;border-top-color:#ffffff20}
+.dark .site-credit-label{color:#aeb5c2}
+.dark .site-credit-footer a{color:#fff}
 .dark .site-credit-footer a:hover{color:#f0a0b0}
-@media(max-width:480px){.site-credit-footer{min-height:68px;padding:18px 14px;font-size:11px}}
-
+@media(max-width:480px){body{padding-bottom:58px}.site-credit-footer{min-height:58px;padding:10px 12px;gap:9px}.site-credit-label{font-size:8px}.site-credit-footer a{font-size:12px}}
 .celebrate-creator-link{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:3px;transition:color .2s ease}
 .celebrate-creator-link:hover{color:var(--celebrate-accent)}
 .celebrate-creator-link:focus-visible{outline:2px solid var(--celebrate-accent);outline-offset:3px}

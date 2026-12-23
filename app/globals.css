@@ -1589,3 +1589,77 @@ html.dark .celebrate-brand-mark{background:#a16f56;color:#fff}
  .floating-site-header{width:calc(100% - 20px)}
  .floating-mobile-menu{max-height:calc(100vh - 90px);overflow-y:auto}
 }
+
+
+/* Dashboard navigation/layout correction: keep every workspace destination visible. */
+@media(min-width:761px){
+  .floating-site-header,
+  .floating-site-header:not(:hover):not(:focus-within){
+    width:min(1180px,calc(100% - 32px))!important;
+    max-width:calc(100% - 32px)!important;
+  }
+  .floating-nav-shell,
+  .floating-site-header:not(:hover):not(:focus-within) .floating-nav-shell{
+    min-height:60px!important;
+    gap:clamp(8px,1vw,15px)!important;
+    padding:8px 13px!important;
+  }
+  .floating-brand-word,
+  .floating-site-header:not(:hover):not(:focus-within) .floating-brand-word{
+    opacity:1!important;
+    max-width:150px!important;
+    overflow:visible!important;
+    transform:none!important;
+  }
+  .floating-nav-links,
+  .floating-site-header:not(:hover):not(:focus-within) .floating-nav-links{
+    display:flex!important;
+    flex:1 1 auto!important;
+    min-width:0!important;
+    max-width:none!important;
+    opacity:1!important;
+    overflow:visible!important;
+    gap:clamp(7px,1vw,15px)!important;
+  }
+  .floating-nav-links a{font-size:clamp(9px,.85vw,11px)!important}
+  .floating-nav-cta,
+  .floating-site-header:not(:hover):not(:focus-within) .floating-nav-cta{
+    opacity:1!important;
+    max-width:120px!important;
+    padding:9px 11px!important;
+    transform:none!important;
+  }
+  .floating-account-email,
+  .floating-site-header:not(:hover):not(:focus-within) .floating-account-email{
+    opacity:1!important;
+    max-width:90px!important;
+  }
+  .floating-signout,
+  .floating-site-header:not(:hover):not(:focus-within) .floating-signout{
+    opacity:1!important;
+    width:32px!important;
+    padding:initial!important;
+  }
+}
+.dashboard-page{display:block!important;width:100%!important;max-width:none!important;overflow-x:clip!important}
+.dashboard-page>.container{
+  display:block!important;
+  width:min(1320px,calc(100% - 64px))!important;
+  max-width:1320px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+.dashboard-page .workspace-layout,
+.dashboard-page .workspace-content{display:block!important;width:100%!important;min-width:0!important}
+.dashboard-page .dashboard-stats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%!important}
+.dashboard-page .dashboard-section-heading{width:100%!important}
+.dashboard-page .workspace-content .mt-5.grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;width:100%!important}
+.dashboard-page .template-card{width:100%!important;min-width:0!important}
+@media(max-width:900px){
+  .dashboard-page>.container{width:calc(100% - 36px)!important}
+  .dashboard-page .workspace-content .mt-5.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:560px){
+  .dashboard-page .dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .dashboard-page .workspace-content .mt-5.grid{grid-template-columns:1fr!important}
+}

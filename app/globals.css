@@ -2109,17 +2109,19 @@ body{padding-bottom:0}
 .celebrate-creator-link:focus-visible{outline:2px solid var(--celebrate-accent);outline-offset:3px}
 
 
-/* Shared celebration invitation to create another */
-.make-yours-cta{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:clamp(44px,7vw,88px) 22px;text-align:center;background:linear-gradient(135deg,rgba(255,255,255,.76),rgba(248,241,238,.9));color:#49333b;border-top:1px solid rgba(73,51,59,.1)}
-.make-yours-cta .section-label{margin:0;color:#9b7880;letter-spacing:.2em;font-size:10px;font-weight:700}
-.make-yours-cta h2{max-width:680px;margin:0;font-family:inherit;font-size:clamp(28px,4.5vw,48px);line-height:1.08;font-weight:500;letter-spacing:-.04em}
-.make-yours-cta>p:not(.section-label){max-width:480px;margin:0;color:#776a70;font-size:14px;line-height:1.7}
-.make-yours-button{display:inline-flex;align-items:center;gap:14px;margin-top:10px;padding:14px 23px;border:1px solid rgba(73,51,59,.32);border-radius:999px;background:#49333b;color:#fffaf5;text-decoration:none;font-size:13px;font-weight:600;transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
-.make-yours-button:hover{transform:translateY(-2px);background:#654651;box-shadow:0 10px 28px rgba(73,51,59,.16)}
-.dark .make-yours-cta{background:linear-gradient(135deg,#171b22,#20232b);color:#f1edf0;border-color:rgba(255,255,255,.1)}
-.dark .make-yours-cta .section-label{color:#c39ba6}.dark .make-yours-cta>p:not(.section-label){color:#b4b0b9}.dark .make-yours-button{background:#eee5e8;color:#29232a;border-color:rgba(255,255,255,.25)}
-@media(max-width:600px){.make-yours-cta{padding:48px 20px}.make-yours-cta>p:not(.section-label){font-size:13px}}
-
+/* Persistent bottom-centre action on shared celebrations. */
+.make-yours-floating{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:1100;
+  display:inline-flex;align-items:center;justify-content:center;gap:13px;min-height:50px;padding:0 25px;
+  border:1px solid rgba(255,255,255,.42);border-radius:999px;background:rgba(28,30,34,.94);color:#fff;
+  box-shadow:0 10px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.12);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);text-decoration:none;font-size:13px;font-weight:650;letter-spacing:.01em;
+  transition:transform .2s ease,background .2s ease,box-shadow .2s ease;
+}
+.make-yours-floating:hover{transform:translate(-50%,-3px);background:rgba(12,14,17,.98);box-shadow:0 14px 38px rgba(0,0,0,.34)}
+.make-yours-floating span{font-size:17px;line-height:1}
+.make-yours-floating:focus-visible{outline:3px solid #d8ad8e;outline-offset:4px}
+@media(max-width:600px){.make-yours-floating{bottom:calc(14px + env(safe-area-inset-bottom));min-height:48px;padding:0 23px;font-size:12px}}
 
 /* Dark mode: keep the entire dashboard canvas dark, including legacy decorative layers. */
 html.dark body:has(.dashboard-page) {

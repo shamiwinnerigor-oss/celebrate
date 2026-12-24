@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRef, useState, useEffect } from "react";
 import { createClient } from "@/lib/supabase/client";
 import CelebrationExperience from "@/components/celebration-experience";
+import { clearCreatorDraft, loadCreatorDraft, saveCreatorDraft } from "@/lib/guest-draft";
 import { ArrowLeft, Download, ImagePlus, Sparkles, Link2, Trash2, Check } from "lucide-react";
 
 type Photo = { url: string; file?: File; storedValue?: string };
@@ -162,6 +163,8 @@ export default function CreatePage() {
   const [editId, setEditId] = useState<string | null>(null);
   const [editSlug, setEditSlug] = useState<string | null>(null);
   const [editLoading, setEditLoading] = useState(false);
+  const [draftReady, setDraftReady] = useState(false);
+  const [draftStatus, setDraftStatus] = useState<"loading" | "saved" | "saving" | "">("loading");
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [published, setPublished] = useState("");
@@ -178,10 +181,51 @@ export default function CreatePage() {
       const requestedOccasion = params.get("occasion");
       const requestedTemplate = params.get("template");
       if (!requestedId) {
-        const nextOccasion = requestedOccasion || "birthday";
-        if (requestedOccasion) setOccasion(requestedOccasion);
-        if (requestedTemplate && templateOptions(nextOccasion).some(template => template.id === requestedTemplate)) setTemplateId(requestedTemplate);
-        else setTemplateId("blank");
+        try {
+          const draft = await loadCreatorDraft<any>();
+          if (!active) return;
+          if (draft) {
+            setTitle(draft.title ?? "A little celebration for you");
+            setRecipient(draft.recipient ?? "Someone special");
+            setRelationship(draft.relationship ?? "");
+            setCreatorName(draft.creatorName ?? "");
+            setMessage(draft.message ?? "");
+            setOccasion(draft.occasion ?? requestedOccasion ?? "birthday");
+            setVisibility(draft.visibility ?? "public");
+            setTemplateId(draft.templateId ?? (requestedTemplate || "blank"));
+            if (draft.theme) setTheme(draft.theme);
+            if (draft.customization) setCustomization(draft.customization);
+            if (draft.background) {
+              const restoredBackgroundUrl = draft.backgroundFile ? URL.createObjectURL(draft.backgroundFile) : draft.background.imageUrl;
+              setBackground({ ...draft.background, imageUrl: restoredBackgroundUrl });
+            }
+            setBackgroundFile(draft.backgroundFile ?? null);
+            setPhotos((draft.photos ?? []).map((photo: any) => ({
+              file: photo.file,
+              storedValue: photo.storedValue,
+              url: photo.file ? URL.createObjectURL(photo.file) : (photo.url || photo.storedValue || "")
+            })).filter((photo: Photo) => photo.url));
+            setDecorations(draft.decorations ?? []);
+            setAmbientEffect(draft.ambientEffect ?? "none");
+            setEffectIntensity(draft.effectIntensity ?? 2);
+            setEffectSpeed(draft.effectSpeed ?? 2);
+            setMusicTrack(draft.musicTrack ?? null);
+            setMusicProvider(draft.musicProvider ?? "jamendo");
+            setMomentCustomizations(draft.momentCustomizations ?? {});
+            setGalleryLayout(draft.galleryLayout ?? "editorial");
+            setNotice("Your draft has been restored. Continue where you left off.");
+            setDraftStatus("saved");
+          } else {
+            if (requestedOccasion) setOccasion(requestedOccasion);
+            if (requestedTemplate && templateOptions(requestedOccasion || "birthday").some(template => template.id === requestedTemplate)) setTemplateId(requestedTemplate);
+            else setTemplateId("blank");
+            setDraftStatus("");
+          }
+        } catch {
+          setDraftStatus("");
+        } finally {
+          if (active) setDraftReady(true);
+        }
         return;
       }
       setEditLoading(true);
@@ -243,6 +287,28 @@ export default function CreatePage() {
     void load();
     return () => { active = false; };
   }, []);
+
+  useEffect(() => {
+    if (!draftReady || editId) return;
+    setDraftStatus("saving");
+    const timer = window.setTimeout(async () => {
+      try {
+        await saveCreatorDraft({
+          title, recipient, relationship, creatorName, message, occasion, visibility,
+          templateId, theme, customization,
+          background: { ...background, imageUrl: backgroundFile ? undefined : background.imageUrl },
+          backgroundFile,
+          photos: photos.map(photo => ({ file: photo.file, storedValue: photo.storedValue, url: photo.file ? undefined : photo.url })),
+          decorations, ambientEffect, effectIntensity, effectSpeed, musicTrack, musicProvider,
+          momentCustomizations, galleryLayout
+        });
+        setDraftStatus("saved");
+      } catch {
+        setDraftStatus("");
+      }
+    }, 650);
+    return () => window.clearTimeout(timer);
+  }, [draftReady, editId, title, recipient, relationship, creatorName, message, occasion, visibility, templateId, theme, customization, background, backgroundFile, photos, decorations, ambientEffect, effectIntensity, effectSpeed, musicTrack, musicProvider, momentCustomizations, galleryLayout]);
 
   function changeOccasion(value: string) {
     setOccasion(value);
@@ -356,7 +422,12 @@ export default function CreatePage() {
     try {
       const supabase = createClient();
       const { data: { user }, error: authError } = await supabase.auth.getUser();
-      if (authError || !user) { const next = window.location.pathname + window.location.search; window.location.href = `/sign-in?next=${encodeURIComponent(next)}`; return; }
+      if (authError || !user) {
+        const nextUrl = new URL(window.location.href);
+        nextUrl.searchParams.set("resumeGuest", "1");
+        window.location.href = `/sign-in?next=${encodeURIComponent(nextUrl.pathname + nextUrl.search)}`;
+        return;
+      }
       const id = editId || crypto.randomUUID();
       const isPrivate = visibility === "private";
       const photoBucket = isPrivate ? "private-celebration-photos" : "celebration-photos";
@@ -415,6 +486,7 @@ export default function CreatePage() {
         }
         const url = `${window.location.origin}/c/${slug}`;
         setPublished(url); setNotice("Your celebration is ready to share!");
+        await clearCreatorDraft();
       }
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "We couldn't save your celebration. Please try again.");
@@ -425,6 +497,7 @@ export default function CreatePage() {
     <div className="border-b bg-white"><div className="container flex h-[66px] items-center justify-between">
       <Link href="/dashboard" className="flex items-center gap-2 text-sm font-bold text-[#777386]"><ArrowLeft size={16}/> Back to Celebrate</Link>
       <span className="text-sm font-black">{editId ? "Edit celebration" : "Create your celebration"}</span>
+      {!editId && <span aria-live="polite" className="text-[11px] font-medium text-[#817c8b]">{draftStatus === "saving" ? "Saving draft…" : draftStatus === "saved" ? "Draft saved" : draftStatus === "loading" ? "Restoring draft…" : "Auto-save on"}</span>}
       <Link href="/dashboard" className="text-sm font-bold text-[#777386]">My celebrations</Link>
     </div></div>
 

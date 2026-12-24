@@ -285,7 +285,7 @@ export default function CelebrationExperience({ title, recipient, message, occas
       {music && <BackgroundMusicPlayer music={music} />}
       {design}
       {makeEditableTextTree(<footer className="tpl-independent-footer"><span>✦　♡　✦</span><p>{ending}</p><small>{creatorName ? "MADE FOR YOU BY "+creatorName.toUpperCase()+" · " : ""}MADE WITH CELEBRATE</small></footer>, "independent-footer")}
-      <section className="make-yours-cta celebrate-reveal"><p className="section-label">YOUR TURN</p><h2>Inspired to make something of your own?</h2><p>Choose a design, add your own photos and words, and create a celebration to share.</p><a className="make-yours-button" href={`/create?occasion=${encodeURIComponent(occasion)}&template=${encodeURIComponent(templateId)}`}>Make yours <span aria-hidden="true">↗</span></a></section>
+      <a className="make-yours-floating" href={`/create?occasion=${encodeURIComponent(occasion)}&template=${encodeURIComponent(templateId)}`} aria-label="Make your own celebration">Make yours <span aria-hidden="true">↗</span></a>
     </div>;
   }
   const giftExperience = <div ref={experienceRoot} className={`celebration-experience ${isChristmas ? "christmas-experience" : ""} ${hasCustomBackground ? "has-custom-background" : ""} occasion-${occasion} template-${templateId}`} style={{ "--celebrate-bg": background.mode === "solid" ? (background.color || themeBg) : background.mode === "gradient" ? (background.from || themeBg) : themeBg, "--celebrate-ink": themeInk, "--celebrate-accent": themeAccent, ...customBackgroundStyle } as React.CSSProperties}>
@@ -364,7 +364,7 @@ export default function CelebrationExperience({ title, recipient, message, occas
     </section>
 
     <footer className="celebrate-ending celebrate-reveal"><span>{isChristmas ? "✧ ❄ ✧" : isBirthday ? "✺ ♡ ✺" : "✧ ♡ ✧"}</span><h2>{ending}</h2><p>Keep this little corner of the internet close. Come back whenever you want to relive this moment.</p><small>{creatorName ? `MADE FOR YOU BY ${creatorName.toUpperCase()} · MADE WITH CELEBRATE` : "MADE WITH LOVE ON CELEBRATE"}</small></footer>
-      <section className="make-yours-cta celebrate-reveal"><p className="section-label">YOUR TURN</p><h2>Inspired to make something of your own?</h2><p>Choose a design, add your own photos and words, and create a celebration to share.</p><a className="make-yours-button" href={`/create?occasion=${encodeURIComponent(occasion)}&template=${encodeURIComponent(templateId)}`}>Make yours <span aria-hidden="true">↗</span></a></section>
+      <a className="make-yours-floating" href={`/create?occasion=${encodeURIComponent(occasion)}&template=${encodeURIComponent(templateId)}`} aria-label="Make your own celebration">Make yours <span aria-hidden="true">↗</span></a>
   </div>;
   return <>{makeEditableTextTree(giftExperience)}</>;
 }

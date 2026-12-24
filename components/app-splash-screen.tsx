@@ -8,9 +8,9 @@ export default function AppSplashScreen() {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    // Show on a fresh load and on actual page changes, but not on query/hash changes.
+    // Keep the branded splash visible long enough to be noticed on each page load.
     setVisible(true);
-    const timer = window.setTimeout(() => setVisible(false), 850);
+    const timer = window.setTimeout(() => setVisible(false), 2500);
     return () => window.clearTimeout(timer);
   }, [pathname]);
 

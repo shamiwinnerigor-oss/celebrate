@@ -45,6 +45,7 @@ function BackgroundMusicPlayer({ music }: { music: { name?: string; artist?: str
     } else if (music.provider === "youtube" && music.videoId) {
       // Ask the embedded player to start as soon as the shared page opens.
       setYoutubeOpen(true);
+      setPlaying(true);
     }
     return () => {
       cancelled = true;

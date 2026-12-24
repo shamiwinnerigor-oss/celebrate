@@ -2210,3 +2210,55 @@ html.dark .dashboard-page .btn-primary:hover { background:#e9e9e9!important;colo
 @keyframes splashProgress { from{transform:translateX(-110%)} to{transform:translateX(270%)} }
 @keyframes splashFadeOut { to{opacity:0;visibility:hidden;pointer-events:none} }
 @media(prefers-reduced-motion:reduce){.celebrate-splash{animation:none;opacity:0;visibility:hidden}.celebrate-splash-line i{animation:none}}
+
+
+/* Design Library dark mode: no pale workspace panels or controls. */
+html.dark .dashboard-page .container,
+html.dark .dashboard-page .workspace-layout,
+html.dark .dashboard-page .workspace-content,
+html.dark .dashboard-page .workspace-panel {
+  background:#000000!important;
+  background-color:#000000!important;
+  color:#ffffff!important;
+}
+html.dark .dashboard-page .workspace-panel > p:not(.eyebrow),
+html.dark .dashboard-page .workspace-panel h2 {
+  color:#ffffff!important;
+}
+html.dark .dashboard-page .template-search {
+  background:#000000!important;
+  background-color:#000000!important;
+  border-color:#333333!important;
+  color:#ffffff!important;
+}
+html.dark .dashboard-page .template-search input {
+  background:transparent!important;
+  color:#ffffff!important;
+}
+html.dark .dashboard-page .template-search input::placeholder {
+  color:#a3a3a3!important;
+}
+html.dark .dashboard-page .workspace-panel button.rounded-full.border {
+  background:#000000!important;
+  border-color:#333333!important;
+  color:#ffffff!important;
+}
+html.dark .dashboard-page .workspace-panel button.rounded-full.border.bg-\\[\\#292638\\] {
+  background:#ffffff!important;
+  border-color:#ffffff!important;
+  color:#000000!important;
+}
+html.dark .dashboard-page .template-card,
+html.dark .dashboard-page .template-card-body {
+  background:#000000!important;
+  border-color:#292929!important;
+  color:#ffffff!important;
+}
+html.dark .dashboard-page .template-card-body h3,
+html.dark .dashboard-page .template-card-body p,
+html.dark .dashboard-page .template-card-body a {
+  color:#ffffff!important;
+}
+html.dark .dashboard-page .template-card-preview.actual-template-preview {
+  background:#000000!important;
+}

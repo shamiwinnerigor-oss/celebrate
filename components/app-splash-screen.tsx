@@ -1,21 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 export default function AppSplashScreen() {
-  const [visible, setVisible] = useState(false);
+  const pathname = usePathname();
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    try {
-      if (sessionStorage.getItem("celebrate:splash-seen")) return;
-      sessionStorage.setItem("celebrate:splash-seen", "1");
-      setVisible(true);
-      const timer = window.setTimeout(() => setVisible(false), 1450);
-      return () => window.clearTimeout(timer);
-    } catch {
-      setVisible(false);
-    }
-  }, []);
+    // Show on a fresh load and on actual page changes, but not on query/hash changes.
+    setVisible(true);
+    const timer = window.setTimeout(() => setVisible(false), 850);
+    return () => window.clearTimeout(timer);
+  }, [pathname]);
 
   if (!visible) return null;
 

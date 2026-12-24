@@ -27,24 +27,52 @@ function BackgroundMusicPlayer({ music }: { music: { name?: string; artist?: str
   const [playing, setPlaying] = useState(false);
   const [error, setError] = useState("");
   const [youtubeOpen, setYoutubeOpen] = useState(false);
-  useEffect(() => { setPlaying(false); setError(""); setYoutubeOpen(false); if (audioRef.current) { audioRef.current.pause(); audioRef.current.currentTime = 0; } }, [music.audioUrl, music.videoId]);
+  useEffect(() => {
+    let cancelled = false;
+    setPlaying(false);
+    setError("");
+    setYoutubeOpen(false);
+    if (music.provider === "jamendo" && music.audioUrl && audioRef.current) {
+      const audio = audioRef.current;
+      audio.pause();
+      audio.currentTime = 0;
+      // Attempt audible autoplay. Browsers may require the visitor to press Play first.
+      void audio.play().then(() => {
+        if (!cancelled) { setPlaying(true); setError(""); }
+      }).catch(() => {
+        if (!cancelled) { setPlaying(false); setError("Your browser blocked automatic music. Tap Play once to start the soundtrack."); }
+      });
+    } else if (music.provider === "youtube" && music.videoId) {
+      // Ask the embedded player to start as soon as the shared page opens.
+      setYoutubeOpen(true);
+    }
+    return () => {
+      cancelled = true;
+      if (audioRef.current) audioRef.current.pause();
+    };
+  }, [music.provider, music.audioUrl, music.videoId]);
   async function togglePlayback() {
     setError("");
     if (music.provider === "jamendo" && music.audioUrl && audioRef.current) {
-      if (audioRef.current.paused) { try { await audioRef.current.play(); setPlaying(true); } catch { setPlaying(false); setError("Playback was blocked. Tap play again or open the track on Jamendo."); } }
-      else { audioRef.current.pause(); setPlaying(false); }
+      if (audioRef.current.paused) {
+        try { await audioRef.current.play(); setPlaying(true); }
+        catch { setPlaying(false); setError("Playback is still blocked. Check your browser's site sound settings and try again."); }
+      } else { audioRef.current.pause(); setPlaying(false); }
       return;
     }
-    if (music.provider === "youtube" && music.videoId) { setYoutubeOpen(value => !value); setPlaying(value => !value); }
+    if (music.provider === "youtube" && music.videoId) {
+      setYoutubeOpen(value => !value);
+      setPlaying(value => !value);
+    }
   }
   return <div className="celebrate-background-audio" style={{ position: "fixed", right: 18, bottom: 18, zIndex: 1000, display: "flex", alignItems: "center", gap: 10, maxWidth: "min(360px, calc(100vw - 28px))", padding: "10px 14px", borderRadius: 999, background: "rgba(25, 31, 29, .94)", color: "#fff", boxShadow: "0 12px 36px rgba(0,0,0,.24)", backdropFilter: "blur(14px)" }}>
     {music.provider === "jamendo" && music.audioUrl && <audio ref={audioRef} src={music.audioUrl} preload="none" loop onEnded={() => setPlaying(false)} onPause={() => setPlaying(false)} onPlay={() => setPlaying(true)} />}
     <span aria-hidden="true" style={{ color: "#d8c49b", fontSize: 18 }}>♫</span>
-    <span style={{ minWidth: 0, flex: 1 }}><strong style={{ display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontSize: 12 }}>{music.name || "Celebration soundtrack"}</strong><small style={{ display: "block", opacity: .72, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontSize: 10 }}>{music.artist || (music.provider === "jamendo" ? "Jamendo" : "YouTube")}{playing ? " · Playing" : " · Background music"}</small></span>
+    <span style={{ minWidth: 0, flex: 1 }}><strong style={{ display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontSize: 12 }}>{music.name || "Celebration soundtrack"}</strong><small style={{ display: "block", opacity: .72, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontSize: 10 }}>{music.artist || (music.provider === "jamendo" ? "Jamendo" : "YouTube")}{playing ? " · Playing" : error ? " · Tap to start" : " · Starting soundtrack"}</small></span>
     <button type="button" onClick={togglePlayback} aria-label={playing ? "Pause background music" : "Play background music"} style={{ flexShrink: 0, border: "1px solid rgba(255,255,255,.3)", borderRadius: 999, padding: "8px 13px", color: "#fff", fontSize: 11, fontWeight: 700 }}>{playing ? "Pause" : "Play"}</button>
     {music.watchUrl && <a href={music.watchUrl} target="_blank" rel="noreferrer" style={{ color: "#e6d8b9", fontSize: 10, textDecoration: "underline" }}>Source</a>}
     {error && <span role="status" style={{ position: "absolute", right: 0, bottom: "calc(100% + 8px)", width: 250, padding: 8, borderRadius: 8, background: "#fff", color: "#7a3540", fontSize: 11 }}>{error}</span>}
-    {music.provider === "youtube" && youtubeOpen && music.videoId && <div style={{ position: "fixed", right: 18, bottom: 76, width: "min(340px, calc(100vw - 36px))", aspectRatio: "16 / 9", overflow: "hidden", borderRadius: 12, background: "#000", boxShadow: "0 12px 36px rgba(0,0,0,.3)" }}><iframe title={music.name || "Celebration soundtrack"} src={"https://www.youtube-nocookie.com/embed/" + music.videoId + "?autoplay=1&controls=1"} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen style={{ width: "100%", height: "100%", border: 0 }} /></div>}
+    {music.provider === "youtube" && youtubeOpen && music.videoId && <div style={{ position: "fixed", right: 18, bottom: 76, width: "min(340px, calc(100vw - 36px))", aspectRatio: "16 / 9", overflow: "hidden", borderRadius: 12, background: "#000", boxShadow: "0 12px 36px rgba(0,0,0,.3)" }}><iframe title={music.name || "Celebration soundtrack"} src={"https://www.youtube-nocookie.com/embed/" + music.videoId + "?autoplay=1&controls=1&playsinline=1"} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen style={{ width: "100%", height: "100%", border: 0 }} /></div>}
   </div>;
 }
 
